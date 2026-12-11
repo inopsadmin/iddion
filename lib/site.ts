@@ -22,7 +22,12 @@ export const ORG = {
     addressCountry: 'IN',
   },
   /** Official profiles (LinkedIn, YouTube, etc.). Strongly helps search and AI engines identify the brand. */
-  sameAs: [] as string[], // TODO: e.g. 'https://www.linkedin.com/company/<iddion-page>'
+  sameAs: [
+    'https://inops.tech',
+    'https://www.sambal.work',
+    // TODO (Task 31 PENDING): add LinkedIn company page URL(s) here
+    // e.g. 'https://www.linkedin.com/company/<iddion-page-id>',
+  ] as string[],
 };
 
 export const PRODUCTS = [
