@@ -50,7 +50,7 @@ export default function HomePage() {
             <div style={{ position: "absolute", left: "0", bottom: "56px", width: "270px", background: "rgba(255, 255, 255, 0.94)", borderRadius: "12px", boxShadow: "0 12px 30px rgba(20, 26, 58, 0.18)", padding: "14px 16px", fontSize: "12px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
                 <span style={{ fontWeight: "700", fontSize: "13px" }}>Plant 2 · Today</span>
-                <span style={{ background: "#E6F6EE", color: "#15803D", padding: "3px 10px", borderRadius: "999px", fontSize: "12px", fontWeight: "600", whiteSpace: "nowrap" }}>Live</span>
+                <span style={{ background: "#FFF7E6", color: "#92400E", padding: "3px 10px", borderRadius: "999px", fontSize: "11px", fontWeight: "600", whiteSpace: "nowrap" }}>Illustrative</span>
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "8px" }}>
                 <div style={{ background: "#F4F6FB", borderRadius: "8px", padding: "8px 10px" }}>
@@ -115,6 +115,9 @@ export default function HomePage() {
               <img src="/images/plant-team-dashboard-review.png" alt="Plant team reviewing the IDDION analytics dashboard on the shop floor" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }} />
             </div>
             <div style={{ position: "absolute", left: "-8px", bottom: "70px", width: "220px", background: "#FFFFFF", border: "2px solid var(--violet-soft)", borderRadius: "10px", boxShadow: "0 10px 24px rgba(20, 26, 58, 0.14)", padding: "12px 14px", fontSize: "12px" }}>
+              <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "4px" }}>
+                <span style={{ background: "#FFF7E6", color: "#92400E", padding: "2px 8px", borderRadius: "999px", fontSize: "10px", fontWeight: "600" }}>Illustrative</span>
+              </div>
               <div style={{ display: "flex", gap: "10px", alignItems: "center", marginBottom: "8px" }}>
                 <span style={{ width: "30px", height: "30px", borderRadius: "50%", background: "var(--violet)", display: "inline-block" }}></span>
                 <span>

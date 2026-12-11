@@ -3,27 +3,36 @@
 
 export type Faq = { q: string; a: string };
 
+// TODO (Task 9): Replace each [Answer: …] string below with the real answer.
+// These answers are intentionally in this file (not scattered across page components)
+// so they can be updated without touching any page code.
+// FAQPage JSON-LD is suppressed automatically while any answer still contains [brackets].
 export const homeFaqs: Faq[] = [
   {
-    "q": "Does IDDION work with the biometric readers we already have?",
-    "a": "[Answer: supported reader brands and how existing devices are connected.]"
+    q: "Does IDDION work with the biometric readers we already have?",
+    // TODO: fill in supported reader brands and how existing devices are connected
+    a: "[Answer: supported reader brands and how existing devices are connected.]",
   },
   {
-    "q": "Can it integrate with SAP or our existing payroll?",
-    "a": "[Answer: integration options and typical timelines.]"
+    q: "Can it integrate with SAP or our existing payroll?",
+    // TODO: fill in integration options and typical timelines
+    a: "[Answer: integration options and typical timelines.]",
   },
   {
-    "q": "Which CLRA and state registers does it generate?",
-    "a": "[Answer: registers, returns and states covered.]"
+    q: "Which CLRA and state registers does it generate?",
+    // TODO: fill in registers, returns and states covered
+    a: "[Answer: registers, returns and states covered.]",
   },
   {
-    "q": "Can we deploy it on-premises?",
-    "a": "[Answer: on-premises and private-cloud options.]"
+    q: "Can we deploy it on-premises?",
+    // TODO: fill in on-premises and private-cloud options
+    a: "[Answer: on-premises and private-cloud options.]",
   },
   {
-    "q": "How long does a rollout take for one plant?",
-    "a": "[Answer: typical phases and go-live time.]"
-  }
+    q: "How long does a rollout take for one plant?",
+    // TODO: fill in typical phases and go-live time
+    a: "[Answer: typical phases and go-live time.]",
+  },
 ];
 
 export const clmsFaqs: Faq[] = [
