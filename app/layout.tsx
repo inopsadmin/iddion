@@ -4,6 +4,8 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import FloatingActions from '@/components/FloatingActions';
 import JsonLd from '@/components/JsonLd';
+import GoogleAnalytics from '@/components/GoogleAnalytics';
+import GaEvents from '@/components/GaEvents';
 import { organizationSchema } from '@/lib/seo';
 import { SITE_NAME, SITE_URL, THEME } from '@/lib/site';
 import './globals.css';
@@ -34,6 +36,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN" data-theme={THEME} className={`${sans.variable} ${script.variable}`}>
       <body>
+        <GoogleAnalytics />
+        <GaEvents />
         <JsonLd data={[organizationSchema()]} />
         <Nav />
         <main>{children}</main>
