@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useRef, ChangeEvent } from "react";
+import { gaEvent } from "@/components/GoogleAnalytics";
+import { getAttribution } from "@/lib/attribution";
 
 declare global {
   interface Window {
@@ -80,6 +82,7 @@ export default function FloatingActions() {
     }
 
     try {
+      const attribution = getAttribution();
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -90,10 +93,12 @@ export default function FloatingActions() {
           message: fields.message,
           source: "floating-form",
           recaptchaToken,
+          ...attribution,
         }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Something went wrong.");
+      gaEvent("generate_lead", { form_id: "floating-contact", page_location: window.location.href });
 
       const text = [
         `👋 *New Enquiry from iddion.com*`,

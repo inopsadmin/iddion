@@ -6,6 +6,7 @@ import FloatingActions from '@/components/FloatingActions';
 import JsonLd from '@/components/JsonLd';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 import GaEvents from '@/components/GaEvents';
+import AttributionCapture from '@/components/AttributionCapture';
 import { organizationSchema } from '@/lib/seo';
 import { SITE_NAME, SITE_URL, THEME } from '@/lib/site';
 import './globals.css';
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <GoogleAnalytics />
         <GaEvents />
+        <AttributionCapture />
         <JsonLd data={[organizationSchema()]} />
         <Nav />
         <main>{children}</main>
