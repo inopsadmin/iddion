@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
             ${phone ? `<tr><td style="padding:8px 0;color:#6B7286">Phone</td><td style="padding:8px 0">${phone}</td></tr>` : ''}
           </table>
           <div style="margin-top:24px;padding:20px;background:#F5F6FA;border-radius:10px;font-size:15px;line-height:1.6;white-space:pre-wrap">${message}</div>
-          <p style="margin-top:32px;font-size:12px;color:#9BA3B8">Sent from iddion.com contact form</p>
+          <p style="margin-top:32px;font-size:12px;color:#9BA3B8">Sent from www.iddion.com contact form</p>
         </div>
       `,
     });
