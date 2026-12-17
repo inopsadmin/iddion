@@ -2,141 +2,95 @@
 
 import { motion } from "framer-motion";
 import { ModuleData } from "@/lib/module";
-import {
-  AnimatedSection,
-  AnimatedHeading,
-  AnimatedParagraph,
-  AnimatedCardGrid,
-  AnimatedCardItem,
-} from "../AnimatedSection";
-import { AnyARecord } from "dns";
+
+const promptSuggestions = [
+  "Show workers with expired documents",
+  "Which vendors have billing mismatches",
+  "Generate PF compliance report",
+  "Summarise site risk by shift",
+];
 
 export default function AISection({ data }: { data: ModuleData }) {
-  const promptSuggestions = [
-    "Show workers with expired documents",
-    "Which vendors have billing mismatches",
-    "Generate PF compliance report",
-    "Summarise site risk by shift",
-  ];
-
   return (
-    <section
-      className="relative overflow-hidden border-t border-white/5 py-16 md:py-20 xl:py-24"
-      style={{
-        background: "linear-gradient(180deg,#0b1626,#102033)",
-        color: "#eef6ff",
-      }}
-    >
-      <div
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[37.5rem] w-[50rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-[0.15] blur-[120px]"
-        style={{ background: "radial-gradient(circle, #8b5cf6 0%, transparent 70%)" }}
-      />
+    <section style={{ padding: "72px 0", background: "#fff", borderTop: "1px solid #EBEEF4" }}>
+      <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "0 24px" }}>
 
-      <AnimatedSection className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-        
-        <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between xl:mb-12">
+        {/* Header */}
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "16px", marginBottom: "48px" }}>
           <div>
-            <AnimatedHeading as="h2" className="text-3xl font-bold tracking-tight text-white md:text-4xl xl:text-5xl">
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              transition={{ duration: 0.55 }}
+              style={{ fontWeight: 600, fontSize: "clamp(28px, 3vw, 40px)", letterSpacing: "-0.02em", margin: 0, color: "#141A3A" }}
+            >
               AI-powered intelligence
-            </AnimatedHeading>
-            <AnimatedParagraph className="mt-3 max-w-2xl text-base leading-relaxed text-blue-200/80 xl:mt-4 xl:text-lg">
-              Embedded AI surfaces exceptions, generates narratives, and
-              recommends actions — so your teams respond faster and with greater
-              confidence.
-            </AnimatedParagraph>
+            </motion.h2>
+            <motion.p
+              initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              transition={{ duration: 0.55, delay: 0.1 }}
+              style={{ fontSize: "16px", color: "#4B5368", marginTop: "10px", maxWidth: "560px", lineHeight: 1.65 }}
+            >
+              Embedded AI surfaces exceptions, generates narratives, and recommends actions — so your teams respond faster and with greater confidence.
+            </motion.p>
           </div>
-          <motion.span 
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="w-max shrink-0 text-xs font-semibold uppercase tracking-wider text-blue-400/80 md:text-sm"
+          <motion.span
+            initial={{ opacity: 0, x: 16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.15 }}
+            style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--primary)", background: "var(--primary-soft)", borderRadius: "999px", padding: "5px 14px" }}
           >
             Intelligent automation
           </motion.span>
         </div>
-        <AnimatedCardGrid className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          
-          <AnimatedCardItem direction="bottom" className="h-full">
-            <div
-              className="flex h-full flex-col rounded-3xl p-6 shadow-[0_14px_40px_rgba(0,0,0,0.3)] backdrop-blur-xl xl:rounded-[2rem] xl:p-8"
-              style={{
-                background: "rgba(255,255,255,0.03)",
-                border: "1px solid rgba(255,255,255,0.08)",
-              }}
-            >
-              <div className="mb-5 flex items-center gap-2 xl:mb-6">
-                <motion.div 
-                  animate={{ rotate: 360, scale: [1, 1.2, 1] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-                  className="text-indigo-400"
-                >
-                  ✦
-                </motion.div>
-                <h3 className="text-base font-bold text-white xl:text-lg">
-                  AI-generated insights
-                </h3>
-              </div>
-              
-              <div className="flex flex-col gap-3.5 xl:gap-4">
-                {data.aiInsights.map((insight:any, i:any) => (
-                  <motion.div
-                    key={insight}
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.3 + (i * 0.15) }}
-                    className="rounded-2xl p-4 text-sm leading-relaxed text-blue-100 shadow-sm transition-colors hover:bg-white/5 xl:text-base"
-                    style={{
-                      background: "color-mix(in srgb, #8b5cf6 8%, rgba(255,255,255,0.02))",
-                      border: "1px solid rgba(255,255,255,0.05)",
-                    }}
-                  >
-                    {insight}
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </AnimatedCardItem>
-          <AnimatedCardItem direction="bottom" className="h-full">
-            <div
-              className="flex h-full flex-col rounded-3xl p-6 shadow-[0_14px_40px_rgba(0,0,0,0.3)] backdrop-blur-xl xl:rounded-[2rem] xl:p-8"
-              style={{
-                background: "rgba(255,255,255,0.03)",
-                border: "1px solid rgba(255,255,255,0.08)",
-              }}
-            >
-              <h3 className="mb-5 text-base font-bold text-white xl:mb-6 xl:text-lg">
-                Ask the platform
-              </h3>
-              
-              <div className="flex flex-col gap-3 xl:gap-4">
-                {promptSuggestions.map((prompt, i) => (
-                  <motion.div
-                    key={prompt}
-                    initial={{ opacity: 0, x: 20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.4 + (i * 0.1) }}
-                    className="group flex cursor-pointer items-center justify-between rounded-xl px-4 py-3.5 text-sm font-medium text-blue-200 transition-all hover:-translate-y-0.5 hover:border-indigo-400/30 hover:bg-indigo-500/10 hover:text-white xl:py-4 xl:text-base"
-                    style={{
-                      background: "rgba(255,255,255,0.04)",
-                      border: "1px dashed rgba(255,255,255,0.15)",
-                    }}
-                  >
-                    <span className="transition-transform duration-300 group-hover:translate-x-1">
-                      &quot;{prompt}&quot;
-                    </span>
-                    <span className="opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 -translate-x-3 text-indigo-400">
-                      →
-                    </span>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </AnimatedCardItem>
 
-        </AnimatedCardGrid>
-      </AnimatedSection>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "24px" }}>
+
+          {/* AI insights */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            style={{ background: "#fff", border: "1px solid #EBEEF4", borderRadius: "14px", padding: "28px", boxShadow: "0 2px 12px rgba(20,26,58,0.05)" }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "20px" }}>
+              <span style={{ background: "var(--primary-soft)", borderRadius: "8px", padding: "6px 8px", fontSize: "14px", color: "var(--primary)" }}>✦</span>
+              <div style={{ fontWeight: 600, fontSize: "16px", color: "#141A3A" }}>AI-generated insights</div>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+              {data.aiInsights.map((insight: string, i: number) => (
+                <motion.div
+                  key={insight}
+                  initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+                  transition={{ delay: 0.25 + i * 0.1 }}
+                  style={{ background: "var(--tint)", border: "1px solid #EBEEF4", borderRadius: "10px", padding: "12px 14px", fontSize: "14px", color: "#2B3150", lineHeight: 1.6 }}
+                >
+                  {insight}
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Ask the platform */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            style={{ background: "#fff", border: "1px solid #EBEEF4", borderRadius: "14px", padding: "28px", boxShadow: "0 2px 12px rgba(20,26,58,0.05)" }}
+          >
+            <div style={{ fontWeight: 600, fontSize: "16px", color: "#141A3A", marginBottom: "20px" }}>Ask the platform</div>
+            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+              {promptSuggestions.map((prompt, i) => (
+                <motion.div
+                  key={prompt}
+                  initial={{ opacity: 0, x: 16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
+                  transition={{ delay: 0.3 + i * 0.08 }}
+                  style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", border: "1px dashed #EBEEF4", borderRadius: "10px", padding: "12px 14px", fontSize: "14px", color: "#2B3150", cursor: "pointer", background: "#fff" }}
+                >
+                  <span>&ldquo;{prompt}&rdquo;</span>
+                  <span style={{ color: "var(--primary)", flexShrink: 0 }}>→</span>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </div>
     </section>
   );
 }

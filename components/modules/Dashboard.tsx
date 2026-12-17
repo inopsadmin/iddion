@@ -2,230 +2,179 @@
 
 import { motion } from "framer-motion";
 import { ModuleData } from "@/lib/module";
-import {
-  AnimatedSection,
-  AnimatedHeading,
-  AnimatedParagraph,
-  AnimatedCardGrid,
-  AnimatedCardItem,
-} from "../AnimatedSection";
 
-const TONE_PILL: Record<"ok" | "warn" | "err", string> = {
-  ok: "bg-emerald-500/20 text-emerald-300 border border-emerald-500/20",
-  warn: "bg-amber-500/20 text-amber-300 border border-amber-500/20",
-  err: "bg-red-500/20 text-red-300 border border-red-500/20",
-};
-
-const TONE_DOT: Record<"ok" | "warn" | "err", string> = {
-  ok: "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]",
-  warn: "bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.8)]",
-  err: "bg-red-400 shadow-[0_0_8px_rgba(248,113,113,0.8)]",
+const TONE_STYLE: Record<"ok" | "warn" | "err", { dot: string; badge: { background: string; color: string } }> = {
+  ok:   { dot: "#15803D", badge: { background: "#E6F6EE", color: "#15803D" } },
+  warn: { dot: "#D97706", badge: { background: "#FFFBEB", color: "#D97706" } },
+  err:  { dot: "#DC2626", badge: { background: "#FEF2F2", color: "#DC2626" } },
 };
 
 export default function Dashboard({ data }: { data: ModuleData }) {
   const { analytics, kpis, feed } = data.dashboard;
 
   return (
-    <section className="relative w-full overflow-hidden bg-[#071a34] py-16 md:py-20 xl:py-24">
-      <div className="pointer-events-none absolute -left-40 top-20 h-[31.25rem] w-[31.25rem] rounded-full bg-blue-600/10 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-40 bottom-0 h-[25rem] w-[25rem] rounded-full bg-emerald-600/10 blur-[120px]" />
+    <section style={{ padding: "72px 0", background: "#141A3A", color: "#fff", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+      <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "0 24px" }}>
 
-      <AnimatedSection className="relative z-10 mx-auto max-w-7xl px-4 md:px-6 xl:px-8">
-        <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between xl:mb-12">
+        {/* Header */}
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "16px", marginBottom: "48px" }}>
           <div>
-            <AnimatedHeading as="h2" className="text-3xl font-bold tracking-tight text-white md:text-4xl xl:text-5xl">
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              transition={{ duration: 0.55 }}
+              style={{ fontWeight: 600, fontSize: "clamp(28px, 3vw, 40px)", letterSpacing: "-0.02em", margin: 0 }}
+            >
               Live command dashboard
-            </AnimatedHeading>
-            <AnimatedParagraph className="mt-3 max-w-2xl text-base leading-relaxed text-[#c7d8ea]/80 xl:mt-4 xl:text-lg">
-              Real-time operational intelligence with exception-first alerts,
-              compliance indicators, and workflow status — accessible across
-              sites and roles.
-            </AnimatedParagraph>
+            </motion.h2>
+            <motion.p
+              initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              transition={{ duration: 0.55, delay: 0.1 }}
+              style={{ fontSize: "16px", color: "rgba(255,255,255,0.55)", marginTop: "10px", maxWidth: "520px", lineHeight: 1.65 }}
+            >
+              Real-time operational intelligence with exception-first alerts, compliance indicators, and workflow status across all sites.
+            </motion.p>
           </div>
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#c7d8ea]/60 md:text-sm"
+            initial={{ opacity: 0, x: 16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.15 }}
+            style={{ display: "flex", alignItems: "center", gap: "7px", fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "rgba(255,255,255,0.4)" }}
           >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-75"></span>
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-500"></span>
-            </span>
+            <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#22B07D", display: "inline-block" }} />
             Always-on visibility
           </motion.div>
         </div>
-        <AnimatedCardGrid className="grid gap-6 lg:grid-cols-[1.35fr_0.85fr]">
-          
-          <AnimatedCardItem direction="bottom" className="h-full">
-            <div
-              className="flex h-full flex-col rounded-3xl border border-white/10 p-5 shadow-[0_14px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl md:p-6 xl:rounded-[2rem] xl:p-8"
-              style={{ background: "linear-gradient(180deg, rgba(7,20,36,0.8) 0%, rgba(13,31,52,0.9) 100%)" }}
-            >
-              <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/5 pb-4 xl:mb-6">
-                <div className="text-xs font-bold text-white/90 md:text-sm">
-                  {data.title} • Live Console
-                </div>
-                <span className="flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-emerald-300 md:px-3 md:py-1.5 md:text-[11px]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Operational live
-                </span>
-              </div>
 
-              <div className="grid gap-4 lg:grid-cols-[1.05fr_0.95fr]">
-                <div className="flex flex-col rounded-2xl border border-white/10 bg-white/5 p-4 shadow-inner backdrop-blur-md xl:p-5">
-                  <h4 className="mb-4 text-[10px] font-bold uppercase tracking-wider text-[#aac6dd] md:text-xs">
-                    Analytics overview
-                  </h4>
-                  <div className="flex h-32 items-end gap-1.5 mt-auto md:gap-2 xl:h-40 xl:gap-2.5">
-                    {analytics.map((bar, i) => {
-                      return (
-                        <motion.div
-                          key={bar.label || i}
-                          initial={{ height: 0, opacity: 0 }}
-                          whileInView={{ height: `${bar.value}%`, opacity: 1 }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 0.8, delay: 0.2 + i * 0.1, ease: "easeOut" }}
-                          className={`flex-1 rounded-t-lg transition-all duration-300 hover:brightness-125 xl:rounded-t-xl`}
-                          style={{ background: "linear-gradient(180deg,#31d4ff,#276dff)" }}
-                        />
-                      );
-                    })}
-                  </div>
-                </div>
-                <div className="flex flex-col gap-4">
-                  <div className="grid grid-cols-2 gap-3">
-                    {kpis.map((kpi, i) => (
-                      <motion.div
-                        key={kpi.label}
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.4 + i * 0.1 }}
-                        className="group rounded-2xl border border-white/10 bg-white/5 p-3 transition-all hover:bg-white/10 xl:p-4"
-                      >
-                        <div className="text-[10px] font-semibold uppercase tracking-wider text-[#aac6dd] md:text-[11px]">
-                          {kpi.label}
-                        </div>
-                        <div className="mt-1 text-xl font-bold text-white transition-colors group-hover:text-blue-300 xl:text-2xl">
-                          {kpi.value}
-                        </div>
-                      </motion.div>
-                    ))}
-                  </div>
-                  <div className="rounded-2xl border border-white/10 bg-gradient-to-b from-[#f7fbff] to-[#ebf5ff] p-2.5 xl:p-3">
-                    <div className="rounded-xl bg-white p-2.5 text-[#0d1f34] shadow-sm xl:p-3">
-                      <div className="mb-2.5 flex justify-between text-[9px] font-bold uppercase tracking-wide md:text-[10px]">
-                        <span className="text-gray-500">Mobile app</span>
-                        <span className="text-blue-600 animate-pulse">Live</span>
-                      </div>
-                      <div className="grid grid-cols-3 gap-1.5 xl:gap-2">
-                        {Array.from({ length: 6 }).map((_, i) => (
-                          <motion.div
-                            key={i}
-                            initial={{ opacity: 0, scale: 0.8 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: 0.6 + i * 0.05 }}
-                            className="h-8 rounded-lg border border-[#d9eaf6] bg-gradient-to-br from-[#e6f1f9] to-[#f4f9fd] xl:h-10"
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="mt-4 flex-1 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md xl:p-5">
-                <h4 className="mb-3 text-[10px] font-bold uppercase tracking-wider text-[#aac6dd] md:text-xs xl:mb-4">
-                  Alert and workflow feed
-                </h4>
-                <ul className="space-y-2 xl:space-y-2.5">
-                  {feed.map((item, i) => (
-                    <motion.div
-                      key={item.label}
-                      initial={{ opacity: 0, x: -10 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: 0.7 + i * 0.1 }}
-                      className="group flex cursor-default items-center justify-between gap-2 rounded-xl border border-transparent bg-white/5 px-3 py-2.5 transition-all hover:-translate-y-0.5 hover:border-white/10 hover:bg-white/10 hover:shadow-lg xl:px-4 xl:py-3"
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <span className={`h-1.5 w-1.5 shrink-0 rounded-full md:h-2 md:w-2 ${TONE_DOT[item.tone]} animate-pulse`} />
-                        <span className="text-xs font-medium text-white/90 transition-colors group-hover:text-white md:text-sm">
-                          {item.label}
-                        </span>
-                      </div>
-                      <span className={`shrink-0 rounded-full px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider md:px-3 md:text-[10px] ${TONE_PILL[item.tone]}`}>
-                        {item.status}
-                      </span>
-                    </motion.div>
-                  ))}
-                </ul>
-              </div>
+        {/* Two-column dashboard */}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "20px" }}>
+
+          {/* Main console */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "14px", padding: "24px" }}
+          >
+            {/* Console header */}
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: "16px", borderBottom: "1px solid rgba(255,255,255,0.06)", marginBottom: "20px" }}>
+              <span style={{ fontSize: "13px", fontWeight: 600, color: "rgba(255,255,255,0.8)" }}>{data.title} · Live Console</span>
+              <span style={{ background: "rgba(34,176,125,0.15)", color: "#22B07D", border: "1px solid rgba(34,176,125,0.2)", borderRadius: "999px", padding: "3px 10px", fontSize: "11px", fontWeight: 700 }}>
+                Operational live
+              </span>
             </div>
-          </AnimatedCardItem>
-          <AnimatedCardItem direction="bottom" className="h-full">
-            <div
-              className="flex h-full flex-col rounded-3xl border border-white/10 p-5 shadow-[0_14px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl md:p-6 xl:rounded-[2rem] xl:p-8"
-              style={{ background: "linear-gradient(180deg, rgba(7,20,36,0.8) 0%, rgba(13,31,52,0.9) 100%)" }}
-            >
-              <h3 className="mb-5 text-xl font-bold text-white xl:mb-6 xl:text-2xl">
-                Alerts and compliance signals
-              </h3>
 
-              <div className="flex flex-col gap-2.5 xl:gap-3">
-                {[
-                  { text: "Document expiry approaching", tone: "warn", status: "Warning" },
-                  { text: "AI insight pushed to manager", tone: "ok", status: "Automated" },
-                  { text: "Rule breach requires approval", tone: "err", status: "Priority" },
-                ].map((alert, i) => (
+            {/* Analytics bar chart + KPIs */}
+            <div style={{ display: "grid", gridTemplateColumns: "1.1fr 0.9fr", gap: "16px", marginBottom: "16px" }}>
+              {/* Bar chart */}
+              <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "10px", padding: "16px" }}>
+                <div style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "rgba(255,255,255,0.4)", marginBottom: "12px" }}>
+                  Analytics overview
+                </div>
+                <div style={{ display: "flex", alignItems: "flex-end", gap: "4px", height: "80px" }}>
+                  {analytics.map((bar, i) => (
+                    <motion.div
+                      key={i}
+                      initial={{ height: 0, opacity: 0 }}
+                      whileInView={{ height: `${bar.value}%`, opacity: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.7, delay: 0.2 + i * 0.08, ease: "easeOut" }}
+                      style={{ flex: 1, background: "var(--primary)", borderRadius: "3px 3px 0 0", minHeight: "4px" }}
+                    />
+                  ))}
+                </div>
+              </div>
+              {/* KPIs */}
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
+                {kpis.map((kpi, i) => (
                   <motion.div
-                    key={alert.text}
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.3 + i * 0.15 }}
-                    className="group flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/10 bg-white/5 px-3 py-3 transition-all hover:bg-white/10 hover:shadow-md xl:px-4 xl:py-4"
+                    key={kpi.label}
+                    initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
+                    transition={{ delay: 0.35 + i * 0.08 }}
+                    style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: "10px", padding: "10px 12px" }}
                   >
-                    <span className="text-xs font-medium text-white/80 transition-colors group-hover:text-white md:text-sm">
-                      {alert.text}
-                    </span>
-                    <span className={`rounded-full px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider md:px-3 md:text-[10px] ${TONE_PILL[alert.tone as "ok" | "warn" | "err"]}`}>
-                      {alert.status}
-                    </span>
+                    <div style={{ fontSize: "10px", fontWeight: 600, color: "rgba(255,255,255,0.4)", letterSpacing: "0.06em", textTransform: "uppercase" }}>{kpi.label}</div>
+                    <div style={{ fontSize: "18px", fontWeight: 700, color: "#fff", marginTop: "4px" }}>{kpi.value}</div>
                   </motion.div>
                 ))}
               </div>
-              <div className="mt-6 pt-6 border-t border-white/5 xl:mt-auto xl:pt-8 xl:border-none">
-                <p className="mb-3 text-[10px] font-bold uppercase tracking-wider text-[#aac6dd] md:text-xs">
-                  System Capabilities
-                </p>
-                <div className="flex flex-wrap gap-2 xl:gap-2.5">
-                  {[
-                    "Mobile access",
-                    "Workflow status",
-                    "KPI tracking",
-                    "AI insight feed",
-                    "Site-level view",
-                  ].map((tag, i) => (
-                    <motion.span
-                      key={tag}
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: 0.6 + i * 0.05 }}
-                      whileHover={{ scale: 1.05, y: -2 }}
-                      className="cursor-default rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-medium text-[#c7d8ea] shadow-sm transition-colors hover:border-blue-400/50 hover:bg-blue-500/10 hover:text-white xl:px-3.5 xl:py-2 xl:text-xs"
+            </div>
+
+            {/* Feed */}
+            <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "10px", padding: "16px" }}>
+              <div style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "rgba(255,255,255,0.4)", marginBottom: "12px" }}>
+                Alert and workflow feed
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                {feed.map((item, i) => {
+                  const tone = TONE_STYLE[item.tone];
+                  return (
+                    <motion.div
+                      key={item.label}
+                      initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
+                      transition={{ delay: 0.5 + i * 0.08 }}
+                      style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.05)", borderRadius: "8px", padding: "8px 12px" }}
                     >
-                      {tag}
-                    </motion.span>
-                  ))}
-                </div>
+                      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                        <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: tone.dot, flexShrink: 0 }} />
+                        <span style={{ fontSize: "12px", color: "rgba(255,255,255,0.75)" }}>{item.label}</span>
+                      </div>
+                      <span style={{ ...tone.badge, borderRadius: "999px", padding: "2px 9px", fontSize: "10px", fontWeight: 700, flexShrink: 0 }}>
+                        {item.status}
+                      </span>
+                    </motion.div>
+                  );
+                })}
               </div>
             </div>
-          </AnimatedCardItem>
-        </AnimatedCardGrid>
-      </AnimatedSection>
+          </motion.div>
+
+          {/* Alerts + capability tags */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "14px", padding: "24px", display: "flex", flexDirection: "column", gap: "12px" }}
+          >
+            <div style={{ fontWeight: 600, fontSize: "17px", color: "#fff", marginBottom: "4px" }}>Alerts and compliance signals</div>
+            {[
+              { text: "Document expiry approaching", tone: "warn" as const, status: "Warning" },
+              { text: "AI insight pushed to manager", tone: "ok"   as const, status: "Automated" },
+              { text: "Rule breach requires approval", tone: "err"  as const, status: "Priority" },
+            ].map((alert, i) => {
+              const tone = TONE_STYLE[alert.tone];
+              return (
+                <motion.div
+                  key={alert.text}
+                  initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+                  transition={{ delay: 0.3 + i * 0.12 }}
+                  style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: "10px", padding: "12px 14px" }}
+                >
+                  <span style={{ fontSize: "13px", color: "rgba(255,255,255,0.75)" }}>{alert.text}</span>
+                  <span style={{ ...tone.badge, borderRadius: "999px", padding: "3px 10px", fontSize: "11px", fontWeight: 700, flexShrink: 0 }}>
+                    {alert.status}
+                  </span>
+                </motion.div>
+              );
+            })}
+
+            {/* Capability tags */}
+            <div style={{ marginTop: "auto", paddingTop: "16px", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+              <div style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "rgba(255,255,255,0.35)", marginBottom: "12px" }}>
+                System capabilities
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+                {["Mobile access", "Workflow status", "KPI tracking", "AI insight feed", "Site-level view"].map((tag, i) => (
+                  <motion.span
+                    key={tag}
+                    initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
+                    transition={{ delay: 0.5 + i * 0.05 }}
+                    style={{ display: "inline-block", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "999px", padding: "5px 12px", fontSize: "12px", fontWeight: 500, color: "rgba(255,255,255,0.55)", cursor: "default" }}
+                  >
+                    {tag}
+                  </motion.span>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
     </section>
   );
 }

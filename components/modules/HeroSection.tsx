@@ -5,286 +5,126 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ModuleData } from "@/lib/module";
-import {
-  AnimatedCardGrid,
-  AnimatedCardItem,
-} from "../AnimatedSection";
 
 interface Props {
   data: ModuleData;
 }
 
-interface StatusCard {
-  icon: (props: { className?: string }) => React.JSX.Element;
-  label: string;
-  value?: string;
-  iconBg: string;
-  iconColor: string;
-}
-
-const CheckCircleIcon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className}>
-    <path
-      d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
-      stroke="currentColor"
-      strokeWidth={1.8}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
-const BarChartIcon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className}>
-    <path
-      d="M4 20V10M12 20V4M20 20v-7"
-      stroke="currentColor"
-      strokeWidth={1.8}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
-const SettingsIcon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className}>
-    <path
-      d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
-      stroke="currentColor"
-      strokeWidth={1.8}
-    />
-    <path
-      d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"
-      stroke="currentColor"
-      strokeWidth={1.8}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
-const CloudIcon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className}>
-    <path
-      d="M7 18a4.5 4.5 0 0 1-.5-8.97A5.5 5.5 0 0 1 17.3 8.02 4 4 0 0 1 17 16H7Z"
-      stroke="currentColor"
-      strokeWidth={1.8}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
-const ShieldCheckIcon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className}>
-    <path
-      d="M12 3 4.5 6v5.5c0 4.5 3.2 7.6 7.5 9 4.3-1.4 7.5-4.5 7.5-9V6L12 3Z"
-      stroke="currentColor"
-      strokeWidth={1.8}
-      strokeLinejoin="round"
-    />
-    <path
-      d="m9.5 12 1.8 1.8L14.8 10"
-      stroke="currentColor"
-      strokeWidth={1.8}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
-const InfoIcon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className}>
-    <circle cx={12} cy={12} r={9} stroke="currentColor" strokeWidth={1.8} />
-    <path
-      d="M12 11v5.5M12 8v.01"
-      stroke="currentColor"
-      strokeWidth={1.8}
-      strokeLinecap="round"
-    />
-  </svg>
-);
-
-const statusCards: StatusCard[] = [
-  {
-    icon: CheckCircleIcon,
-    label: "All Systems Active",
-    value: "100% Uptime",
-    iconBg: "bg-green-100",
-    iconColor: "text-green-600",
-  },
-  {
-    icon: BarChartIcon,
-    label: "Total Records",
-    value: "1.2M",
-    iconBg: "bg-blue-100",
-    iconColor: "text-blue-600",
-  },
-  {
-    icon: SettingsIcon,
-    label: "API Requests",
-    value: "50k / hr",
-    iconBg: "bg-purple-100",
-    iconColor: "text-purple-600",
-  },
-  {
-    icon: CloudIcon,
-    label: "Data Synchronization",
-    value: "All Nodes Synced",
-    iconBg: "bg-sky-100",
-    iconColor: "text-sky-600",
-  },
-  {
-    icon: ShieldCheckIcon,
-    label: "Active Audits",
-    value: "3",
-    iconBg: "bg-blue-100",
-    iconColor: "text-blue-600",
-  },
-  {
-    icon: InfoIcon,
-    label: "Integration Map",
-    iconBg: "bg-blue-100",
-    iconColor: "text-blue-600",
-  },
-];
 
 export default function HeroSection({ data }: Props) {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-gray-50 to-white">
-      <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/modules/Module-Page.webp"
-            alt="Module background"
-            fill
-            priority
-            className="object-cover object-right"
-          />
-        </div>
+    <section style={{ padding: "56px 0 80px", background: "#fff", borderBottom: "1px solid #EBEEF4" }}>
+      <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "0 24px", display: "flex", flexWrap: "wrap", gap: "56px", alignItems: "center" }}>
 
-        <div className="absolute inset-0 bg-gradient-to-r from-white from-25% via-white/60 via-55% to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-white" />
-      </div>
+        {/* Left column */}
+        <div style={{ flex: "1 1 460px", minWidth: 0 }}>
+          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0, ease: "easeOut" }}>
+            <div style={{ fontSize: "13px", color: "#4B5368", marginBottom: "20px" }}>
+              <Link href="/clms" style={{ color: "#4B5368", textDecoration: "none" }}>Contract Labour</Link>
+              {" / "}
+              <span style={{ color: "#141A3A", fontWeight: 600 }}>{data.badge}</span>
+            </div>
+          </motion.div>
 
-      <motion.div
-        className="pointer-events-none absolute right-0 top-0 z-0 h-[31.25rem] w-[31.25rem] rounded-full bg-blue-500 opacity-30 blur-[80px]"
-        animate={{ opacity: [0.2, 0.35, 0.2] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-      />
+          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.1, ease: "easeOut" }}>
+            <span style={{ display: "inline-block", border: "1px solid #EBEEF4", borderRadius: "999px", padding: "7px 16px", fontSize: "13px", marginBottom: "22px", color: "#4B5368", background: "var(--tint)" }}>
+              {data.badge}
+            </span>
+          </motion.div>
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-16 md:grid-cols-2 md:py-24 lg:px-8 relative z-10">
-        <div className="flex flex-col justify-center">
-          <div className="mb-5 inline-flex w-max items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
-            <span className="h-1.5 w-1.5 rounded-full bg-blue-500 animate-pulse" />
-            {data.badge}
-          </div>
+          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.2, ease: "easeOut" }}>
+            <h1 style={{ fontWeight: 600, fontSize: "clamp(36px, 4.5vw, 54px)", lineHeight: 1.08, letterSpacing: "-0.025em", margin: "0 0 24px", color: "#141A3A" }}>
+              {data.title}
+            </h1>
+          </motion.div>
 
-          <h1 className="text-4xl font-bold leading-[1.08] tracking-tight text-gray-900 md:text-5xl">
-            {data.title}
-          </h1>
+          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.3, ease: "easeOut" }}>
+            <p style={{ fontSize: "17px", lineHeight: 1.7, margin: "0 0 32px", maxWidth: "520px", color: "#2B3150" }}>
+              {data.description}
+            </p>
+          </motion.div>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-gray-500 md:text-lg">
-            {data.description}
-          </p>
+          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.4, ease: "easeOut" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginBottom: "40px" }}>
+              <a href="/contact" style={{ background: "var(--primary)", color: "#fff", textDecoration: "none", padding: "13px 24px", borderRadius: "999px", fontWeight: 500, fontSize: "15px", display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                Book a demo
+                <svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </a>
+              <Link href="/clms" style={{ background: "#fff", color: "#141A3A", border: "1px solid #EBEEF4", textDecoration: "none", padding: "12px 24px", borderRadius: "999px", fontWeight: 500, fontSize: "15px", display: "inline-flex", alignItems: "center" }}>
+                All modules
+              </Link>
+            </div>
+          </motion.div>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/contact" className="group rounded-xl bg-[var(--inops-blue)] px-5 py-3 text-sm font-bold text-white shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg hover:to-blue-500">
-              Book a Demo
-            </Link>
-            <Link href="/contract-labour-management" className="group flex items-center gap-2 rounded-xl border border-gray-200 bg-white/80 backdrop-blur-sm px-5 py-3 text-sm font-bold text-gray-700 shadow-sm transition-all hover:bg-gray-50 hover:-translate-y-0.5 hover:border-blue-200">
-              All CLMS Modules
-              <span className="opacity-0 -translate-x-2 transition-all group-hover:opacity-100 group-hover:translate-x-0 text-blue-600">→</span>
-            </Link>
-          </div>
-
-          <AnimatedCardGrid className="mt-10 grid grid-cols-3 gap-3">
-            {data.metrics.map((metric) => {
-              const parts = metric.split(" ");
-              const num = parts[0];
-              const label = parts.slice(1).join(" ");
-              return (
-                <AnimatedCardItem key={metric} direction="bottom">
-                  <div className="h-full rounded-2xl border border-gray-100 bg-white/60 backdrop-blur-md px-3 py-4 shadow-sm transition-shadow hover:shadow-md">
-                    <div className="text-xl font-extrabold text-gray-900">
-                      {num}
+          {/* Metrics strip */}
+          {data.metrics.length > 0 && (
+            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.5, ease: "easeOut" }}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+                {data.metrics.map((metric, i) => {
+                  const parts = metric.split(" ");
+                  const num = parts[0];
+                  const label = parts.slice(1).join(" ");
+                  return (
+                    <div key={i} style={{ background: "var(--tint)", borderRadius: "12px", padding: "12px 16px", minWidth: "90px" }}>
+                      <div style={{ fontWeight: 700, fontSize: "20px", color: "#141A3A" }}>{num}</div>
+                      <div style={{ fontSize: "11px", color: "#4B5368", marginTop: "2px" }}>{label}</div>
                     </div>
-                    <div className="mt-1 text-xs text-gray-500">{label}</div>
-                  </div>
-                </AnimatedCardItem>
-              );
-            })}
-          </AnimatedCardGrid>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
         </div>
-        <div className="flex items-center justify-center">
+
+        {/* Right column */}
+        <div style={{ flex: "1 1 460px", minWidth: 0 }}>
           {data.heroImage ? (
             <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.8, ease: [0.33, 1, 0.68, 1] }}
-              className="w-full max-w-lg"
+              initial={{ opacity: 0, y: 32 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.3, ease: "easeOut" }}
+              style={{ borderRadius: "16px", overflow: "hidden", border: "1px solid #EBEEF4", boxShadow: "0 18px 48px rgba(20,26,58,0.1)" }}
             >
-              <div className="relative overflow-hidden rounded-2xl border border-gray-100 shadow-xl">
-                <Image
-                  src={data.heroImage}
-                  alt={`${data.title} screenshot`}
-                  width={640}
-                  height={400}
-                  className="w-full h-auto object-cover"
-                />
-              </div>
+              <Image src={data.heroImage} alt={`${data.title} screenshot`} width={640} height={400} style={{ width: "100%", height: "auto", display: "block" }} />
             </motion.div>
           ) : (
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.8, ease: [0.33, 1, 0.68, 1] }}
-            className="w-full max-w-md"
-          >
             <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="w-full rounded-2xl border border-gray-100 bg-white p-5 shadow-xl"
+              initial={{ opacity: 0, y: 32 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.3, ease: "easeOut" }}
+              style={{ background: "#fff", border: "1px solid #EBEEF4", borderRadius: "16px", boxShadow: "0 18px 48px rgba(20,26,58,0.1)", padding: "24px" }}
             >
-              <div className="flex items-center gap-5 border-b border-gray-100 text-sm font-semibold">
-                <button className="border-b-2 border-blue-400 pb-3 text-blue-600">
-                  Status
-                </button>
+              {/* Header */}
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px", paddingBottom: "16px", borderBottom: "1px solid #EBEEF4" }}>
+                <div style={{ fontWeight: 700, fontSize: "15px", color: "#141A3A" }}>{data.title} · Console</div>
+                <span style={{ background: "#E6F6EE", color: "#15803D", padding: "3px 10px", borderRadius: "999px", fontSize: "12px", fontWeight: 600 }}>Live</span>
               </div>
-
-              <h3 className="mt-4 text-lg font-bold text-gray-900">
-                Real-time System Insights
-              </h3>
-              <p className="mt-1 !text-sm text-gray-500">
-                Monitor Key Metrics and Integration Status Across Your Organization
-              </p>
-
-              <div className="mt-5 grid grid-cols-3 gap-3">
-                {statusCards.map(({ icon: Icon, label, value, iconBg, iconColor }, i) => (
-                  <motion.div
-                    key={label}
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: 0.2 + i * 0.1 }}
-                    className="rounded-xl border border-gray-100 bg-white p-3 shadow-sm transition-shadow hover:shadow-md"
-                  >
-                    <div className={`mb-2 flex h-8 w-8 items-center justify-center rounded-full ${iconBg}`}>
-                      <Icon className={`h-4 w-4 ${iconColor}`} />
-                    </div>
-                    <div className="!text-[11px] text-gray-500">{label}</div>
-                    {value && (
-                      <div className="mt-0.5 !text-sm font-bold text-gray-900">
-                        {value}
-                      </div>
-                    )}
-                  </motion.div>
+              {/* Status cards */}
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "10px" }}>
+                {[
+                  { label: "All Systems", value: "Active", color: "#15803D" },
+                  { label: "Total Records", value: "1.2M" },
+                  { label: "API Requests", value: "50k/hr" },
+                  { label: "Nodes Synced", value: "All" },
+                  { label: "Active Audits", value: "3" },
+                  { label: "Uptime", value: "99.9%" },
+                ].map(({ label, value, color }) => (
+                  <div key={label} style={{ border: "1px solid #EBEEF4", borderRadius: "10px", padding: "10px 12px" }}>
+                    <div style={{ fontSize: "11px", color: "#6B7286" }}>{label}</div>
+                    <div style={{ fontWeight: 700, fontSize: "17px", color: color || "#141A3A" }}>{value}</div>
+                  </div>
                 ))}
               </div>
+              {/* Monitor bar */}
+              <div style={{ marginTop: "14px", background: "var(--tint)", borderRadius: "10px", padding: "12px 14px" }}>
+                <div style={{ fontSize: "11px", color: "#4B5368", marginBottom: "8px", fontWeight: 600 }}>Real-time System Insights</div>
+                <div style={{ display: "flex", alignItems: "flex-end", gap: "4px", height: "36px" }}>
+                  {[65, 80, 55, 90, 70, 85, 60, 95, 75, 88, 72, 92].map((h, i) => (
+                    <div key={i} style={{ flex: 1, background: "var(--primary)", borderRadius: "3px 3px 0 0", height: `${h}%`, opacity: 0.6 + i * 0.03 }} />
+                  ))}
+                </div>
+              </div>
             </motion.div>
-          </motion.div>
           )}
         </div>
       </div>

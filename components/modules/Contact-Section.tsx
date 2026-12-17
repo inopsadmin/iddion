@@ -1,64 +1,65 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ModuleData } from "@/lib/module";
-import {
-  AnimatedSection,
-  AnimatedHeading,
-  AnimatedParagraph,
-  AnimatedCardGrid,
-  AnimatedCardItem,
-} from "../AnimatedSection";
 
 export default function ContactSection({ data }: { data: ModuleData }) {
   return (
-    <>
-      <section className="relative bg-white pb-16 md:pb-20 xl:pb-24">
-        <AnimatedSection className="mx-auto max-w-7xl px-6 lg:px-8">
-          
-          <motion.div
-            initial={{ opacity: 0, y: 40, scale: 0.95 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="relative flex flex-col gap-8 overflow-hidden rounded-[2rem] border border-gray-100 p-8 shadow-xl md:flex-row md:items-center md:justify-between md:p-12 xl:p-16"
-            style={{
-              background: "linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%)",
-            }}
-          >
-            <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-blue-400/10 blur-[60px] pointer-events-none" />
-            <div className="absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-indigo-400/10 blur-[60px] pointer-events-none" />
+    <section style={{ padding: "0 0 72px", background: "#fff" }}>
+      <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "0 24px" }}>
+        <motion.div
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.65, ease: [0.33, 1, 0.68, 1] }}
+          style={{
+            background: "#141A3A",
+            borderRadius: "18px",
+            padding: "clamp(32px, 5vw, 64px)",
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "32px",
+            overflow: "hidden",
+            position: "relative",
+          }}
+        >
+          {/* Background accent */}
+          <div aria-hidden style={{ position: "absolute", right: "-60px", top: "-60px", width: "280px", height: "280px", background: "var(--primary)", borderRadius: "50%", opacity: 0.08, pointerEvents: "none" }} />
 
-            <div className="relative z-10 max-w-2xl">
-              <h2 className="text-3xl font-black tracking-tight text-gray-900 md:text-4xl xl:text-5xl">
-                Ready to take control?
-              </h2>
-              <p className="mt-4 text-base font-medium text-gray-700 xl:text-lg">
-                {data.cta}
-              </p>
-              <p className="mt-2 text-sm text-gray-500 xl:mt-3 xl:text-base">
-                Request an Iddion RegX live demo tailored to your sites, workforce scale, and
-                compliance requirements.
-              </p>
-            </div>
+          {/* Text */}
+          <div style={{ flex: "1 1 360px", minWidth: 0, position: "relative", zIndex: 1 }}>
+            <h2 style={{ fontWeight: 600, fontSize: "clamp(28px, 3.5vw, 42px)", letterSpacing: "-0.025em", color: "#fff", margin: "0 0 16px", lineHeight: 1.1 }}>
+              Ready to take control?
+            </h2>
+            <p style={{ fontSize: "16px", color: "rgba(255,255,255,0.65)", lineHeight: 1.65, margin: "0 0 10px", maxWidth: "480px" }}>
+              {data.cta}
+            </p>
+            <p style={{ fontSize: "14px", color: "rgba(255,255,255,0.4)", margin: 0, maxWidth: "420px", lineHeight: 1.65 }}>
+              Request an Iddion RegX live demo tailored to your sites, workforce scale, and compliance requirements.
+            </p>
+          </div>
 
-            <div className="relative z-10 flex shrink-0 flex-col gap-3 sm:flex-row sm:flex-wrap md:flex-col lg:flex-row">
-              <button className="group relative overflow-hidden rounded-xl bg-[var(--inops-blue)] px-6 py-3.5 text-sm font-bold text-white shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-500/20 xl:px-8 xl:py-4 xl:text-base">
-                <span className="relative z-10">Request a Demo</span>
-                <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 ease-in-out group-hover:translate-x-full" />
-              </button>
-              
-              <button className="group flex items-center justify-center gap-2 rounded-xl border border-blue-200/60 bg-white/80 px-6 py-3.5 text-sm font-bold text-gray-700 shadow-sm backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:bg-white xl:px-8 xl:py-4 xl:text-base">
-                Explore the platform
-                <span className="text-blue-600 transition-transform duration-300 group-hover:translate-x-1">
-                  →
-                </span>
-              </button>
-            </div>
-          </motion.div>
-          
-        </AnimatedSection>
-      </section>
-    </>
+          {/* Buttons */}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", flexShrink: 0, position: "relative", zIndex: 1 }}>
+            <Link
+              href="/contact"
+              style={{ background: "var(--primary)", color: "#fff", textDecoration: "none", padding: "13px 26px", borderRadius: "999px", fontWeight: 500, fontSize: "15px", display: "inline-flex", alignItems: "center", gap: "8px" }}
+            >
+              Request a demo
+              <svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </Link>
+            <Link
+              href="/clms"
+              style={{ background: "rgba(255,255,255,0.08)", color: "#fff", border: "1px solid rgba(255,255,255,0.15)", textDecoration: "none", padding: "12px 24px", borderRadius: "999px", fontWeight: 500, fontSize: "15px", display: "inline-flex", alignItems: "center" }}
+            >
+              Explore platform
+            </Link>
+          </div>
+        </motion.div>
+      </div>
+    </section>
   );
 }

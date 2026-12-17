@@ -2,80 +2,89 @@
 
 import { motion } from "framer-motion";
 import { ModuleData } from "@/lib/module";
-import {
-  AnimatedSection,
-  AnimatedHeading,
-  AnimatedParagraph,
-  AnimatedCardGrid,
-  AnimatedCardItem,
-} from "../AnimatedSection";
 
-interface Props {
-  data: ModuleData;
-}
-
-export default function ChallengeSection({ data }: Props) {
+export default function ChallengeSection({ data }: { data: ModuleData }) {
   return (
-    <section className="border-t border-gray-100 bg-white py-16 md:py-24 overflow-hidden">
-      <AnimatedSection className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <section style={{ padding: "72px 0", background: "var(--tint)", borderTop: "1px solid #EBEEF4" }}>
+      <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "0 24px" }}>
+
+        {/* Section header */}
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "16px", marginBottom: "48px" }}>
           <div>
-            <AnimatedHeading as="h2" className="text-3xl font-bold tracking-tight text-gray-900 md:text-4xl">
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              transition={{ duration: 0.55, delay: 0 }}
+              style={{ fontWeight: 600, fontSize: "clamp(28px, 3vw, 40px)", letterSpacing: "-0.02em", margin: 0, color: "#141A3A" }}
+            >
               The challenge
-            </AnimatedHeading>
-            <AnimatedParagraph className="mt-3 max-w-2xl text-base leading-relaxed text-gray-500">
-              Enterprises operating at scale face compounding workforce risks
-              that manual processes and fragmented systems cannot resolve in
-              time.
-            </AnimatedParagraph>
+            </motion.h2>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              transition={{ duration: 0.55, delay: 0.1 }}
+              style={{ fontSize: "16px", color: "#4B5368", marginTop: "10px", maxWidth: "560px", lineHeight: 1.65 }}
+            >
+              Enterprises operating at scale face compounding workforce risks that manual processes and fragmented systems cannot resolve in time.
+            </motion.p>
           </div>
-          
-          <motion.span 
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="w-max shrink-0 text-sm font-semibold uppercase tracking-wider text-blue-500/80"
+          <motion.span
+            initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              transition={{ duration: 0.55, delay: 0.15 }}
+            style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--primary)", background: "var(--primary-soft)", borderRadius: "999px", padding: "5px 14px" }}
           >
             Why it matters
           </motion.span>
         </div>
-        <AnimatedCardGrid className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <AnimatedCardItem direction="bottom" className="h-full">
-            <div className="flex h-full flex-col justify-center rounded-3xl border border-gray-100 bg-gradient-to-br from-gray-50 to-white p-8 shadow-sm transition-shadow hover:shadow-md">
-              <p className="text-xl leading-snug text-gray-900 md:text-2xl">
-                {data.subDescription}
-              </p>
-            </div>
-          </AnimatedCardItem>
-          <AnimatedCardItem direction="bottom" className="h-full">
-            <div className="flex h-full flex-col rounded-[2rem] border border-gray-100 bg-gradient-to-bl from-gray-50 to-white p-8 shadow-sm transition-shadow hover:shadow-md">
-              <p className="mb-6 text-xs font-bold uppercase tracking-wider text-gray-400">
-                Key operational challenges
-              </p>  
-              <div className="flex flex-wrap gap-2.5">
-                {data.challenges.map((challenge, i) => (
-                  <motion.span
-                    key={challenge}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.3 + (i * 0.05), type: "spring", stiffness: 200 }}
-                    whileHover={{ scale: 1.05, y: -2 }}
-                    className="cursor-default rounded-full border px-4 py-2 text-sm font-medium text-gray-700 shadow-sm transition-shadow hover:shadow"
-                    style={{
-                      background: "color-mix(in srgb, #0F7FFF 8%, #FAFAFA)",
-                      borderColor: "color-mix(in srgb, #0F7FFF 20%, #EAEAEA)",
-                    }}
-                  >
-                    {challenge}
-                  </motion.span>
-                ))}
-              </div>
-            </div>
-          </AnimatedCardItem>
 
-        </AnimatedCardGrid>
-      </AnimatedSection>
+        {/* Two-column layout */}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "24px" }}>
+
+          {/* Sub-description */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              transition={{ duration: 0.55, delay: 0.1 }}
+            style={{ background: "#fff", borderRadius: "14px", border: "1px solid #EBEEF4", padding: "32px", boxShadow: "0 2px 12px rgba(20,26,58,0.05)", display: "flex", alignItems: "center" }}
+          >
+            <p style={{ fontSize: "clamp(18px, 2vw, 22px)", lineHeight: 1.55, color: "#141A3A", fontWeight: 500, margin: 0 }}>
+              {data.subDescription}
+            </p>
+          </motion.div>
+
+          {/* Challenge tags */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              transition={{ duration: 0.55, delay: 0.2 }}
+            style={{ background: "#fff", borderRadius: "14px", border: "1px solid #EBEEF4", padding: "32px", boxShadow: "0 2px 12px rgba(20,26,58,0.05)" }}
+          >
+            <p style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#4B5368", marginBottom: "20px" }}>
+              Key operational challenges
+            </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+              {data.challenges.map((challenge, i) => (
+                <motion.span
+                  key={challenge}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.25 + i * 0.04, type: "spring", stiffness: 200 }}
+                  style={{
+                    display: "inline-block",
+                    border: "1px solid #EBEEF4",
+                    borderRadius: "999px",
+                    padding: "7px 16px",
+                    fontSize: "13px",
+                    fontWeight: 500,
+                    color: "#2B3150",
+                    background: "var(--tint)",
+                    cursor: "default",
+                  }}
+                >
+                  {challenge}
+                </motion.span>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </div>
     </section>
   );
 }

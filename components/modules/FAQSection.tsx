@@ -2,64 +2,55 @@
 
 import { useState } from "react";
 import { ModuleData } from "@/lib/module";
-import { AnimatedSection, AnimatedHeading } from "../AnimatedSection";
 
 export default function FAQSection({ data }: { data: ModuleData }) {
   const [showAll, setShowAll] = useState(false);
-
-  const INITIAL_FAQ_COUNT = 8;
+  const INITIAL_COUNT = 8;
   const faqItems = data.faq || [];
-  const hasMoreThanFive = faqItems.length > INITIAL_FAQ_COUNT;
-
   if (!faqItems.length) return null;
 
   return (
-    <section className="border-t border-gray-100 bg-gray-50 py-16 md:py-24">
-      <AnimatedSection className="mx-auto max-w-3xl px-6 lg:px-8">
-        <AnimatedHeading
-          as="h2"
-          className="text-2xl font-bold tracking-tight text-gray-900 md:text-3xl mb-10"
-        >
+    <section style={{ padding: "72px 0", background: "#fff", borderTop: "1px solid #EBEEF4" }}>
+      <div style={{ maxWidth: "760px", margin: "0 auto", padding: "0 24px" }}>
+        <h2 style={{ fontWeight: 600, fontSize: "clamp(24px, 3vw, 36px)", letterSpacing: "-0.02em", color: "#141A3A", marginBottom: "40px" }}>
           Frequently asked questions
-        </AnimatedHeading>
-        <dl className="flex flex-col divide-y divide-gray-200">
+        </h2>
+        <dl style={{ margin: 0, padding: 0 }}>
           {faqItems.map((item, i) => (
-            <details key={item.question} className={`group py-5${!showAll && i >= INITIAL_FAQ_COUNT ? " hidden" : ""}`}>
-              <summary className="flex w-full cursor-pointer list-none items-start justify-between text-left marker:hidden [&::-webkit-details-marker]:hidden">
-                <span className="text-base font-semibold text-gray-900">{item.question}</span>
-                <span className="ml-6 mt-0.5 flex-shrink-0 text-gray-400 select-none transition-transform duration-200 group-open:rotate-45">+</span>
+            <details
+              key={item.question}
+              style={{ display: !showAll && i >= INITIAL_COUNT ? "none" : "block", borderBottom: "1px solid #EBEEF4" }}
+            >
+              <summary
+                style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", padding: "18px 0", cursor: "pointer", listStyle: "none", gap: "16px" }}
+              >
+                <span style={{ fontWeight: 600, fontSize: "15px", color: "#141A3A", lineHeight: 1.5 }}>{item.question}</span>
+                <span style={{ color: "#4B5368", fontSize: "20px", lineHeight: 1, flexShrink: 0, marginTop: "1px", fontWeight: 300 }}>+</span>
               </summary>
-              <dd className="mt-3 text-sm leading-relaxed text-gray-600">{item.answer}</dd>
+              <dd style={{ fontSize: "14px", color: "#4B5368", lineHeight: 1.7, padding: "0 0 18px", margin: 0 }}>
+                {item.answer}
+              </dd>
             </details>
           ))}
         </dl>
 
-        {hasMoreThanFive && (
-          <div className="mt-6 pt-4 border-t border-gray-200">
+        {faqItems.length > INITIAL_COUNT && (
+          <div style={{ marginTop: "24px", paddingTop: "16px", borderTop: "1px solid #EBEEF4" }}>
             <button
               type="button"
               onClick={() => setShowAll(!showAll)}
-              className="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors duration-200 flex items-center gap-2"
+              style={{ background: "none", border: "none", color: "var(--primary)", fontSize: "14px", fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", gap: "6px", padding: 0 }}
             >
-              {showAll ? (
-                <>
-                  Show Less
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <path d="M18 15l-6-6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </>
-              ) : (
-                <>
-                  More questions
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </>
-              )}
+              {showAll ? "Show less" : "More questions"}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                {showAll
+                  ? <path d="M18 15l-6-6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                  : <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />}
+              </svg>
             </button>
           </div>
         )}
-      </AnimatedSection>
+      </div>
     </section>
   );
 }

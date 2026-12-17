@@ -2,71 +2,66 @@
 
 import { motion } from "framer-motion";
 import { ModuleData } from "@/lib/module";
-import {
-  AnimatedSection,
-  AnimatedHeading,
-  AnimatedParagraph,
-  AnimatedCardGrid,
-  AnimatedCardItem,
-} from "../AnimatedSection";
 
 export default function RoiSection({ data }: { data: ModuleData }) {
   return (
-    <section className="relative overflow-hidden border-t border-gray-100 bg-white py-16 md:py-20 xl:py-24">
-      <div className="pointer-events-none absolute -right-40 top-0 h-[37.5rem] w-[37.5rem] -translate-y-1/4 rounded-full bg-blue-50/50 blur-[100px]" />
+    <section style={{ padding: "72px 0", background: "var(--tint)", borderTop: "1px solid #EBEEF4" }}>
+      <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "0 24px" }}>
 
-      <AnimatedSection className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between xl:mb-16">
+        {/* Header */}
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "16px", marginBottom: "48px" }}>
           <div>
-            <AnimatedHeading as="h2" className="text-3xl font-bold tracking-tight text-gray-900 md:text-4xl xl:text-5xl">
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              transition={{ duration: 0.55, ease: [0.33, 1, 0.68, 1] }}
+              style={{ fontWeight: 600, fontSize: "clamp(28px, 3vw, 40px)", letterSpacing: "-0.02em", margin: 0, color: "#141A3A" }}
+            >
               Measurable outcomes
-            </AnimatedHeading>
-            <AnimatedParagraph className="mt-3 max-w-2xl text-base leading-relaxed text-gray-500 xl:mt-4 xl:text-lg">
-              Organisations using this platform report significant reductions in
-              operational risk, manual effort, and compliance exposure — with
-              returns visible within the first quarter.
-            </AnimatedParagraph>
+            </motion.h2>
+            <motion.p
+              initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              transition={{ duration: 0.55, delay: 0.1 }}
+              style={{ fontSize: "16px", color: "#4B5368", marginTop: "10px", maxWidth: "520px", lineHeight: 1.65 }}
+            >
+              Organisations using this platform report significant reductions in operational risk, manual effort, and compliance exposure — with returns visible within the first quarter.
+            </motion.p>
           </div>
-          <motion.span 
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="w-max shrink-0 text-xs font-semibold uppercase tracking-wider text-blue-500/80 md:text-sm"
+          <motion.span
+            initial={{ opacity: 0, x: 16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.15 }}
+            style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--primary)", background: "var(--primary-soft)", borderRadius: "999px", padding: "5px 14px" }}
           >
             Proven enterprise value
           </motion.span>
         </div>
-        <AnimatedCardGrid className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:gap-6">
+
+        {/* ROI cards */}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "16px" }}>
           {data.roi.map((item, i) => {
-            const primaryMetric = item.title.split(" ")[0];
-            
+            const metricWord = item.title.split(" ")[0];
             return (
-              <AnimatedCardItem key={item.title} direction="bottom" className="h-full">
-                <div className="group flex h-full flex-col justify-between rounded-3xl border border-gray-100 p-6 shadow-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-100 hover:shadow-[0_10px_30px_rgba(15,127,255,0.06)] xl:p-8"
-                     style={{ background: "linear-gradient(135deg, #ffffff 0%, rgba(249,250,251,0.8) 100%)" }}
-                >
-                  <div>
-                    <motion.div 
-                      className="mb-4 text-5xl font-black leading-none tracking-tighter text-transparent bg-clip-text transition-transform duration-300 group-hover:scale-105 group-hover:origin-left xl:mb-5 xl:text-6xl"
-                      style={{ backgroundImage: "linear-gradient(135deg, #0F7FFF, #31d4ff)" }}
-                    >
-                      {primaryMetric}
-                    </motion.div>
-                    
-                    <h3 className="mb-2 text-lg font-bold leading-snug text-gray-900 transition-colors group-hover:text-blue-900 xl:text-xl">
-                      {item.title}
-                    </h3>
-                  </div>
-                  
-                  <p className="mt-2 text-sm leading-relaxed text-gray-500 xl:text-base">
-                    {item.description}
-                  </p>
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.55, delay: 0.1 + i * 0.07, ease: [0.33, 1, 0.68, 1] }}
+                style={{ background: "#fff", border: "1px solid #EBEEF4", borderRadius: "14px", padding: "28px 24px", boxShadow: "0 2px 12px rgba(20,26,58,0.05)", display: "flex", flexDirection: "column" }}
+              >
+                <div style={{ fontSize: "clamp(36px, 4vw, 48px)", fontWeight: 800, letterSpacing: "-0.03em", color: "var(--primary)", lineHeight: 1, marginBottom: "12px" }}>
+                  {metricWord}
                 </div>
-              </AnimatedCardItem>
+                <div style={{ fontWeight: 600, fontSize: "16px", color: "#141A3A", marginBottom: "8px" }}>
+                  {item.title}
+                </div>
+                <p style={{ fontSize: "14px", color: "#4B5368", lineHeight: 1.65, margin: 0 }}>
+                  {item.description}
+                </p>
+              </motion.div>
             );
           })}
-        </AnimatedCardGrid>
-      </AnimatedSection>
+        </div>
+      </div>
     </section>
   );
 }
