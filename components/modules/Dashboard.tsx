@@ -27,8 +27,8 @@ export default function Dashboard({ data }: { data: ModuleData }) {
 
   return (
     <section className="relative w-full overflow-hidden bg-[#071a34] py-16 md:py-20 xl:py-24">
-      <div className="pointer-events-none absolute -left-40 top-20 h-125 w-125 rounded-full bg-blue-600/10 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-40 bottom-0 h-100 w-100 rounded-full bg-emerald-600/10 blur-[120px]" />
+      <div className="pointer-events-none absolute -left-40 top-20 h-[31.25rem] w-[31.25rem] rounded-full bg-blue-600/10 blur-[120px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-[25rem] w-[25rem] rounded-full bg-emerald-600/10 blur-[120px]" />
 
       <AnimatedSection className="relative z-10 mx-auto max-w-7xl px-4 md:px-6 xl:px-8">
         <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between xl:mb-12">
@@ -59,7 +59,7 @@ export default function Dashboard({ data }: { data: ModuleData }) {
           
           <AnimatedCardItem direction="bottom" className="h-full">
             <div
-              className="flex h-full flex-col rounded-3xl border border-white/10 p-5 shadow-[0_14px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl md:p-6 xl:rounded-4xl xl:p-8"
+              className="flex h-full flex-col rounded-3xl border border-white/10 p-5 shadow-[0_14px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl md:p-6 xl:rounded-[2rem] xl:p-8"
               style={{ background: "linear-gradient(180deg, rgba(7,20,36,0.8) 0%, rgba(13,31,52,0.9) 100%)" }}
             >
               <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/5 pb-4 xl:mb-6">
@@ -113,7 +113,7 @@ export default function Dashboard({ data }: { data: ModuleData }) {
                       </motion.div>
                     ))}
                   </div>
-                  <div className="rounded-2xl border border-white/10 bg-linear-to-b from-[#f7fbff] to-[#ebf5ff] p-2.5 xl:p-3">
+                  <div className="rounded-2xl border border-white/10 bg-gradient-to-b from-[#f7fbff] to-[#ebf5ff] p-2.5 xl:p-3">
                     <div className="rounded-xl bg-white p-2.5 text-[#0d1f34] shadow-sm xl:p-3">
                       <div className="mb-2.5 flex justify-between text-[9px] font-bold uppercase tracking-wide md:text-[10px]">
                         <span className="text-gray-500">Mobile app</span>
@@ -127,7 +127,7 @@ export default function Dashboard({ data }: { data: ModuleData }) {
                             whileInView={{ opacity: 1, scale: 1 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.6 + i * 0.05 }}
-                            className="h-8 rounded-lg border border-[#d9eaf6] bg-linear-to-br from-[#e6f1f9] to-[#f4f9fd] xl:h-10"
+                            className="h-8 rounded-lg border border-[#d9eaf6] bg-gradient-to-br from-[#e6f1f9] to-[#f4f9fd] xl:h-10"
                           />
                         ))}
                       </div>
@@ -166,7 +166,7 @@ export default function Dashboard({ data }: { data: ModuleData }) {
           </AnimatedCardItem>
           <AnimatedCardItem direction="bottom" className="h-full">
             <div
-              className="flex h-full flex-col rounded-3xl border border-white/10 p-5 shadow-[0_14px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl md:p-6 xl:rounded-4xl xl:p-8"
+              className="flex h-full flex-col rounded-3xl border border-white/10 p-5 shadow-[0_14px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl md:p-6 xl:rounded-[2rem] xl:p-8"
               style={{ background: "linear-gradient(180deg, rgba(7,20,36,0.8) 0%, rgba(13,31,52,0.9) 100%)" }}
             >
               <h3 className="mb-5 text-xl font-bold text-white xl:mb-6 xl:text-2xl">

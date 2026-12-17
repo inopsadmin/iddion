@@ -13,7 +13,7 @@ import {
 export default function RoiSection({ data }: { data: ModuleData }) {
   return (
     <section className="relative overflow-hidden border-t border-gray-100 bg-white py-16 md:py-20 xl:py-24">
-      <div className="pointer-events-none absolute -right-40 top-0 h-150 w-150 -translate-y-1/4 rounded-full bg-blue-50/50 blur-[100px]" />
+      <div className="pointer-events-none absolute -right-40 top-0 h-[37.5rem] w-[37.5rem] -translate-y-1/4 rounded-full bg-blue-50/50 blur-[100px]" />
 
       <AnimatedSection className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between xl:mb-16">

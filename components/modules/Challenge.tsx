@@ -41,14 +41,14 @@ export default function ChallengeSection({ data }: Props) {
         </div>
         <AnimatedCardGrid className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <AnimatedCardItem direction="bottom" className="h-full">
-            <div className="flex h-full flex-col justify-center rounded-3xl border border-gray-100 bg-linear-to-br from-gray-50 to-white p-8 shadow-sm transition-shadow hover:shadow-md">
+            <div className="flex h-full flex-col justify-center rounded-3xl border border-gray-100 bg-gradient-to-br from-gray-50 to-white p-8 shadow-sm transition-shadow hover:shadow-md">
               <p className="text-xl leading-snug text-gray-900 md:text-2xl">
                 {data.subDescription}
               </p>
             </div>
           </AnimatedCardItem>
           <AnimatedCardItem direction="bottom" className="h-full">
-            <div className="flex h-full flex-col rounded-4xl border border-gray-100 bg-linear-to-bl from-gray-50 to-white p-8 shadow-sm transition-shadow hover:shadow-md">
+            <div className="flex h-full flex-col rounded-[2rem] border border-gray-100 bg-gradient-to-bl from-gray-50 to-white p-8 shadow-sm transition-shadow hover:shadow-md">
               <p className="mb-6 text-xs font-bold uppercase tracking-wider text-gray-400">
                 Key operational challenges
               </p>  

@@ -20,7 +20,7 @@ export default function WorkflowSection({ data }: { data: ModuleData }) {
       }}
     >
       <div
-        className="pointer-events-none absolute left-1/2 top-0 h-100 w-200 -translate-x-1/2 rounded-full opacity-10 blur-[100px]"
+        className="pointer-events-none absolute left-1/2 top-0 h-[25rem] w-[50rem] -translate-x-1/2 rounded-full opacity-10 blur-[100px]"
         style={{ background: "radial-gradient(circle, #0F7FFF 0%, transparent 70%)" }}
       />
 

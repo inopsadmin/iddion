@@ -21,7 +21,7 @@ export default function ContactSection({ data }: { data: ModuleData }) {
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="relative flex flex-col gap-8 overflow-hidden rounded-4xl border border-gray-100 p-8 shadow-xl md:flex-row md:items-center md:justify-between md:p-12 xl:p-16"
+            className="relative flex flex-col gap-8 overflow-hidden rounded-[2rem] border border-gray-100 p-8 shadow-xl md:flex-row md:items-center md:justify-between md:p-12 xl:p-16"
             style={{
               background: "linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%)",
             }}
@@ -45,7 +45,7 @@ export default function ContactSection({ data }: { data: ModuleData }) {
             <div className="relative z-10 flex shrink-0 flex-col gap-3 sm:flex-row sm:flex-wrap md:flex-col lg:flex-row">
               <button className="group relative overflow-hidden rounded-xl bg-[var(--inops-blue)] px-6 py-3.5 text-sm font-bold text-white shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-500/20 xl:px-8 xl:py-4 xl:text-base">
                 <span className="relative z-10">Request a Demo</span>
-                <div className="absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 ease-in-out group-hover:translate-x-full" />
+                <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 ease-in-out group-hover:translate-x-full" />
               </button>
               
               <button className="group flex items-center justify-center gap-2 rounded-xl border border-blue-200/60 bg-white/80 px-6 py-3.5 text-sm font-bold text-gray-700 shadow-sm backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:bg-white xl:px-8 xl:py-4 xl:text-base">

@@ -151,7 +151,7 @@ const statusCards: StatusCard[] = [
 
 export default function HeroSection({ data }: Props) {
   return (
-    <section className="relative overflow-hidden bg-linear-to-b from-gray-50 to-white">
+    <section className="relative overflow-hidden bg-gradient-to-b from-gray-50 to-white">
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0">
           <Image
@@ -163,12 +163,12 @@ export default function HeroSection({ data }: Props) {
           />
         </div>
 
-        <div className="absolute inset-0 bg-linear-to-r from-white from-25% via-white/60 via-55% to-transparent" />
-        <div className="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-white" />
+        <div className="absolute inset-0 bg-gradient-to-r from-white from-25% via-white/60 via-55% to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-white" />
       </div>
 
       <motion.div
-        className="pointer-events-none absolute right-0 top-0 z-0 h-125 w-125 rounded-full bg-blue-500 opacity-30 blur-[80px]"
+        className="pointer-events-none absolute right-0 top-0 z-0 h-[31.25rem] w-[31.25rem] rounded-full bg-blue-500 opacity-30 blur-[80px]"
         animate={{ opacity: [0.2, 0.35, 0.2] }}
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
       />
@@ -257,7 +257,7 @@ export default function HeroSection({ data }: Props) {
               <h3 className="mt-4 text-lg font-bold text-gray-900">
                 Real-time System Insights
               </h3>
-              <p className="mt-1 text-sm! text-gray-500">
+              <p className="mt-1 !text-sm text-gray-500">
                 Monitor Key Metrics and Integration Status Across Your Organization
               </p>
 
@@ -274,9 +274,9 @@ export default function HeroSection({ data }: Props) {
                     <div className={`mb-2 flex h-8 w-8 items-center justify-center rounded-full ${iconBg}`}>
                       <Icon className={`h-4 w-4 ${iconColor}`} />
                     </div>
-                    <div className="text-[11px]! text-gray-500">{label}</div>
+                    <div className="!text-[11px] text-gray-500">{label}</div>
                     {value && (
-                      <div className="mt-0.5 text-sm! font-bold text-gray-900">
+                      <div className="mt-0.5 !text-sm font-bold text-gray-900">
                         {value}
                       </div>
                     )}

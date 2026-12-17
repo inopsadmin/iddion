@@ -36,7 +36,7 @@ export default function FeaturesSection({ data }: { data: ModuleData }) {
         </div>
         <AnimatedCardGrid className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <AnimatedCardItem direction="bottom" className="h-full">
-            <div className="flex h-full flex-col rounded-3xl border border-gray-100 bg-linear-to-br from-white to-gray-50/80 p-8 shadow-sm transition-shadow duration-300 hover:shadow-md">
+            <div className="flex h-full flex-col rounded-3xl border border-gray-100 bg-gradient-to-br from-white to-gray-50/80 p-8 shadow-sm transition-shadow duration-300 hover:shadow-md">
               <h3 className="mb-2 text-xl font-bold text-gray-900">
                 Iddion RegX Core capabilities
               </h3>
@@ -63,7 +63,7 @@ export default function FeaturesSection({ data }: { data: ModuleData }) {
             </div>
           </AnimatedCardItem>
           <AnimatedCardItem direction="bottom" className="h-full">
-            <div className="flex h-full flex-col rounded-3xl border border-gray-100 bg-linear-to-bl from-white to-gray-50/80 p-8 shadow-sm transition-shadow duration-300 hover:shadow-md">
+            <div className="flex h-full flex-col rounded-3xl border border-gray-100 bg-gradient-to-bl from-white to-gray-50/80 p-8 shadow-sm transition-shadow duration-300 hover:shadow-md">
               <div className="mb-5 flex items-center justify-between">
                 <h3 className="text-xl font-bold text-gray-900">
                   Live operational metrics

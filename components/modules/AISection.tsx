@@ -9,6 +9,7 @@ import {
   AnimatedCardGrid,
   AnimatedCardItem,
 } from "../AnimatedSection";
+import { AnyARecord } from "dns";
 
 export default function AISection({ data }: { data: ModuleData }) {
   const promptSuggestions = [
@@ -27,7 +28,7 @@ export default function AISection({ data }: { data: ModuleData }) {
       }}
     >
       <div
-        className="pointer-events-none absolute left-1/2 top-1/2 h-150 w-200 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-[0.15] blur-[120px]"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[37.5rem] w-[50rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-[0.15] blur-[120px]"
         style={{ background: "radial-gradient(circle, #8b5cf6 0%, transparent 70%)" }}
       />
 
@@ -57,7 +58,7 @@ export default function AISection({ data }: { data: ModuleData }) {
           
           <AnimatedCardItem direction="bottom" className="h-full">
             <div
-              className="flex h-full flex-col rounded-3xl p-6 shadow-[0_14px_40px_rgba(0,0,0,0.3)] backdrop-blur-xl xl:rounded-4xl xl:p-8"
+              className="flex h-full flex-col rounded-3xl p-6 shadow-[0_14px_40px_rgba(0,0,0,0.3)] backdrop-blur-xl xl:rounded-[2rem] xl:p-8"
               style={{
                 background: "rgba(255,255,255,0.03)",
                 border: "1px solid rgba(255,255,255,0.08)",
@@ -77,7 +78,7 @@ export default function AISection({ data }: { data: ModuleData }) {
               </div>
               
               <div className="flex flex-col gap-3.5 xl:gap-4">
-                {data.aiInsights.map((insight, i) => (
+                {data.aiInsights.map((insight:any, i:any) => (
                   <motion.div
                     key={insight}
                     initial={{ opacity: 0, y: 15 }}
@@ -98,7 +99,7 @@ export default function AISection({ data }: { data: ModuleData }) {
           </AnimatedCardItem>
           <AnimatedCardItem direction="bottom" className="h-full">
             <div
-              className="flex h-full flex-col rounded-3xl p-6 shadow-[0_14px_40px_rgba(0,0,0,0.3)] backdrop-blur-xl xl:rounded-4xl xl:p-8"
+              className="flex h-full flex-col rounded-3xl p-6 shadow-[0_14px_40px_rgba(0,0,0,0.3)] backdrop-blur-xl xl:rounded-[2rem] xl:p-8"
               style={{
                 background: "rgba(255,255,255,0.03)",
                 border: "1px solid rgba(255,255,255,0.08)",
