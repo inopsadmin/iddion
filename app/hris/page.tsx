@@ -48,7 +48,7 @@ export default function HrisPage() {
             <div style={{ background: "#FFFFFF", borderRadius: "14px", boxShadow: "0 18px 40px rgba(20, 26, 58, 0.16)", padding: "18px", fontSize: "13px", position: "relative" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
                 <span style={{ fontWeight: "700", fontSize: "16px" }}>Employee directory</span>
-                <span style={{ background: "#E6F6EE", color: "#15803D", padding: "3px 10px", borderRadius: "999px", fontSize: "12px", fontWeight: "600" }}>Live</span>
+                <span style={{ background: "#FFF7E6", color: "#92400E", padding: "3px 10px", borderRadius: "999px", fontSize: "11px", fontWeight: "600" }}>Illustrative</span>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "12px", border: "1px solid #EEF0F5", borderRadius: "10px", padding: "10px 12px" }}>
@@ -276,7 +276,10 @@ export default function HrisPage() {
                 </div>
               </div>
               <div style={{ background: "#FFFFFF", borderRadius: "14px", boxShadow: "0 18px 40px rgba(20, 26, 58, 0.12)", padding: "18px" }}>
-                <div style={{ color: "#6B7286", fontSize: "11px", fontWeight: "700", letterSpacing: "0.08em" }}>PAYROLL</div>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "4px" }}>
+                  <div style={{ color: "#6B7286", fontSize: "11px", fontWeight: "700", letterSpacing: "0.08em" }}>PAYROLL</div>
+                  <span style={{ background: "#FFF7E6", color: "#92400E", padding: "2px 8px", borderRadius: "999px", fontSize: "10px", fontWeight: "600" }}>Illustrative</span>
+                </div>
                 <div style={{ fontWeight: "700", fontSize: "16px", margin: "4px 0 12px" }}>Payroll summary</div>
                 <div style={{ fontSize: "30px", fontWeight: "800" }}>₹4,52,300</div>
                 <div style={{ color: "#6B7286", marginBottom: "12px" }}>Total net pay disbursed</div>

@@ -156,52 +156,52 @@ export default function ClmsPage() {
             <div style={{ background: "var(--tint)", borderRadius: "14px", padding: "26px", display: "flex", flexDirection: "column", gap: "10px" }}>
               <div style={{ fontWeight: "600", fontSize: "18px" }}>Attendance Management</div>
               <div style={{ fontSize: "15px", color: "#2B3150", flex: "1" }}>Track attendance in real time, apply shift and leave policies automatically, and push verified hours directly to payroll.</div>
-              <a href="#attendance" style={{ color: "var(--primary)", textDecoration: "none", fontWeight: "500" }}>Know more ›</a>
+              <a href="/clms/iddion-regx-modules/attendance-leave" style={{ color: "var(--primary)", textDecoration: "none", fontWeight: "500" }}>Know more ›</a>
             </div>
             <div style={{ background: "var(--tint)", borderRadius: "14px", padding: "26px", display: "flex", flexDirection: "column", gap: "10px" }}>
               <div style={{ fontWeight: "600", fontSize: "18px" }}>Contractor Payroll</div>
               <div style={{ fontSize: "15px", color: "#2B3150", flex: "1" }}>Calculate wages, statutory deductions and overtime with audit trails that stay compliant across every pay cycle.</div>
-              <a href="#payroll" style={{ color: "var(--primary)", textDecoration: "none", fontWeight: "500" }}>Know more ›</a>
+              <a href="/clms/iddion-regx-modules/wage-payroll" style={{ color: "var(--primary)", textDecoration: "none", fontWeight: "500" }}>Know more ›</a>
             </div>
             <div style={{ background: "var(--tint)", borderRadius: "14px", padding: "26px", display: "flex", flexDirection: "column", gap: "10px" }}>
               <div style={{ fontWeight: "600", fontSize: "18px" }}>Vendor & Contractor Management</div>
               <div style={{ fontSize: "15px", color: "#2B3150", flex: "1" }}>Manage vendor profiles, manpower allocation, renewals and site-level accountability from one central view.</div>
-              <a href="#vendors" style={{ color: "var(--primary)", textDecoration: "none", fontWeight: "500" }}>Know more ›</a>
+              <a href="/clms/iddion-regx-modules/contractor-management" style={{ color: "var(--primary)", textDecoration: "none", fontWeight: "500" }}>Know more ›</a>
             </div>
             <div style={{ background: "var(--tint)", borderRadius: "14px", padding: "26px", display: "flex", flexDirection: "column", gap: "10px" }}>
               <div style={{ fontWeight: "600", fontSize: "18px" }}>HR Dashboard & Workforce Analytics</div>
               <div style={{ fontSize: "15px", color: "#2B3150", flex: "1" }}>Give leadership real-time visibility into headcount, productivity, compliance posture and cost leakages.</div>
-              <a href="#analytics" style={{ color: "var(--primary)", textDecoration: "none", fontWeight: "500" }}>Know more ›</a>
+              <a href="/clms/iddion-regx-modules/cxo-dashboard" style={{ color: "var(--primary)", textDecoration: "none", fontWeight: "500" }}>Know more ›</a>
             </div>
             <div style={{ background: "var(--tint)", borderRadius: "14px", padding: "26px", display: "flex", flexDirection: "column", gap: "10px" }}>
               <div style={{ fontWeight: "600", fontSize: "18px" }}>Worker Verification & BGV</div>
               <div style={{ fontSize: "15px", color: "#2B3150", flex: "1" }}>Verify contractor identity and documents before onboarding, with complete records ready for audits and renewals.</div>
-              <a href="#bgv" style={{ color: "var(--primary)", textDecoration: "none", fontWeight: "500" }}>Know more ›</a>
+              <a href="/clms/iddion-regx-modules/background-verification" style={{ color: "var(--primary)", textDecoration: "none", fontWeight: "500" }}>Know more ›</a>
             </div>
             <div style={{ background: "var(--tint)", borderRadius: "14px", padding: "26px", display: "flex", flexDirection: "column", gap: "10px" }}>
               <div style={{ fontWeight: "600", fontSize: "18px" }}>AI Assistance</div>
               <div style={{ fontSize: "15px", color: "#2B3150", flex: "1" }}>Flag anomalies, predict risks and suggest next actions across attendance, compliance and billing workflows.</div>
-              <a href="#ai" style={{ color: "var(--primary)", textDecoration: "none", fontWeight: "500" }}>Know more ›</a>
+              <a href="/clms/iddion-regx-modules/ai-assistance" style={{ color: "var(--primary)", textDecoration: "none", fontWeight: "500" }}>Know more ›</a>
             </div>
             <div style={{ background: "var(--tint)", borderRadius: "14px", padding: "26px", display: "flex", flexDirection: "column", gap: "10px" }}>
               <div style={{ fontWeight: "600", fontSize: "18px" }}>Compliance Management & CLRA Registers</div>
               <div style={{ fontSize: "15px", color: "#2B3150", flex: "1" }}>Digital Form V / XIII registers, licence tracking and audit-ready returns.</div>
-              <a href="#clra" style={{ color: "var(--primary)", textDecoration: "none", fontWeight: "500" }}>Know more ›</a>
+              <a href="/clms/iddion-regx-modules/compliance-report" style={{ color: "var(--primary)", textDecoration: "none", fontWeight: "500" }}>Know more ›</a>
             </div>
             <div style={{ background: "var(--tint)", borderRadius: "14px", padding: "26px", display: "flex", flexDirection: "column", gap: "10px" }}>
               <div style={{ fontWeight: "600", fontSize: "18px" }}>Challan Reconciliation</div>
               <div style={{ fontSize: "15px", color: "#2B3150", flex: "1" }}>Reconcile challans with attendance and wage data to catch mismatches early and prevent financial leakage.</div>
-              <a href="#challan" style={{ color: "var(--primary)", textDecoration: "none", fontWeight: "500" }}>Know more ›</a>
+              <a href="/clms/iddion-regx-modules/challan-reconciliation" style={{ color: "var(--primary)", textDecoration: "none", fontWeight: "500" }}>Know more ›</a>
             </div>
             <div style={{ background: "var(--tint)", borderRadius: "14px", padding: "26px", display: "flex", flexDirection: "column", gap: "10px" }}>
               <div style={{ fontWeight: "600", fontSize: "18px" }}>Gate Compliance & Auto-Blocking</div>
               <div style={{ fontSize: "15px", color: "#2B3150", flex: "1" }}>19 automated entry rules: induction, medical, licence and BGV enforced at the gate before a worker enters.</div>
-              <a href="#gate" style={{ color: "var(--primary)", textDecoration: "none", fontWeight: "500" }}>Know more ›</a>
+              <a href="/clms/iddion-regx-modules/gate-compliance" style={{ color: "var(--primary)", textDecoration: "none", fontWeight: "500" }}>Know more ›</a>
             </div>
             <div style={{ background: "var(--tint)", borderRadius: "14px", padding: "26px", display: "flex", flexDirection: "column", gap: "10px" }}>
               <div style={{ fontWeight: "600", fontSize: "18px" }}>Contractor Onboarding</div>
               <div style={{ fontSize: "15px", color: "#2B3150", flex: "1" }}>Digitise the full contractor lifecycle: collect documents, run BGV, issue gate passes on day one, and close exits cleanly with asset recovery and final settlement.</div>
-              <a href="#onboarding" style={{ color: "var(--primary)", textDecoration: "none", fontWeight: "500" }}>Know more ›</a>
+              <a href="/clms/iddion-regx-modules/onboarding-offboarding" style={{ color: "var(--primary)", textDecoration: "none", fontWeight: "500" }}>Know more ›</a>
             </div>
           </div>
         </div>

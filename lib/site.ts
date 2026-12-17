@@ -4,7 +4,7 @@
 export const THEME = 'vivid';
 
 /** Production domain, no trailing slash. Used for canonical URLs, sitemap, Open Graph and schema. */
-export const SITE_URL = 'https://iddion.com'; // TODO: confirm the production domain
+export const SITE_URL = 'https://www.iddion.com';
 
 export const SITE_NAME = 'IDDION';
 
@@ -22,7 +22,12 @@ export const ORG = {
     addressCountry: 'IN',
   },
   /** Official profiles (LinkedIn, YouTube, etc.). Strongly helps search and AI engines identify the brand. */
-  sameAs: [] as string[], // TODO: e.g. 'https://www.linkedin.com/company/<iddion-page>'
+  sameAs: [
+    'https://inops.tech',
+    'https://www.sambal.work',
+    // TODO (Task 31 PENDING): add LinkedIn company page URL(s) here
+    // e.g. 'https://www.linkedin.com/company/<iddion-page-id>',
+  ] as string[],
 };
 
 export const PRODUCTS = [
@@ -30,3 +35,36 @@ export const PRODUCTS = [
   { href: '/hris', label: 'HRIS & Payroll', blurb: 'Payroll fed by the same attendance' },
   { href: '/ewa', label: 'Salary++', blurb: 'Earned wage access for workers' },
 ];
+
+// TODO (Task 31 PENDING): replace with real Twitter/X handle once confirmed
+export const TWITTER_HANDLE = '@iddion';
+
+export const KEYWORDS_BRAND = [
+  'InOps',
+  'InOps Solutions',
+  'IDDION',
+  'iddion.com',
+] as const;
+
+export const KEYWORDS_BASE = [
+  ...KEYWORDS_BRAND,
+  'contract labour management',
+  'CLRA compliance',
+  'HRIS',
+  'payroll software',
+  'earned wage access',
+  'workforce management',
+  'India',
+] as const;
+
+export function getSiteUrl(): string {
+  return SITE_URL;
+}
+
+export function absoluteUrl(path: string): string {
+  return `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
+}
+
+export function defaultOgImageUrl(): string {
+  return `${SITE_URL}/og-image.png`;
+}

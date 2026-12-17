@@ -2,6 +2,8 @@
 
 import { useState, useRef } from 'react';
 import Link from 'next/link';
+import { gaEvent } from '@/components/GoogleAnalytics';
+import { getAttribution } from '@/lib/attribution';
 
 declare global {
   interface Window {
@@ -43,13 +45,15 @@ export default function ContactPage() {
     }
 
     try {
+      const attribution = getAttribution();
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, recaptchaToken }),
+        body: JSON.stringify({ ...form, recaptchaToken, ...attribution }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+      gaEvent('generate_lead', { form_id: 'contact-page', page_location: window.location.href });
       setStatus('sent');
       setForm({ name: '', email: '', company: '', phone: '', message: '' });
     } catch (err: unknown) {
