@@ -3,360 +3,306 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 const MODULE_TABS = [
-  {
-    slug: "attendance-leave",
-    label: "Attendance Management Software",
-    accent: "Fraud-proof visibility",
-  },
-  {
-    slug: "wage-payroll",
-    label: "Contractor Payroll Software",
-    accent: "Finance automation",
-  },
-  {
-    slug: "contractor-management",
-    label: "Vendor & Contractor Management",
-    accent: "Command center",
-  },
-  {
-    slug: "cxo-dashboard",
-    label: "HR Dashboard & Workforce Analytics",
-    accent: "Boardroom visibility",
-  },
-  {
-    slug: "background-verification",
-    label: "Worker Verification & BGV",
-    accent: "Identity & Record Checks",
-  },
-  {
-    slug: "ai-assistance",
-    label: "AI Assistance",
-    accent: "Future-ready copilot",
-  },
-  {
-    slug: "compliance-report",
-    label: "Compliance Management & CLRA Registers",
-    accent: "Audit-ready India stack",
-  },
-  {
-    slug: "challan-reconciliation",
-    label: "Challan Reconciliation",
-    accent: "PF / ESI validation",
-  },
-  {
-    slug: "gate-compliance",
-    label: "Gate Compliance",
-    accent: "Compliance at the gate",
-  },
-  {
-    slug: "onboarding-offboarding",
-    label: "Contractor Onboarding Software",
-    accent: "Full lifecycle management",
-  },
+  { slug: "attendance-leave",      label: "Attendance Management Software",      accent: "Fraud-proof visibility" },
+  { slug: "wage-payroll",          label: "Contractor Payroll Software",          accent: "Finance automation" },
+  { slug: "contractor-management", label: "Vendor & Contractor Management",       accent: "Command center" },
+  { slug: "cxo-dashboard",         label: "HR Dashboard & Workforce Analytics",   accent: "Boardroom visibility" },
+  { slug: "background-verification", label: "Worker Verification & BGV",         accent: "Identity & Record Checks" },
+  { slug: "ai-assistance",         label: "AI Assistance",                        accent: "Future-ready copilot" },
+  { slug: "compliance-report",     label: "Compliance Management & CLRA Registers", accent: "Audit-ready India stack" },
+  { slug: "challan-reconciliation", label: "Challan Reconciliation",              accent: "PF / ESI validation" },
+  { slug: "gate-compliance",       label: "Gate Compliance",                      accent: "Compliance at the gate" },
+  { slug: "onboarding-offboarding", label: "Contractor Onboarding Software",     accent: "Full lifecycle management" },
 ] as const;
 
-interface ModuleSwitcherProps {
-  activeSlug: string;
-}
+interface ModuleSwitcherProps { activeSlug: string; }
+
+const BASE = "/clms/iddion-regx-modules";
+
+const CloseIcon = () => (
+  <svg viewBox="0 0 20 20" fill="none" width="14" height="14" aria-hidden>
+    <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+  </svg>
+);
+
+const ChevronDown = () => (
+  <svg viewBox="0 0 20 20" fill="none" width="14" height="14" aria-hidden>
+    <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const ChevronUp = () => (
+  <svg viewBox="0 0 20 20" fill="none" width="14" height="14" aria-hidden>
+    <path d="M5 12.5L10 7.5L15 12.5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
 
 export default function ModuleSwitcher({ activeSlug }: ModuleSwitcherProps) {
   const navRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const manuallyHidden = useRef(false);
+  const activeTab = MODULE_TABS.find((t) => t.slug === activeSlug);
 
-  const activeTab = MODULE_TABS.find((tab) => tab.slug === activeSlug);
-
+  /* sync CSS var with nav height */
   useEffect(() => {
     const el = navRef.current;
     if (!el) return;
-    const setHeightVar = () => {
+    const sync = () =>
       document.documentElement.style.setProperty(
         "--module-nav-height",
         isVisible ? `${el.offsetHeight}px` : "0px"
       );
-    };
-    setHeightVar();
-    const resizeObserver = new ResizeObserver(setHeightVar);
-    resizeObserver.observe(el);
-    return () => resizeObserver.disconnect();
+    sync();
+    const ro = new ResizeObserver(sync);
+    ro.observe(el);
+    return () => ro.disconnect();
   }, [isVisible]);
 
+  /* auto-hide after 2 s */
   useEffect(() => {
-    const timer = setTimeout(() => {
-      manuallyHidden.current = false;
-      setIsVisible(false);
-    }, 2000);
-    return () => clearTimeout(timer);
+    const t = setTimeout(() => { manuallyHidden.current = false; setIsVisible(false); }, 2000);
+    return () => clearTimeout(t);
   }, []);
 
+  /* hide on scroll */
   useEffect(() => {
-    const handleScroll = () => {
-      if (manuallyHidden.current) return;
-      setIsVisible(window.scrollY < 50);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => { if (!manuallyHidden.current) setIsVisible(window.scrollY < 50); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  /* lock body when mobile popup open */
   useEffect(() => {
     if (!isOpen) return;
-    const original = document.body.style.overflow;
+    const orig = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = original;
-    };
+    return () => { document.body.style.overflow = orig; };
   }, [isOpen]);
 
-  function handleCancel() {
-    manuallyHidden.current = true;
-    setIsVisible(false);
-  }
+  const hide = () => { manuallyHidden.current = true; setIsVisible(false); };
+  const show = () => { manuallyHidden.current = false; setIsVisible(true); };
 
-  function handleDisplay() {
-    manuallyHidden.current = false;
-    setIsVisible(true);
-  }
+  /* ── shared card style ── */
+  const cardBase: React.CSSProperties = {
+    display: "block",
+    borderRadius: "10px",
+    padding: "12px 14px",
+    textDecoration: "none",
+    border: "1px solid #EBEEF4",
+    background: "#fff",
+    position: "relative",
+    transition: "box-shadow 0.15s, border-color 0.15s",
+    overflow: "hidden",
+  };
+
+  const renderTab = (tab: (typeof MODULE_TABS)[number], closeOnClick?: () => void) => {
+    const isActive = tab.slug === activeSlug;
+    return (
+      <Link
+        key={tab.slug}
+        href={`${BASE}/${tab.slug}`}
+        onClick={closeOnClick}
+        style={{
+          ...cardBase,
+          borderColor: isActive ? "var(--primary)" : "#EBEEF4",
+          background: isActive ? "#fff" : "var(--tint)",
+          boxShadow: isActive ? "0 4px 16px rgba(51,82,240,0.10)" : "none",
+        }}
+      >
+        {/* Active top bar */}
+        {isActive && (
+          <span
+            aria-hidden
+            style={{ position: "absolute", inset: "0 0 auto 0", height: "3px", background: "var(--primary)", borderRadius: "10px 10px 0 0" }}
+          />
+        )}
+        <span style={{ display: "block", fontSize: "13px", fontWeight: 600, lineHeight: 1.35, color: isActive ? "var(--primary)" : "#141A3A", marginTop: isActive ? "4px" : 0 }}>
+          {tab.label}
+        </span>
+        <span style={{ display: "block", fontSize: "11px", color: isActive ? "var(--primary-text)" : "#6B7286", marginTop: "4px", lineHeight: 1.3 }}>
+          {tab.accent}
+        </span>
+      </Link>
+    );
+  };
 
   return (
     <>
-      {/* Floating "Display" button — shown when nav is hidden */}
+      {/* ── Floating "Modules" pill — shown when nav hidden ── */}
       <button
         type="button"
-        onClick={handleDisplay}
+        onClick={show}
         aria-label="Show module navigation"
-        className={[
-          "fixed right-4 z-[101] flex items-center gap-1.5 rounded-full border border-blue-200 bg-white/95 backdrop-blur-xl px-3.5 py-1.5 text-xs font-semibold text-blue-700 shadow-md hover:bg-blue-50 active:scale-[0.97] transition-all duration-300 ease-in-out",
-          "top-[calc(var(--home-nav-offset)+8px)]",
-          isVisible
-            ? "opacity-0 pointer-events-none -translate-y-2"
-            : "opacity-100 translate-y-0",
-        ].join(" ")}
+        style={{
+          position: "fixed",
+          right: "16px",
+          top: "calc(var(--home-nav-offset) + 8px)",
+          zIndex: 101,
+          display: "flex",
+          alignItems: "center",
+          gap: "5px",
+          padding: "7px 14px",
+          borderRadius: "999px",
+          border: "1px solid #EBEEF4",
+          background: "#fff",
+          boxShadow: "0 2px 12px rgba(20,26,58,0.1)",
+          fontSize: "13px",
+          fontWeight: 600,
+          color: "var(--primary)",
+          cursor: "pointer",
+          transition: "opacity 0.25s, transform 0.25s",
+          opacity: isVisible ? 0 : 1,
+          pointerEvents: isVisible ? "none" : "auto",
+          transform: isVisible ? "translateY(-6px)" : "translateY(0)",
+        }}
       >
-        <svg viewBox="0 0 20 20" fill="none" className="h-3.5 w-3.5" aria-hidden>
-          <path
-            d="M5 12.5L10 7.5L15 12.5"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        <ChevronUp />
         Modules
       </button>
 
-      {/* Sliding nav panel */}
+      {/* ── Sliding nav panel ── */}
       <div
         ref={navRef}
-        className={[
-          "fixed left-0 right-0 z-[100] top-(--home-nav-offset)",
-          "transition-transform duration-300 ease-in-out",
-          isVisible ? "translate-y-0" : "-translate-y-full",
-        ].join(" ")}
+        style={{
+          position: "fixed",
+          left: 0,
+          right: 0,
+          zIndex: 100,
+          top: "var(--home-nav-offset)",
+          transition: "transform 0.3s ease",
+          transform: isVisible ? "translateY(0)" : "translateY(-105%)",
+        }}
       >
-        {/* Desktop */}
-        <div className="hidden sm:block border-b border-blue-100 bg-gradient-to-r from-blue-50/95 via-white/95 to-blue-50/95 backdrop-blur-xl shadow-lg">
-          <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-            <div className="flex items-start gap-3">
-              <div className="grid flex-1 grid-cols-2 gap-3 sm:grid-cols-5">
-                {MODULE_TABS.map((tab) => {
-                  const isActive = tab.slug === activeSlug;
-                  return (
-                    <Link
-                      key={tab.slug}
-                      href={`/contract-labour-management/iddion-regx-modules/${tab.slug}`}
-                      className={[
-                        "group relative rounded-xl border px-4 py-4 text-left",
-                        "transition-all duration-200 ease-out hover:-translate-y-px",
-                        isActive
-                          ? "border-blue-300 bg-white shadow-lg ring-1 ring-blue-300/40"
-                          : "border-slate-200 bg-white/80 shadow-sm hover:border-blue-200/70 hover:bg-blue-50/40 hover:shadow-[0_4px_12px_-4px_rgba(59,130,246,0.15)]",
-                      ].join(" ")}
-                    >
-                      {isActive && (
-                        <span
-                          className="pointer-events-none absolute inset-x-0 top-0 h-0.5 rounded-t-xl bg-gradient-to-r from-blue-500 to-blue-400"
-                          aria-hidden
-                        />
-                      )}
-                      <span
-                        className={[
-                          "block text-sm font-bold leading-snug",
-                          isActive
-                            ? "text-blue-700"
-                            : "text-slate-800 group-hover:text-blue-700",
-                        ].join(" ")}
-                      >
-                        {tab.label}
-                      </span>
-                      <span
-                        className={[
-                          "mt-1 block text-xs leading-snug",
-                          isActive
-                            ? "text-blue-500"
-                            : "text-slate-400 group-hover:text-blue-400",
-                        ].join(" ")}
-                      >
-                        {tab.accent}
-                      </span>
-                    </Link>
-                  );
-                })}
+        {/* ── Desktop ── */}
+        <div
+          style={{
+            display: "none",   /* overridden by the global .sm-block below via a style tag */
+            borderBottom: "1px solid #EBEEF4",
+            background: "rgba(255,255,255,0.97)",
+            backdropFilter: "blur(16px)",
+            boxShadow: "0 4px 20px rgba(20,26,58,0.07)",
+          }}
+          className="module-switcher-desktop"
+        >
+          <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "12px 24px" }}>
+            <div style={{ display: "flex", alignItems: "flex-start", gap: "12px" }}>
+              {/* Grid of tabs */}
+              <div style={{ flex: 1, display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "10px" }}>
+                {MODULE_TABS.map((tab) => renderTab(tab))}
               </div>
-
-              {/* Cancel button — desktop */}
+              {/* Close button */}
               <button
                 type="button"
-                onClick={handleCancel}
+                onClick={hide}
                 aria-label="Hide module navigation"
-                className="mt-1 flex shrink-0 h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-400 shadow-sm hover:bg-red-50 hover:border-red-200 hover:text-red-500 active:scale-95 transition"
+                style={{ flexShrink: 0, marginTop: "2px", display: "flex", alignItems: "center", justifyContent: "center", width: "30px", height: "30px", borderRadius: "50%", border: "1px solid #EBEEF4", background: "#fff", color: "#6B7286", cursor: "pointer" }}
               >
-                <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4" aria-hidden>
-                  <path
-                    d="M5 5L15 15M15 5L5 15"
-                    stroke="currentColor"
-                    strokeWidth="1.75"
-                    strokeLinecap="round"
-                  />
-                </svg>
+                <CloseIcon />
               </button>
             </div>
           </div>
         </div>
 
-        {/* Mobile bar */}
-        <div className="sm:hidden border-b border-blue-100 bg-white/95 backdrop-blur-xl shadow-lg">
-          <div className="flex items-center justify-between px-4 py-3">
-            <div className="min-w-0">
-              <p className="truncate text-sm font-bold text-slate-800">
-                {activeTab ? activeTab.label : "Services"}
+        {/* ── Mobile bar ── */}
+        <div
+          style={{
+            borderBottom: "1px solid #EBEEF4",
+            background: "rgba(255,255,255,0.97)",
+            backdropFilter: "blur(16px)",
+            boxShadow: "0 4px 20px rgba(20,26,58,0.07)",
+          }}
+          className="module-switcher-mobile"
+        >
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 16px" }}>
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <p style={{ margin: 0, fontSize: "14px", fontWeight: 600, color: "#141A3A", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                {activeTab?.label ?? "Modules"}
               </p>
               {activeTab && (
-                <p className="truncate text-xs text-blue-500">
+                <p style={{ margin: "2px 0 0", fontSize: "11px", color: "var(--primary)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                   {activeTab.accent}
                 </p>
               )}
             </div>
-            <div className="flex items-center gap-2">
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", flexShrink: 0, marginLeft: "12px" }}>
               <button
                 type="button"
                 onClick={() => setIsOpen(true)}
                 aria-haspopup="dialog"
                 aria-expanded={isOpen}
                 aria-controls="module-switcher-popup"
-                className="flex shrink-0 items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3.5 py-2 text-sm font-semibold text-blue-700 shadow-sm active:scale-[0.97] transition-transform"
+                style={{ display: "flex", alignItems: "center", gap: "5px", padding: "7px 12px", borderRadius: "999px", border: "1px solid var(--primary)", background: "var(--primary-soft)", color: "var(--primary)", fontSize: "13px", fontWeight: 600, cursor: "pointer" }}
               >
-                Services
-                <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4" aria-hidden>
-                  <path
-                    d="M5 7.5L10 12.5L15 7.5"
-                    stroke="currentColor"
-                    strokeWidth="1.75"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                All modules <ChevronDown />
               </button>
-              {/* Cancel button — mobile */}
               <button
                 type="button"
-                onClick={handleCancel}
+                onClick={hide}
                 aria-label="Hide module navigation"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-400 hover:bg-red-50 hover:border-red-200 hover:text-red-500 active:scale-95 transition"
+                style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "30px", height: "30px", borderRadius: "50%", border: "1px solid #EBEEF4", background: "#fff", color: "#6B7286", cursor: "pointer", flexShrink: 0 }}
               >
-                <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4" aria-hidden>
-                  <path
-                    d="M5 5L15 15M15 5L5 15"
-                    stroke="currentColor"
-                    strokeWidth="1.75"
-                    strokeLinecap="round"
-                  />
-                </svg>
+                <CloseIcon />
               </button>
             </div>
           </div>
         </div>
 
-        {/* Mobile popup */}
+        {/* ── Mobile popup ── */}
         {isOpen && (
-          <div className="sm:hidden">
+          <>
+            {/* Backdrop */}
             <button
               type="button"
               aria-label="Close services menu"
               onClick={() => setIsOpen(false)}
-              className="fixed inset-0 z-[110] bg-slate-900/50 backdrop-blur-[1px] animate-in fade-in duration-150"
+              style={{ position: "fixed", inset: 0, zIndex: 110, background: "rgba(20,26,58,0.4)", border: "none", cursor: "pointer" }}
             />
+            {/* Panel */}
             <div
               id="module-switcher-popup"
               role="dialog"
-              aria-modal="true"
-              aria-label="Services"
-              className="fixed inset-x-0 top-(--home-nav-offset) z-[120] max-h-[calc(100vh-var(--home-nav-offset))] overflow-y-auto rounded-b-2xl border-b border-blue-100 bg-white shadow-2xl animate-in slide-in-from-top-2 duration-200"
+              aria-modal
+              aria-label="All modules"
+              style={{
+                position: "fixed",
+                inset: "var(--home-nav-offset) 0 0",
+                zIndex: 120,
+                maxHeight: "calc(100vh - var(--home-nav-offset))",
+                overflowY: "auto",
+                background: "#fff",
+                boxShadow: "0 8px 40px rgba(20,26,58,0.15)",
+                borderRadius: "0 0 16px 16px",
+              }}
             >
-              <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
-                <span className="text-sm font-bold text-slate-800">Services</span>
+              {/* Panel header */}
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "14px 16px", borderBottom: "1px solid #EBEEF4" }}>
+                <span style={{ fontSize: "14px", fontWeight: 600, color: "#141A3A" }}>All modules</span>
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
                   aria-label="Close"
-                  className="flex h-8 w-8 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-600 active:scale-95 transition"
+                  style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "30px", height: "30px", borderRadius: "50%", border: "1px solid #EBEEF4", background: "#fff", color: "#6B7286", cursor: "pointer" }}
                 >
-                  <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4" aria-hidden>
-                    <path
-                      d="M5 5L15 15M15 5L5 15"
-                      stroke="currentColor"
-                      strokeWidth="1.75"
-                      strokeLinecap="round"
-                    />
-                  </svg>
+                  <CloseIcon />
                 </button>
               </div>
-              <div className="grid grid-cols-2 gap-3 px-4 py-4 sm:grid-cols-5">
-                {MODULE_TABS.map((tab) => {
-                  const isActive = tab.slug === activeSlug;
-                  return (
-                    <Link
-                      key={tab.slug}
-                      href={`/contract-labour-management/iddion-regx-modules/${tab.slug}`}
-                      onClick={() => setIsOpen(false)}
-                      className={[
-                        "group relative rounded-xl border px-4 py-4 text-left",
-                        "transition-all duration-200 ease-out active:scale-[0.98]",
-                        isActive
-                          ? "border-blue-300 bg-white shadow-lg ring-1 ring-blue-300/40"
-                          : "border-slate-200 bg-white/80 shadow-sm",
-                      ].join(" ")}
-                    >
-                      {isActive && (
-                        <span
-                          className="pointer-events-none absolute inset-x-0 top-0 h-0.5 rounded-t-xl bg-gradient-to-r from-blue-500 to-blue-400"
-                          aria-hidden
-                        />
-                      )}
-                      <span
-                        className={[
-                          "block text-sm font-bold leading-snug",
-                          isActive ? "text-blue-700" : "text-slate-800",
-                        ].join(" ")}
-                      >
-                        {tab.label}
-                      </span>
-                      <span
-                        className={[
-                          "mt-1 block text-xs leading-snug",
-                          isActive ? "text-blue-500" : "text-slate-400",
-                        ].join(" ")}
-                      >
-                        {tab.accent}
-                      </span>
-                    </Link>
-                  );
-                })}
+              {/* Tab grid */}
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", padding: "14px 16px" }}>
+                {MODULE_TABS.map((tab) => renderTab(tab, () => setIsOpen(false)))}
               </div>
             </div>
-          </div>
+          </>
         )}
       </div>
+
+      {/* Responsive display rules — minimal global CSS, no Tailwind needed */}
+      <style>{`
+        @media (min-width: 640px) {
+          .module-switcher-desktop { display: block !important; }
+          .module-switcher-mobile  { display: none   !important; }
+        }
+      `}</style>
     </>
   );
 }
