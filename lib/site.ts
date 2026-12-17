@@ -35,3 +35,36 @@ export const PRODUCTS = [
   { href: '/hris', label: 'HRIS & Payroll', blurb: 'Payroll fed by the same attendance' },
   { href: '/ewa', label: 'Salary++', blurb: 'Earned wage access for workers' },
 ];
+
+// TODO (Task 31 PENDING): replace with real Twitter/X handle once confirmed
+export const TWITTER_HANDLE = '@iddion';
+
+export const KEYWORDS_BRAND = [
+  'InOps',
+  'InOps Solutions',
+  'IDDION',
+  'iddion.com',
+] as const;
+
+export const KEYWORDS_BASE = [
+  ...KEYWORDS_BRAND,
+  'contract labour management',
+  'CLRA compliance',
+  'HRIS',
+  'payroll software',
+  'earned wage access',
+  'workforce management',
+  'India',
+] as const;
+
+export function getSiteUrl(): string {
+  return SITE_URL;
+}
+
+export function absoluteUrl(path: string): string {
+  return `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
+}
+
+export function defaultOgImageUrl(): string {
+  return `${SITE_URL}/og-image.png`;
+}
