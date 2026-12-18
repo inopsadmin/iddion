@@ -3,63 +3,68 @@
 import { motion } from "framer-motion";
 import { ModuleData } from "@/lib/module";
 
+const ACCENT_COLORS = [
+  "var(--pink-text)",
+  "var(--coral-text)",
+  "var(--violet-text)",
+  "var(--green-text)",
+  "var(--primary-text)",
+];
+
 export default function RoiSection({ data }: { data: ModuleData }) {
   return (
-    <section style={{ padding: "72px 0", background: "var(--tint)", borderTop: "1px solid #EBEEF4" }}>
-      <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "0 24px" }}>
+    <section style={{ padding: "96px 0", background: "#fff", borderTop: "1px solid #EBEEF4" }}>
+      <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 24px" }}>
+        <div>
 
-        {/* Header */}
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "16px", marginBottom: "48px" }}>
-          <div>
+          {/* Two-column header */}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "32px 64px", marginBottom: "56px" }}>
             <motion.h2
               initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-              transition={{ duration: 0.55, ease: [0.33, 1, 0.68, 1] }}
-              style={{ fontWeight: 600, fontSize: "clamp(28px, 3vw, 40px)", letterSpacing: "-0.02em", margin: 0, color: "#141A3A" }}
+              transition={{ duration: 0.55 }}
+              style={{ fontWeight: 500, fontSize: "clamp(30px, 3.6vw, 44px)", lineHeight: 1.15, letterSpacing: "-0.02em", margin: 0, flex: "1 1 380px", color: "#141A3A" }}
             >
               Measurable outcomes
             </motion.h2>
             <motion.p
               initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
               transition={{ duration: 0.55, delay: 0.1 }}
-              style={{ fontSize: "16px", color: "#4B5368", marginTop: "10px", maxWidth: "520px", lineHeight: 1.65 }}
+              style={{ flex: "1 1 420px", fontSize: "16px", lineHeight: 1.6, margin: 0, color: "#2B3150" }}
             >
               Organisations using this platform report significant reductions in operational risk, manual effort, and compliance exposure — with returns visible within the first quarter.
             </motion.p>
           </div>
-          <motion.span
-            initial={{ opacity: 0, x: 16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--primary)", background: "var(--primary-soft)", borderRadius: "999px", padding: "5px 14px" }}
-          >
-            Proven enterprise value
-          </motion.span>
-        </div>
 
-        {/* ROI cards */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "16px" }}>
-          {data.roi.map((item, i) => {
-            const metricWord = item.title.split(" ")[0];
-            return (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.55, delay: 0.1 + i * 0.07, ease: [0.33, 1, 0.68, 1] }}
-                style={{ background: "#fff", border: "1px solid #EBEEF4", borderRadius: "14px", padding: "28px 24px", boxShadow: "0 2px 12px rgba(20,26,58,0.05)", display: "flex", flexDirection: "column" }}
-              >
-                <div style={{ fontSize: "clamp(36px, 4vw, 48px)", fontWeight: 800, letterSpacing: "-0.03em", color: "var(--primary)", lineHeight: 1, marginBottom: "12px" }}>
-                  {metricWord}
-                </div>
-                <div style={{ fontWeight: 600, fontSize: "16px", color: "#141A3A", marginBottom: "8px" }}>
-                  {item.title}
-                </div>
-                <p style={{ fontSize: "14px", color: "#4B5368", lineHeight: 1.65, margin: 0 }}>
-                  {item.description}
-                </p>
-              </motion.div>
-            );
-          })}
+          {/* ROI cards — white cards with shadow, matching CLMS gaps section */}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "20px" }}>
+            {data.roi.map((item, i) => {
+              const metricWord = item.title.split(" ")[0];
+              return (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.55, delay: 0.1 + i * 0.07 }}
+                  style={{ background: "#fff", borderRadius: "12px", boxShadow: "0 4px 14px rgba(20,26,58,0.08)", padding: "22px 20px" }}
+                >
+                  <div style={{ color: ACCENT_COLORS[i % ACCENT_COLORS.length], fontSize: "13px", fontWeight: 600, letterSpacing: "0.08em", marginBottom: "10px", textTransform: "uppercase" }}>
+                    {String(i + 1).padStart(2, "0")} · OUTCOME
+                  </div>
+                  <div style={{ fontWeight: 700, fontSize: "clamp(26px, 3vw, 36px)", color: "var(--primary)", lineHeight: 1, marginBottom: "10px", letterSpacing: "-0.02em" }}>
+                    {metricWord}
+                  </div>
+                  <div style={{ fontWeight: 600, fontSize: "15px", color: "#141A3A", marginBottom: "8px" }}>
+                    {item.title}
+                  </div>
+                  <div style={{ fontSize: "14px", color: "#2B3150", lineHeight: 1.6 }}>
+                    {item.description}
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+
         </div>
       </div>
     </section>

@@ -43,7 +43,7 @@ export default async function ModulePage({
   }
 
   return(
-    <main className="pt-[calc(var(--home-nav-offset)+var(--module-nav-height,0px))] transition-[padding-top] duration-300 ease-in-out">
+    <main style={{ paddingTop: "calc(var(--home-nav-offset) + var(--module-nav-height, 0px))", transition: "padding-top 0.3s ease-in-out" }}>
       {selectedModule.faq && selectedModule.faq.length > 0 && (
         <FAQPageJsonLd items={selectedModule.faq} />
       )}
