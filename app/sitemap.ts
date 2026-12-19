@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { execSync } from 'child_process';
 import { SITE_URL } from '@/lib/site';
+import { modules } from '@/lib/module';
 
 /** Returns the last git-commit date for the given file (or today as fallback). */
 function gitLastmod(filePath: string): Date {
@@ -25,11 +26,22 @@ const ROUTES: { path: string; file: string; priority: number }[] = [
   { path: '/resources/ewa-attrition', file: 'app/resources/ewa-attrition/page.tsx',      priority: 0.7 },
 ];
 
+const MODULE_DATA_FILE = 'lib/module.ts';
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ROUTES.map(({ path, file, priority }) => ({
+  const staticRoutes = ROUTES.map(({ path, file, priority }) => ({
     url: `${SITE_URL}${path}`,
     lastModified: gitLastmod(file),
-    changeFrequency: 'monthly',
+    changeFrequency: 'monthly' as const,
     priority,
   }));
+
+  const moduleRoutes = modules.map((mod) => ({
+    url: `${SITE_URL}/clms/iddion-regx-modules/${mod.slug}`,
+    lastModified: gitLastmod(MODULE_DATA_FILE),
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...moduleRoutes];
 }
