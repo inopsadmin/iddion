@@ -85,7 +85,7 @@ export default function FeaturesSection({ data }: { data: ModuleData }) {
 
             {/* Metric rows — matching CLMS hero table rows */}
             <div style={{ padding: "0 20px" }}>
-              <div style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr 1fr", gap: "8px", padding: "8px 0", fontSize: "11px", color: "#6B7286", background: "#F8F9FC", margin: "0 -20px", padding: "8px 20px", borderBottom: "1px solid #EEF0F5" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr 1fr", gap: "8px", fontSize: "11px", color: "#6B7286", background: "#F8F9FC", margin: "0 -20px", padding: "8px 20px", borderBottom: "1px solid #EEF0F5" }}>
                 <span>Metric</span>
                 <span>Value</span>
                 <span>Status</span>
