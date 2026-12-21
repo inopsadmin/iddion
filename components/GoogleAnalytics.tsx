@@ -1,19 +1,10 @@
 "use client";
 
-/**
- * Task 1: GA4 tag — loads gtag.js once and sends page_view on every
- * client-side route change (Next.js App Router).
- *
- * Measurement ID is read from NEXT_PUBLIC_GA4_MEASUREMENT_ID.
- * TODO: set NEXT_PUBLIC_GA4_MEASUREMENT_ID=G-XXXXXXXXXX in .env.local
- *       (replace with the real Measurement ID for property 555299002).
- */
-
 import { useEffect, Suspense } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import Script from 'next/script';
 
-const GA_ID = process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID ?? '';
+const GA_ID = 'G-082T5RM336';
 
 /** Thin wrapper around window.gtag — safe if GA hasn't loaded yet. */
 export function gtag(...args: Parameters<Gtag.Gtag>) {
@@ -22,7 +13,7 @@ export function gtag(...args: Parameters<Gtag.Gtag>) {
   }
 }
 
-/** Task 2: fire a GA4 event. */
+/** Fire a GA4 event. */
 export function gaEvent(eventName: string, params?: Record<string, string | number | boolean>) {
   gtag('event', eventName, params ?? {});
 }
@@ -32,7 +23,6 @@ function PageViewTracker() {
   const searchParams = useSearchParams();
 
   useEffect(() => {
-    if (!GA_ID) return;
     const url = pathname + (searchParams.toString() ? `?${searchParams.toString()}` : '');
     gtag('event', 'page_view', {
       page_location: window.location.href,
@@ -44,8 +34,6 @@ function PageViewTracker() {
 }
 
 export default function GoogleAnalytics() {
-  if (!GA_ID) return null;
-
   return (
     <>
       <Script
@@ -61,7 +49,6 @@ export default function GoogleAnalytics() {
           gtag('config', '${GA_ID}', { send_page_view: false });
         `}
       </Script>
-      {/* Suspense required by useSearchParams */}
       <Suspense fallback={null}>
         <PageViewTracker />
       </Suspense>
