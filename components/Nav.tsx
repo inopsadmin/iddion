@@ -45,7 +45,6 @@ export default function Nav() {
         </div>
 
         <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-          <a href="#login" style={{ background: '#FFFFFF', color: '#141A3A', border: '1px solid #141A3A', textDecoration: 'none', padding: '13px 26px', borderRadius: 999, fontWeight: 500, display: 'inline-flex', alignItems: 'center', minHeight: 48 }}>Login</a>
           <a href="/contact" style={{ background: '#141A3A', color: '#FFFFFF', textDecoration: 'none', padding: '14px 26px', borderRadius: 999, fontWeight: 500, display: 'inline-flex', alignItems: 'center', minHeight: 48 }}>Get in touch</a>
         </div>
       </nav>
