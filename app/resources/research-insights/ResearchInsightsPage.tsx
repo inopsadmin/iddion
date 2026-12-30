@@ -418,12 +418,12 @@ export default function ResearchInsightsPage() {
             <h2 id="ri-h-guides">Practical guides from InOps</h2>
             <p className="ri-intro">Guidance for plant HR, compliance and security teams while the study is planned.</p>
             <div className="ri-grid ri-g3">
-              <Link className="ri-card ri-link-card" href="https://inops.tech/blog/factory-gate-entry-rules-contract-workers"><span className="ri-tag">Gate compliance</span><h3>Factory gate entry rules for contract workers</h3><p>The checks that should run before a contract worker walks in.</p></Link>
-              <Link className="ri-card ri-link-card" href="https://inops.tech/blog/vendor-management-contractors-manufacturing"><span className="ri-tag">Contractors</span><h3>Vendor management for contractors in manufacturing</h3><p>Licences, renewals, headcount caps and performance.</p></Link>
+              <Link className="ri-card ri-link-card" href="/blog/factory-gate-entry-rules-contract-workers"><span className="ri-tag">Gate compliance</span><h3>Factory gate entry rules for contract workers</h3><p>The checks that should run before a contract worker walks in.</p></Link>
+              <Link className="ri-card ri-link-card" href="/blog/vendor-management-contractors-manufacturing"><span className="ri-tag">Contractors</span><h3>Vendor management for contractors in manufacturing</h3><p>Licences, renewals, headcount caps and performance.</p></Link>
               <Link className="ri-card ri-link-card" href="https://inops.tech/blog/what-is-contract-labour-management-system"><span className="ri-tag">CLMS</span><h3>Contract labour management system (CLMS) explained</h3><p>What a CLMS does and how it differs from an HRMS.</p></Link>
-              <Link className="ri-card ri-link-card" href="https://inops.tech/blog/clms-vs-hrms-difference"><span className="ri-tag">CLMS</span><h3>CLMS vs HRMS</h3><p>Why manufacturers usually need both, and where each fits.</p></Link>
+              <Link className="ri-card ri-link-card" href="/blog/clms-vs-hrms-difference"><span className="ri-tag">CLMS</span><h3>CLMS vs HRMS</h3><p>Why manufacturers usually need both, and where each fits.</p></Link>
               <Link className="ri-card ri-link-card" href="/clms"><span className="ri-tag">Buyer&apos;s guide</span><h3>Contract labour management system (CLMS) software</h3><p>What to look for across permanent and contract workforces.</p></Link>
-              <Link className="ri-card ri-link-card" href="https://inops.tech/blog/10-signs-factory-outgrown-spreadsheet-contractor-management"><span className="ri-tag">Operations</span><h3>10 signs you&apos;ve outgrown spreadsheets</h3><p>When contractor management needs a system.</p></Link>
+              <Link className="ri-card ri-link-card" href="/blog/10-signs-factory-outgrown-spreadsheet-contractor-management"><span className="ri-tag">Operations</span><h3>10 signs you&apos;ve outgrown spreadsheets</h3><p>When contractor management needs a system.</p></Link>
             </div>
             <p className="ri-note">More articles on the <Link href="https://inops.tech/blog">InOps blog</Link>.</p>
           </div>

@@ -18,6 +18,8 @@ export type IndustryContent = {
   faqs: Faq[];
   ctaTitle: string;
   ctaBody: string;
+  /** Hardware tie-ins and sister pages. */
+  related?: { label: string; href: string }[];
 };
 
 /**
@@ -71,6 +73,14 @@ export default function IndustryPage({ c }: { c: IndustryContent }) {
               <div className="cp-card" key={x.title}><h3>{x.title}</h3><p>{x.body}</p></div>
             ))}
           </div>
+          {c.related ? (
+            <p className="cp-note">
+              <strong>Related:</strong>
+              {c.related.map((r, i) => (
+                <span key={r.href}>{i ? ' · ' : ' '}<a href={r.href}>{r.label}</a></span>
+              ))}
+            </p>
+          ) : null}
           <p className="cp-note">
             Iddion RegX is hardware-agnostic, so the readers and gates you already run can stay.
             See <Link href="/pricing">how it is priced</Link> or the <Link href="/hris">HRIS and payroll</Link> side of the platform.

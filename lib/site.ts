@@ -60,7 +60,6 @@ export const KEYWORDS_BASE = [
   'CLRA compliance',
   'HRIS',
   'payroll software',
-  'earned wage access',
   'workforce management',
   'India',
 ] as const;

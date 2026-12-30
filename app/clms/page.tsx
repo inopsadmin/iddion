@@ -375,40 +375,40 @@ export default function ClmsPage() {
           <h2 style={{ fontWeight: "500", fontSize: "clamp(30px, 3.6vw, 44px)", lineHeight: "1.15", letterSpacing: "-0.02em", margin: "0 0 12px", textAlign: "center" }}>CLMS by <span style={{ fontFamily: "var(--font-script)", fontWeight: "400", letterSpacing: "0.01em", fontSize: "1.1em" }}>industry</span></h2>
           <p style={{ textAlign: "center", margin: "0 0 40px" }}>Trusted across manufacturing, electronics, logistics, construction and more.</p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "16px", marginBottom: "64px" }}>
-            <div style={{ background: "#FFFFFF", borderRadius: "10px", boxShadow: "0 3px 10px rgba(20, 26, 58, 0.08)", padding: "18px 20px", display: "flex", gap: "14px", alignItems: "center" }}>
+            <a href="/industries/electronics" style={{ color: "inherit", textDecoration: "none", background: "#FFFFFF", borderRadius: "10px", boxShadow: "0 3px 10px rgba(20, 26, 58, 0.08)", padding: "18px 20px", display: "flex", gap: "14px", alignItems: "center" }}>
               <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#141A3A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="7" y="7" width="10" height="10" rx="1.5"></rect>
                 <path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"></path>
               </svg>
               <span>Electronics Assembly</span>
-            </div>
-            <div style={{ background: "#FFFFFF", borderRadius: "10px", boxShadow: "0 3px 10px rgba(20, 26, 58, 0.08)", padding: "18px 20px", display: "flex", gap: "14px", alignItems: "center" }}>
+            </a>
+            <a href="/industries/ports-logistics-warehousing" style={{ color: "inherit", textDecoration: "none", background: "#FFFFFF", borderRadius: "10px", boxShadow: "0 3px 10px rgba(20, 26, 58, 0.08)", padding: "18px 20px", display: "flex", gap: "14px", alignItems: "center" }}>
               <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#141A3A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M3 7l9-4 9 4v10l-9 4-9-4z"></path>
                 <path d="M3 7l9 4 9-4M12 11v10"></path>
               </svg>
               <span>Logistics & Warehousing</span>
-            </div>
-            <div style={{ background: "#FFFFFF", borderRadius: "10px", boxShadow: "0 3px 10px rgba(20, 26, 58, 0.08)", padding: "18px 20px", display: "flex", gap: "14px", alignItems: "center" }}>
+            </a>
+            <a href="/industries/pharma" style={{ color: "inherit", textDecoration: "none", background: "#FFFFFF", borderRadius: "10px", boxShadow: "0 3px 10px rgba(20, 26, 58, 0.08)", padding: "18px 20px", display: "flex", gap: "14px", alignItems: "center" }}>
               <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#141A3A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M9 3h6M10 3v6l-5 9a2 2 0 001.8 3h10.4A2 2 0 0019 18l-5-9V3"></path>
                 <path d="M7.5 15h9"></path>
               </svg>
               <span>Pharmaceuticals</span>
-            </div>
-            <div style={{ background: "#FFFFFF", borderRadius: "10px", boxShadow: "0 3px 10px rgba(20, 26, 58, 0.08)", padding: "18px 20px", display: "flex", gap: "14px", alignItems: "center" }}>
+            </a>
+            <a href="/industries/manufacturing-automotive" style={{ color: "inherit", textDecoration: "none", background: "#FFFFFF", borderRadius: "10px", boxShadow: "0 3px 10px rgba(20, 26, 58, 0.08)", padding: "18px 20px", display: "flex", gap: "14px", alignItems: "center" }}>
               <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#141A3A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"></path>
               </svg>
               <span>Automotive & Defence</span>
-            </div>
-            <div style={{ background: "#FFFFFF", borderRadius: "10px", boxShadow: "0 3px 10px rgba(20, 26, 58, 0.08)", padding: "18px 20px", display: "flex", gap: "14px", alignItems: "center" }}>
+            </a>
+            <a href="/industries/manufacturing-automotive" style={{ color: "inherit", textDecoration: "none", background: "#FFFFFF", borderRadius: "10px", boxShadow: "0 3px 10px rgba(20, 26, 58, 0.08)", padding: "18px 20px", display: "flex", gap: "14px", alignItems: "center" }}>
               <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#141A3A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M3 21V10l6-4v4l6-4v4l6-4v15z"></path>
                 <path d="M7 17h2M12 17h2M17 17h1"></path>
               </svg>
               <span>Manufacturing</span>
-            </div>
+            </a>
           </div>
           <div style={{ textAlign: "center", fontFamily: "var(--font-script)", fontSize: "26px", marginBottom: "28px" }}>Trusted by</div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "20px" }}>

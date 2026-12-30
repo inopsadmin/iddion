@@ -17,7 +17,7 @@ const script = Caveat_Brush({ subsets: ['latin'], weight: '400', variable: '--fo
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: SITE_NAME, template: '%s' },
-  description: 'Workforce management software for Indian plants: contract labour, HRIS, payroll and earned wage access.',
+  description: 'Workforce management software for Indian plants: contract labour, HRIS and payroll.',
   applicationName: SITE_NAME,
   publisher: 'Iddion Solutions Pvt. Ltd.',
   formatDetection: { telephone: false },
