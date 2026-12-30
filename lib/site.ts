@@ -32,11 +32,11 @@ export const ORG = {
 
 /**
  * Group metrics shown on iddion.com and inops.tech. Keep both sites on these values.
- * TODO (DEV-56): confirm the verified count with ops, then update here only.
- * iddion.com currently says "70+ sites live"; inops.tech says "75+ Major Plants".
+ * DEV-56: 75+ chosen on 30 Dec 2026; update here only.
+ * inops.tech shows the same figure.
  */
 export const GROUP_STATS = {
-  sitesLive: '70+',
+  sitesLive: '75+',
 } as const;
 
 export const PRODUCTS = [
