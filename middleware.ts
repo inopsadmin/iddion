@@ -13,8 +13,8 @@ const WP_KNOWN_SLUGS: string[] = [
 
 // Paths that are real current pages — do NOT redirect these
 const CURRENT_PATHS = new Set([
-  '/', '/clms', '/hris', '/ewa', '/contact',
-  '/resources/clra-checklist', '/resources/labour-codes', '/resources/ewa-attrition',
+  '/', '/clms', '/hris', '/contact',
+  '/resources/clra-checklist', '/resources/labour-codes',
   '/sitemap.xml', '/robots.txt',
   `/${process.env.INDEXNOW_KEY ?? '72c128eb406d4323a183f8df88a7dedc'}.txt`,
 ]);

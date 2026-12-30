@@ -1,7 +1,3 @@
-// DEV-21: paste the article's sambal.work address once it is published there, and remove
-// /resources/ewa-attrition from app/sitemap.ts and its card on the homepage. Empty = no redirect.
-const EWA_ARTICLE_URL = '';
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -24,9 +20,12 @@ const nextConfig = {
         permanent: true,
       },
 
-      ...(EWA_ARTICLE_URL
-        ? [{ source: '/resources/ewa-attrition', destination: EWA_ARTICLE_URL, permanent: true }]
-        : []),
+      // ── DEV-21: the article now lives on the Sambal blog ───────────────────
+      {
+        source: '/resources/ewa-attrition',
+        destination: 'https://www.sambal.work/blog/ewa-attrition',
+        permanent: true,
+      },
 
       // ── Task 6: Old WordPress URLs ─────────────────────────────────────────
       {

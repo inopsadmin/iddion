@@ -38,7 +38,6 @@ const ROUTES: { path: string; file: string; priority: number }[] = [
   { path: '/integrations',            file: 'app/integrations/page.tsx',                 priority: 0.5 },
   { path: '/resources/clra-checklist',file: 'app/resources/clra-checklist/page.tsx',     priority: 0.7 },
   { path: '/resources/labour-codes',  file: 'app/resources/labour-codes/page.tsx',       priority: 0.7 },
-  { path: '/resources/ewa-attrition', file: 'app/resources/ewa-attrition/page.tsx',      priority: 0.7 },
 ];
 
 const MODULE_DATA_FILE = 'lib/module.ts';
