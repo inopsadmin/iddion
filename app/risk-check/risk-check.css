@@ -1,0 +1,11 @@
+.cp-page .cp-g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cp-page .cp-stat strong{font-size:1.9rem;color:var(--brand)}
+.cp-page #book{scroll-margin-top:1rem}
+.cp-page .booking{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;max-width:720px}
+.cp-page .booking label{display:grid;gap:.35rem;font-size:.9rem;color:var(--ink-on-deep)}
+.cp-page .booking input,.cp-page .booking textarea{font:inherit;width:100%;padding:.65rem .8rem;border-radius:10px;border:1px solid var(--line);background:#FFFFFF;color:#141A3A}
+.cp-page .booking .wide{grid-column:1/-1}
+.cp-page .booking button{justify-self:start}
+.cp-page .related{margin:1.5rem 0 0}
+.cp-page .cp-cta .related a{color:var(--ink-on-deep)}
+@media (max-width:760px){.cp-page .cp-g4,.cp-page .booking{grid-template-columns:1fr}}

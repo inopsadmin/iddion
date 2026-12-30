@@ -6,7 +6,7 @@ import { clmsFaqs } from '@/lib/faqs';
 import { pageMeta, softwareSchema, faqSchema, breadcrumbSchema } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
-  "title": "Contract Labour Management System (CLMS) Software | IDDION RegX",
+  "title": "Contract Labour Management System (CLMS) | IDDION RegX",
   "description": "IDDION RegX is a contract labour management system for Indian plants: contractor onboarding, gate compliance, biometric attendance, CLRA registers, PF/ESI and invoice reconciliation on one platform.",
   "path": "/clms",
   "keywords": [

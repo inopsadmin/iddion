@@ -3,35 +3,29 @@
 
 export type Faq = { q: string; a: string };
 
-// TODO (Task 9): Replace each [Answer: …] string below with the real answer.
 // These answers are intentionally in this file (not scattered across page components)
 // so they can be updated without touching any page code.
 // FAQPage JSON-LD is suppressed automatically while any answer still contains [brackets].
 export const homeFaqs: Faq[] = [
   {
     q: "Does IDDION work with the biometric readers we already have?",
-    // TODO: fill in supported reader brands and how existing devices are connected
-    a: "[Answer: supported reader brands and how existing devices are connected.]",
+    a: "Often, yes. IDDION RegX works with ZKTeco face and fingerprint terminals, AI-based CCTV attendance, QR code readers and card swipe systems, and devices from mixed makes at different gates all feed the same attendance engine. Send us the makes and models you run today and we will confirm compatibility before any new hardware is proposed.",
   },
   {
     q: "Can it integrate with SAP or our existing payroll?",
-    // TODO: fill in integration options and typical timelines
-    a: "[Answer: integration options and typical timelines.]",
+    a: "IDDION connects with HRMS, attendance and payroll systems, and RegX connects with finance systems for contractor invoice approval. What is integrated, whether that is SAP or another payroll, is defined when we scope your plant, and the timeline depends on the systems involved. Tell us what you run and we will map the data flow.",
   },
   {
     q: "Which CLRA and state registers does it generate?",
-    // TODO: fill in registers, returns and states covered
-    a: "[Answer: registers, returns and states covered.]",
+    a: "RegX generates Form XIII (Register of Contract Labour), Form XIV (Register of Employment), Form V licence application support and muster roll reports under the CLRA Act, plus PF and ESI statements ready for filing. State-specific formats are configured for each establishment during setup, so tell us which states you operate in and we will confirm coverage.",
   },
   {
     q: "Can we deploy it on-premises?",
-    // TODO: fill in on-premises and private-cloud options
-    a: "[Answer: on-premises and private-cloud options.]",
+    a: "Yes. IDDION RegX can run in your own data centre where data-residency or IT policy requires it. In that setup your IT team provides the servers, network, operating system, database and backups. A hosted deployment is also available, and you can choose which suits each plant.",
   },
   {
     q: "How long does a rollout take for one plant?",
-    // TODO: fill in typical phases and go-live time
-    a: "[Answer: typical phases and go-live time.]",
+    a: "It depends on the number of gates and contractors, the worker data to be loaded and whether new gate hardware is needed, because installation sets the pace. A rollout usually runs in phases: configure policies, load contractor and worker records, connect devices, run alongside your current process, then go live. Multi-plant rollouts can go site by site, and your quote includes a plan for your plant.",
   },
 ];
 
@@ -67,6 +61,14 @@ export const clmsFaqs: Faq[] = [
   {
     "q": "Can it manage contractors across multiple factory sites?",
     "a": "Yes. Biometrics, contractor records and compliance data from each plant are unified in one dashboard, with site-level and aggregate visibility for HR heads and compliance teams."
+  },
+  {
+    "q": "What is CLRA compliance?",
+    "a": "CLRA compliance refers to adherence to the Contract Labour (Regulation and Abolition) Act, 1970. Under CLRA, principal employers in India must ensure that every contractor employing 20 or more workers holds a valid licence, maintains statutory registers (Form XIII, Form XIV), pays PF/ESI contributions, and provides welfare facilities. IDDION RegX automates CLRA compliance — tracking contractor licences, statutory due dates, register generation, and audit trails — so factories avoid penalties and pass inspections without manual follow-up."
+  },
+  {
+    "q": "What statutory registers and forms does IDDION RegX generate?",
+    "a": "IDDION RegX auto-generates Form XIII (Register of Contract Labour), Form XIV (Register of Employment), Form V (Licence application support), and muster roll reports required under the CLRA Act. PF and ESI deduction statements are also produced in formats ready for compliance filing, removing the need for manual spreadsheet maintenance."
   }
 ];
 
@@ -120,7 +122,7 @@ export const ewaFaqs: Faq[] = [
   },
   {
     "q": "How much can a worker withdraw before payday?",
-    "a": "Employer policy sets the limit, typically 40–50% of verified earned wages for the current cycle. Salary++ calculates the eligible amount from biometric attendance and shift-wage data in real time. Caps can be set by site or worker category."
+    "a": "Employer policy sets the limit, capped at 50% of verified earned wages for the current cycle. Salary++ calculates the eligible amount from biometric attendance and shift-wage data in real time. Caps can be set by site or worker category."
   },
   {
     "q": "Does EWA affect payroll?",
@@ -132,7 +134,7 @@ export const ewaFaqs: Faq[] = [
   },
   {
     "q": "Is there a cost to the employer?",
-    "a": "No capital outlay. Salary++ is funded by an NBFC partner; the employer recovers the advance in the payroll it already runs. No float costs, no advance-funding account and no credit risk. The per-disbursement platform fee is typically absorbed as a retention benefit or passed through as a nominal convenience charge."
+    "a": "No capital outlay. Salary++ is funded by an NBFC partner; the employer recovers the advance in the payroll it already runs. No float costs, no advance-funding account and no credit risk. Salary++ charges a transparent flat withdrawal fee, or Rs 0 when the employer subsidizes it."
   },
   {
     "q": "Can it integrate with our HRMS and payroll?",

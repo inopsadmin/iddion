@@ -5,10 +5,11 @@ import { homeFaqs } from '@/lib/faqs';
 import { pageMeta, websiteSchema, faqSchema } from '@/lib/seo';
 import ProductTabs from '@/components/home/ProductTabs';
 import Carousel from '@/components/home/Carousel';
+import { GROUP_STATS } from '@/lib/site';
 
 export const metadata: Metadata = pageMeta({
-  "title": "IDDION | Contract Labour, HRIS & Earned Wage Access Software for Indian Plants",
-  "description": "IDDION brings gate attendance, contract labour management, payroll and earned wage access into one platform, purpose-built for Indian plants that run on contract labour.",
+  "title": "Contract Workforce & HRIS Software for Plants | IDDION",
+  "description": "One platform for IDDION RegX contract labour compliance (CLMS) and shift HRIS across Indian plants and warehouses: gate attendance, CLRA registers and payroll from the same records.",
   "path": "/",
   "keywords": [
     "contract labour management software",
@@ -30,8 +31,8 @@ export default function HomePage() {
       <section id="top" style={{ padding: "72px 0 96px" }}>
         <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "0 24px", display: "flex", flexWrap: "wrap", gap: "56px", alignItems: "center" }}>
           <div style={{ flex: "1 1 460px", minWidth: "0" }}>
-            <h1 style={{ fontWeight: "500", fontSize: "clamp(42px, 5.4vw, 64px)", lineHeight: "1.08", letterSpacing: "-0.025em", margin: "0 0 28px" }}>Manage your<br /><span style={{ fontFamily: "var(--font-script)", fontWeight: "400", letterSpacing: "0.01em", fontSize: "1.08em" }}>contract</span><br />workforce from gate to payslip</h1>
-            <p style={{ fontSize: "18px", margin: "0 0 36px", maxWidth: "500px" }}>From onboarding and gate access to attendance, wages and compliance, IDDION brings every worker and every vendor together.</p>
+            <h1 style={{ fontWeight: "500", fontSize: "clamp(36px, 4.6vw, 54px)", lineHeight: "1.1", letterSpacing: "-0.025em", margin: "0 0 28px" }}><span style={{ fontFamily: "var(--font-script)", fontWeight: "400", letterSpacing: "0.01em", fontSize: "1.08em" }}>Contract</span> Workforce &amp; HRIS Software for Plants &amp; Warehouses</h1>
+            <p style={{ fontSize: "18px", margin: "0 0 36px", maxWidth: "500px" }}>One platform for IDDION RegX contract labour compliance (CLMS) and shift HRIS across Indian operations.</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
               <a href="#platform" style={{ background: "#141A3A", color: "#FFFFFF", textDecoration: "none", padding: "14px 26px", borderRadius: "999px", fontWeight: "500", display: "inline-flex", alignItems: "center", gap: "10px", minHeight: "48px", boxSizing: "border-box" }}>Learn more <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none">
                 <path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"></path>
@@ -44,8 +45,8 @@ export default function HomePage() {
             <div aria-hidden="true" style={{ position: "absolute", right: "12px", top: "18%", width: "64px", height: "56%", background: "var(--primary)", transform: "rotate(3deg)" }}></div>
             <div aria-hidden="true" style={{ position: "absolute", left: "10px", bottom: "0", width: "46%", height: "30%", background: "var(--violet)", transform: "rotate(-8deg)" }}></div>
             <div aria-hidden="true" style={{ position: "absolute", right: "22px", bottom: "26px", width: "60px", height: "34%", background: "var(--violet-soft)" }}></div>
-            <div style={{ position: "relative", height: "400px", borderRadius: "24px", overflow: "hidden" }}>
-              <img src="/images/hero-supervisor-tablet.png" alt="Indian factory supervisor with tablet on the shop floor" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }} />
+            <div style={{ position: "relative", aspectRatio: "4 / 3", minHeight: "320px", borderRadius: "24px", overflow: "hidden", background: "#E9EDF7" }}>
+              <img src="/images/hero-supervisor-tablet.jpg" alt="Indian factory supervisor with tablet on the shop floor" width={1127} height={750} fetchPriority="high" decoding="async" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "35% 20%" }} />
             </div>
             <div style={{ position: "absolute", left: "0", bottom: "56px", width: "270px", background: "rgba(255, 255, 255, 0.94)", borderRadius: "12px", boxShadow: "0 12px 30px rgba(20, 26, 58, 0.18)", padding: "14px 16px", fontSize: "12px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
@@ -138,7 +139,7 @@ export default function HomePage() {
               </div>
               <div style={{ flex: "1 1 200px", borderLeft: "1px solid var(--primary)", paddingLeft: "24px", display: "flex", flexDirection: "column", gap: "28px" }}>
                 <div>
-                  <div style={{ fontSize: "38px", lineHeight: "1", color: "var(--primary)", marginBottom: "8px" }}>70+</div>
+                  <div style={{ fontSize: "38px", lineHeight: "1", color: "var(--primary)", marginBottom: "8px" }}>{GROUP_STATS.sitesLive}</div>
                   <div style={{ fontSize: "15px" }}><b style={{ fontWeight: "600" }}>sites live</b> across plants, campuses and project sites.</div>
                 </div>
                 <div>
@@ -175,13 +176,13 @@ export default function HomePage() {
               </svg>
               <span>Automotive & Engineering</span>
             </div>
-            <div style={{ background: "#FFFFFF", borderRadius: "10px", boxShadow: "0 3px 10px rgba(20, 26, 58, 0.08)", padding: "18px 20px", display: "flex", gap: "16px", alignItems: "center", fontSize: "15px" }}>
+            <a href="/industries/electronics" style={{ color: "inherit", textDecoration: "none", background: "#FFFFFF", borderRadius: "10px", boxShadow: "0 3px 10px rgba(20, 26, 58, 0.08)", padding: "18px 20px", display: "flex", gap: "16px", alignItems: "center", fontSize: "15px" }}>
               <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#141A3A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="7" y="7" width="10" height="10" rx="1.5"></rect>
                 <path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"></path>
               </svg>
               <span>Electronics Manufacturing</span>
-            </div>
+            </a>
             <div style={{ background: "#FFFFFF", borderRadius: "10px", boxShadow: "0 3px 10px rgba(20, 26, 58, 0.08)", padding: "18px 20px", display: "flex", gap: "16px", alignItems: "center", fontSize: "15px" }}>
               <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#141A3A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"></path>
@@ -202,13 +203,13 @@ export default function HomePage() {
               </svg>
               <span>Healthcare</span>
             </div>
-            <div style={{ background: "#FFFFFF", borderRadius: "10px", boxShadow: "0 3px 10px rgba(20, 26, 58, 0.08)", padding: "18px 20px", display: "flex", gap: "16px", alignItems: "center", fontSize: "15px" }}>
+            <a href="/industries/pharma" style={{ color: "inherit", textDecoration: "none", background: "#FFFFFF", borderRadius: "10px", boxShadow: "0 3px 10px rgba(20, 26, 58, 0.08)", padding: "18px 20px", display: "flex", gap: "16px", alignItems: "center", fontSize: "15px" }}>
               <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#141A3A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M9 3h6M10 3v6l-5 9a2 2 0 001.8 3h10.4A2 2 0 0019 18l-5-9V3"></path>
                 <path d="M7.5 15h9"></path>
               </svg>
               <span>Pharma & Process</span>
-            </div>
+            </a>
           </div>
           {/* AUTO-SCROLL LOGO STRIP */}
           <div style={{ overflow: "hidden", position: "relative" }}>

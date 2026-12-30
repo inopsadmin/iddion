@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { execSync } from 'child_process';
 import { SITE_URL } from '@/lib/site';
 import { modules } from '@/lib/module';
+import { livePosts } from '@/lib/blog';
 
 /** Returns the last git-commit date for the given file (or today as fallback). */
 function gitLastmod(filePath: string): Date {
@@ -18,9 +19,17 @@ function gitLastmod(filePath: string): Date {
 const ROUTES: { path: string; file: string; priority: number }[] = [
   { path: '',                         file: 'app/page.tsx',                              priority: 1.0 },
   { path: '/clms',                    file: 'app/clms/page.tsx',                         priority: 0.9 },
+  { path: '/worker-app',              file: 'app/worker-app/page.tsx',                   priority: 0.7 },
+  { path: '/risk-check',              file: 'app/risk-check/page.tsx',                   priority: 0.7 },
+  { path: '/pricing',                 file: 'app/pricing/page.tsx',                      priority: 0.7 },
+  { path: '/resources/glossary',           file: 'app/resources/glossary/page.tsx',           priority: 0.6 },
+  { path: '/resources/research-insights',  file: 'app/resources/research-insights/page.tsx',  priority: 0.6 },
   { path: '/hris',                    file: 'app/hris/page.tsx',                         priority: 0.9 },
   { path: '/ewa',                     file: 'app/ewa/page.tsx',                          priority: 0.9 },
   { path: '/contact',                 file: 'app/contact/page.tsx',                      priority: 0.8 },
+  { path: '/industries/electronics',  file: 'app/industries/electronics/page.tsx',       priority: 0.7 },
+  { path: '/industries/pharma',       file: 'app/industries/pharma/page.tsx',            priority: 0.7 },
+  { path: '/integrations',            file: 'app/integrations/page.tsx',                 priority: 0.5 },
   { path: '/resources/clra-checklist',file: 'app/resources/clra-checklist/page.tsx',     priority: 0.7 },
   { path: '/resources/labour-codes',  file: 'app/resources/labour-codes/page.tsx',       priority: 0.7 },
   { path: '/resources/ewa-attrition', file: 'app/resources/ewa-attrition/page.tsx',      priority: 0.7 },
@@ -43,5 +52,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...moduleRoutes];
+  const blogRoutes = livePosts.map((post) => ({
+    url: `${SITE_URL}/blog/${post.slug}`,
+    lastModified: new Date(post.dateModifiedIso ?? post.dateIso),
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
+  }));
+
+  return [...staticRoutes, ...moduleRoutes, ...blogRoutes];
 }

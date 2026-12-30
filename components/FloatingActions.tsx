@@ -2,7 +2,7 @@
 
 import { useState, useRef, ChangeEvent } from "react";
 import { gaEvent } from "@/components/GoogleAnalytics";
-import { getAttribution } from "@/lib/attribution";
+import { getLeadContext } from "@/lib/attribution";
 
 declare global {
   interface Window {
@@ -82,7 +82,7 @@ export default function FloatingActions() {
     }
 
     try {
-      const attribution = getAttribution();
+      const attribution = getLeadContext();
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
