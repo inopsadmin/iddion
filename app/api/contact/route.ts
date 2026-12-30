@@ -6,13 +6,13 @@ import nodemailer from 'nodemailer';
 const ZOHO_FIELD_MAP = {
   name:         'Last_Name',         // TODO [PENDING: Zoho field name for full name]
   email:        'Email',             // TODO [PENDING: Zoho field name for email]
-  company:      'Account_Name',      // TODO [PENDING: Zoho field name for company]
+  company:      'Company',           // TODO [PENDING: Zoho field name for company]
   phone:        'Phone',             // TODO [PENDING: Zoho field name for phone]
   message:      'Description',       // TODO [PENDING: Zoho field name for message]
   utm_source:   'utm_source1',       // TODO [PENDING: Zoho field name for utm_source]
   utm_medium:   'utm_medium1',       // TODO [PENDING: Zoho field name for utm_medium]
   utm_campaign: 'utm_campaign1',     // TODO [PENDING: Zoho field name for utm_campaign]
-  referrer:     'Lead_Source',       // TODO [PENDING: Zoho field name for referrer]
+  referrer:     'Referrer',          // TODO [PENDING: Zoho field name for referrer]
   landing_page: 'Website',          // TODO [PENDING: Zoho field name for landing page]
 };
 // ─────────────────────────────────────────────────────────────────────────────
@@ -59,7 +59,7 @@ async function getZohoAccessToken(): Promise<string | null> {
   return zohoTokenCache.token;
 }
 
-async function sendToZohoCrm(fields: Record<string, string>): Promise<void> {
+async function sendToZohoCrm(fields: Record<string, string>, details: string): Promise<void> {
   const token = await getZohoAccessToken();
   if (!token) {
     console.warn('Zoho CRM: no access token — skipping CRM record (env vars may be missing)');
@@ -70,6 +70,11 @@ async function sendToZohoCrm(fields: Record<string, string>): Promise<void> {
   for (const [formField, zohoField] of Object.entries(ZOHO_FIELD_MAP)) {
     if (fields[formField]) record[zohoField] = fields[formField];
   }
+
+  // Standard fields that always exist, so the source arrives even before custom fields are mapped.
+  record.Company = record.Company || 'Not provided';
+  record.Lead_Source = fields.utm_source || hostOf(fields.referrer) || 'direct';
+  record.Description = [fields.message, details].filter(Boolean).join('\n\n');
 
   const res = await fetch('https://www.zohoapis.in/crm/v3/Leads', {
     method: 'POST',
@@ -83,6 +88,10 @@ async function sendToZohoCrm(fields: Record<string, string>): Promise<void> {
   }
 }
 
+function hostOf(url: string): string {
+  try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; }
+}
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
@@ -90,6 +99,10 @@ export async function POST(req: NextRequest) {
       name, email, company, phone, message, recaptchaToken,
       utm_source = '', utm_medium = '', utm_campaign = '', referrer = '', landing_page = '',
     } = body;
+
+    const details = ['Site: iddion.com', ...['page', 'landing_page', 'referrer', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
+      .filter((key) => typeof body[key] === 'string' && body[key])
+      .map((key) => `${key}: ${String(body[key]).slice(0, 500)}`)].join('\n');
 
     if (!name || !email || !message) {
       return NextResponse.json({ error: 'Name, email and message are required.' }, { status: 400 });
@@ -145,7 +158,7 @@ export async function POST(req: NextRequest) {
 
     // Send to Zoho CRM (non-fatal — email already sent above)
     try {
-      await sendToZohoCrm({ name, email, company: company ?? '', phone: phone ?? '', message, utm_source, utm_medium, utm_campaign, referrer, landing_page });
+      await sendToZohoCrm({ name, email, company: company ?? '', phone: phone ?? '', message, utm_source, utm_medium, utm_campaign, referrer, landing_page }, details);
     } catch (crmErr) {
       console.error('Zoho CRM send failed (non-fatal):', crmErr);
     }

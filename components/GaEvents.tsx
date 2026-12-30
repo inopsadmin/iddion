@@ -20,6 +20,7 @@
 
 import { useEffect } from 'react';
 import { gaEvent } from './GoogleAnalytics';
+import { withCampaign } from '@/lib/attribution';
 
 export default function GaEvents() {
   useEffect(() => {
@@ -27,7 +28,11 @@ export default function GaEvents() {
       const target = (e.target as HTMLElement).closest('a, button') as HTMLElement | null;
       if (!target) return;
 
-      const href = (target as HTMLAnchorElement).href ?? '';
+      let href = (target as HTMLAnchorElement).href ?? '';
+      if (/^https?:/.test(href)) {
+        const tagged = withCampaign(href);
+        if (tagged !== href) (target as HTMLAnchorElement).href = href = tagged;
+      }
       const linkText = (target.dataset.gaLinkText ?? target.textContent ?? '').trim().slice(0, 100);
       const linkUrl = target.dataset.gaLinkUrl ?? href;
       const pageLocation = window.location.href;
@@ -38,6 +43,15 @@ export default function GaEvents() {
         gaEvent(explicitEvent, { link_url: linkUrl, link_text: linkText, page_location: pageLocation });
         return;
       }
+
+      // Any internal link to the contact page is a demo request (nav, hero, footer, module CTAs)
+      try {
+        const u = new URL(href, window.location.href);
+        if (u.origin === window.location.origin && /^\/contact\/?$/.test(u.pathname)) {
+          gaEvent('book_demo_click', { link_url: href, link_text: linkText, page_location: pageLocation });
+          return;
+        }
+      } catch { /* not a URL */ }
 
       // WhatsApp links
       if (/wa\.me|api\.whatsapp\.com/.test(href)) {

@@ -23,14 +23,17 @@ export default function Footer() {
             <div style={head}>Platform</div>
             <Link href="/clms" style={link}>Contract Labour</Link>
             <Link href="/hris" style={link}>HRIS &amp; Payroll</Link>
-            <Link href="/ewa" style={link}>Salary++</Link>
-            <a href="#ess" style={link}>Worker app</a>
+            <Link href="/worker-app" style={link}>Worker app</Link>
+            <a href="https://www.sambal.work/" target="_blank" rel="noopener" style={{ ...link, opacity: 0.7, fontSize: 14 }}>Group integration: Sambal ↗</a>
           </div>
           <div style={col}>
             <div style={head}>Resources</div>
             <a href="#case-studies" style={link}>Case studies</a>
             <a href="#blog" style={link}>Compliance guides</a>
-            <Link href="/clms#roi" style={link}>Risk check</Link>
+            <Link href="/risk-check" style={link}>Risk check</Link>
+            <Link href="/resources/glossary" style={link}>Glossary</Link>
+            <Link href="/resources/research-insights" style={link}>Research &amp; insights</Link>
+            <Link href="/pricing" style={link}>CLMS pricing</Link>
             <Link href="/#trust" style={link}>Trust Center</Link>
           </div>
           <div style={col}>

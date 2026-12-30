@@ -1,18 +1,29 @@
 'use client';
 
 import { useState } from 'react';
+import { getLeadContext } from '@/lib/attribution';
+import { gaEvent } from './GoogleAnalytics';
 
-/** Newsletter form. Wire `onSubmit` to your email tool (Zoho, Mailchimp, a /api route, etc.). */
+/** Newsletter form. Sign-ups go to the team inbox and the CRM through /api/contact. */
 export default function Newsletter() {
   const [done, setDone] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   if (done) return <div style={{ color: '#FFFFFF' }}>Thanks, you are subscribed.</div>;
 
   return (
     <form
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
-        // TODO: send new FormData(e.currentTarget).get('email') to your newsletter provider
+        setFailed(false);
+        const email = String(new FormData(e.currentTarget).get('email') ?? '');
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: 'Newsletter subscriber', email, message: 'Newsletter sign-up', ...getLeadContext() }),
+        }).catch(() => null);
+        if (!res?.ok) return setFailed(true);
+        gaEvent('generate_lead', { form_id: 'newsletter' });
         setDone(true);
       }}
       style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 4 }}
@@ -29,6 +40,7 @@ export default function Newsletter() {
       <button type="submit" style={{ fontFamily: 'inherit', fontSize: 15, fontWeight: 600, background: '#FFFFFF', color: '#141A3A', border: 'none', borderRadius: 999, padding: '13px 24px', minHeight: 48, cursor: 'pointer' }}>
         Subscribe
       </button>
+      {failed ? <p role="alert" style={{ color: '#FFFFFF', margin: 0 }}>That did not send. Please try again.</p> : null}
     </form>
   );
 }

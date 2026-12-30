@@ -6,7 +6,7 @@ import { hrisFaqs } from '@/lib/faqs';
 import { pageMeta, softwareSchema, faqSchema, breadcrumbSchema } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
-  "title": "HRIS & Payroll Software for Indian Manufacturing | IDDION",
+  "title": "HRIS & Payroll Software for Factories | IDDION",
   "description": "IDDION HRIS manages onboarding, attendance, leave, payroll, TDS and statutory compliance (PF, ESI, PT, LWF) for your permanent workforce, on one engine with IDDION RegX CLMS.",
   "path": "/hris",
   "keywords": [

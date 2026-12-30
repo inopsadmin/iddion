@@ -30,10 +30,18 @@ export const ORG = {
   ] as string[],
 };
 
+/**
+ * Group metrics shown on iddion.com and inops.tech. Keep both sites on these values.
+ * TODO (DEV-56): confirm the verified count with ops, then update here only.
+ * iddion.com currently says "70+ sites live"; inops.tech says "75+ Major Plants".
+ */
+export const GROUP_STATS = {
+  sitesLive: '70+',
+} as const;
+
 export const PRODUCTS = [
   { href: '/clms', label: 'Contract Labour (RegX)', blurb: 'Gate to payroll, CLRA compliance included' },
   { href: '/hris', label: 'HRIS & Payroll', blurb: 'Payroll fed by the same attendance' },
-  { href: '/ewa', label: 'Salary++', blurb: 'Earned wage access for workers' },
 ];
 
 // TODO (Task 31 PENDING): replace with real Twitter/X handle once confirmed

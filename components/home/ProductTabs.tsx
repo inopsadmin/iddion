@@ -1,12 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import { ClmsPanel, HrisPanel, EwaPanel } from './panels';
+import { ClmsPanel, HrisPanel } from './panels';
 
 const TABS = [
   { id: 'clms', label: 'Contract Labour', Panel: ClmsPanel },
   { id: 'hris', label: 'HRIS & Payroll', Panel: HrisPanel },
-  { id: 'ewa', label: 'Salary++', Panel: EwaPanel },
 ] as const;
 
 export default function ProductTabs() {
@@ -33,6 +32,14 @@ export default function ProductTabs() {
             </button>
           );
         })}
+        <a
+          href="https://www.sambal.work/"
+          target="_blank"
+          rel="noopener"
+          style={{ fontFamily: 'inherit', fontSize: 16, background: '#EEF2FB', color: '#141A3A', textDecoration: 'none', borderRadius: 999, padding: '12px 22px', minHeight: 48, display: 'inline-flex', alignItems: 'center', gap: 6 }}
+        >
+          Group integration: Sambal <span aria-hidden="true">↗</span>
+        </a>
       </div>
       <div role="tabpanel" id="product-panel" aria-labelledby={`tab-${tab}`}>
         <Active />

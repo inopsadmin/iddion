@@ -3,8 +3,11 @@
 import { useEffect, Suspense } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import Script from 'next/script';
+import { GROUP_DOMAINS } from '@/lib/attribution';
 
 const GA_ID = 'G-082T5RM336';
+/** Set to one measurement ID shared by inops.tech, iddion.com and sambal.work for cross-domain reports. */
+const GA_GROUP_ID = process.env.NEXT_PUBLIC_GA_GROUP_ID;
 
 /** Thin wrapper around window.gtag — safe if GA hasn't loaded yet. */
 export function gtag(...args: Parameters<Gtag.Gtag>) {
@@ -45,8 +48,10 @@ export default function GoogleAnalytics() {
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           window.gtag = gtag;
+          gtag('set', 'linker', { domains: ${JSON.stringify(GROUP_DOMAINS)} });
           gtag('js', new Date());
           gtag('config', '${GA_ID}', { send_page_view: false });
+          ${GA_GROUP_ID ? `gtag('config', ${JSON.stringify(GA_GROUP_ID)}, { send_page_view: false });` : ''}
         `}
       </Script>
       <Suspense fallback={null}>
