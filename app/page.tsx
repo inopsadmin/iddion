@@ -335,13 +335,6 @@ export default function HomePage() {
               <span style={{ fontWeight: "500", fontSize: "19px", lineHeight: "1.35" }}>What the new labour codes change for contract workers</span>
               <span style={{ color: "var(--primary)", fontSize: "15px" }}>Read more ›</span>
             </a>
-            <a href="/resources/ewa-attrition" style={{ textDecoration: "none", color: "#141A3A", display: "flex", flexDirection: "column", gap: "14px" }}>
-              <div style={{ height: "220px", borderRadius: "14px", overflow: "hidden" }}>
-                <img src="/images/article-ewa-attrition.jpg" alt="Worker checking payslip on phone" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-              </div>
-              <span style={{ fontWeight: "500", fontSize: "19px", lineHeight: "1.35" }}>How earned wage access cuts attrition on the line</span>
-              <span style={{ color: "var(--primary)", fontSize: "15px" }}>Read more ›</span>
-            </a>
           </div>
         </div>
       </section>
