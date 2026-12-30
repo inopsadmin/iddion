@@ -1,10 +1,10 @@
 import { posts } from './posts';
 
 /**
- * DEV-05 switches. Leave both false until the product-page redirects have been stable in Google
- * for 4 to 6 weeks. Flip the matching switch in inops.tech (app/lib/blogMigration.ts) at the same time.
+ * DEV-05 switches. Each post that is live here needs its 301 on inops.tech (app/lib/blogMigration.ts),
+ * switched on in the same release, or Google sees two copies.
  */
-export const BLOG_LIVE = false;
+export const BLOG_LIVE = true;
 /** The pillar post brings the most product-related visits, so it moves last. */
 export const PILLAR_LIVE = false;
 const PILLAR = 'what-is-contract-labour-management-system';

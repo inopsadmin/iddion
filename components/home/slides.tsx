@@ -17,7 +17,6 @@ export function SlideGate() {
               <div style={{ padding: "7px 10px", borderRadius: "6px", background: "#EEF1F7", fontWeight: "600", color: "#141A3A" }}>Attendance</div>
               <div style={{ padding: "7px 10px", borderRadius: "6px", color: "#5A6178" }}>Payroll</div>
               <div style={{ padding: "7px 10px", borderRadius: "6px", color: "#5A6178" }}>Compliance</div>
-              <div style={{ padding: "7px 10px", borderRadius: "6px", color: "#5A6178" }}>Salary++</div>
               <div style={{ padding: "7px 10px", borderRadius: "6px", color: "#5A6178" }}>Reports</div>
             </div>
             <div style={{ flex: "1 1 auto", minWidth: "0", padding: "16px" }}>
@@ -96,7 +95,6 @@ export function SlideVendors() {
               <div style={{ padding: "7px 10px", borderRadius: "6px", color: "#5A6178" }}>Attendance</div>
               <div style={{ padding: "7px 10px", borderRadius: "6px", color: "#5A6178" }}>Payroll</div>
               <div style={{ padding: "7px 10px", borderRadius: "6px", color: "#5A6178" }}>Compliance</div>
-              <div style={{ padding: "7px 10px", borderRadius: "6px", color: "#5A6178" }}>Salary++</div>
               <div style={{ padding: "7px 10px", borderRadius: "6px", color: "#5A6178" }}>Reports</div>
             </div>
             <div style={{ flex: "1 1 auto", minWidth: "0", padding: "16px" }}>
@@ -169,7 +167,7 @@ export function SlideWorkers() {
     <div style={{ borderRadius: "22px", overflow: "hidden", display: "flex", flexWrap: "wrap", background: "var(--green-soft)" }}>
       <div style={{ flex: "1 1 360px", minWidth: "0", padding: "56px 48px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
         <h3 style={{ fontWeight: "500", fontSize: "clamp(28px, 2.8vw, 34px)", lineHeight: "1.15", letterSpacing: "-0.02em", margin: "0 0 16px" }}>Give workers pay they can see</h3>
-        <p style={{ fontSize: "16px", margin: "0", color: "#2B3150" }}>Payslips, attendance and earned wage access in one simple app, in the worker’s own language, so fewer disputes reach the HR desk.</p>
+        <p style={{ fontSize: "16px", margin: "0", color: "#2B3150" }}>Payslips, attendance and leave in one simple app, in the worker’s own language, so fewer disputes reach the HR desk.</p>
       </div>
       <div style={{ flex: "1.5 1 520px", minWidth: "0", background: "var(--green)", padding: "48px 40px", display: "flex", alignItems: "center" }}>
         <div style={{ width: "100%" }}>

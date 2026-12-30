@@ -106,38 +106,3 @@ export const hrisFaqs: Faq[] = [
     "a": "Access is role-based with audit logging on record changes, and data handling aligns with DPDP Act obligations. On-premises deployment is available where data-residency requirements demand it."
   }
 ];
-
-export const ewaFaqs: Faq[] = [
-  {
-    "q": "What is Earned Wage Access (EWA)?",
-    "a": "EWA lets employees withdraw part of their already-earned salary before payday without disrupting payroll. The amount is calculated from verified attendance and shift data, so workers only access money they have genuinely earned."
-  },
-  {
-    "q": "Is EWA regulated in India?",
-    "a": "RBI digital-lending guidelines apply to wage-advance products: disbursements must route through a regulated bank or NBFC, any fee must be disclosed upfront, and rollovers are not permitted. Salary++ disburses through a licensed NBFC partner and recovers at source from payroll, in line with current RBI norms and the evolving Code on Social Security framework."
-  },
-  {
-    "q": "How does EWA interact with PF and ESI deductions?",
-    "a": "PF and ESI are computed on the full statutory wage; the withdrawal does not reduce the contribution base. At recovery, net take-home is adjusted but PF, ESI, PT and TDS stay on the gross wage. Workers keep full social-security entitlements and employers see no change in filings or challans."
-  },
-  {
-    "q": "How much can a worker withdraw before payday?",
-    "a": "Employer policy sets the limit, capped at 50% of verified earned wages for the current cycle. Salary++ calculates the eligible amount from biometric attendance and shift-wage data in real time. Caps can be set by site or worker category."
-  },
-  {
-    "q": "Does EWA affect payroll?",
-    "a": "No. Advances reconcile automatically in the regular payroll cycle. Gross wage, statutory deductions and the payroll register are unchanged; only the month-end net disbursement is reduced by the amount already withdrawn."
-  },
-  {
-    "q": "Is EWA suitable for contract workers?",
-    "a": "Yes. Eligibility is based on verified biometric attendance, not employment type, so contract workers managed in IDDION RegX on daily or weekly wages can use the same platform as permanent employees."
-  },
-  {
-    "q": "Is there a cost to the employer?",
-    "a": "No capital outlay. Salary++ is funded by an NBFC partner; the employer recovers the advance in the payroll it already runs. No float costs, no advance-funding account and no credit risk. Salary++ charges a transparent flat withdrawal fee, or Rs 0 when the employer subsidizes it."
-  },
-  {
-    "q": "Can it integrate with our HRMS and payroll?",
-    "a": "Yes. Salary++ integrates with HRMS, attendance and payroll systems, and runs on the same attendance engine as IDDION RegX and HRIS, so every withdrawal is validated against the records that drive your payroll."
-  }
-];

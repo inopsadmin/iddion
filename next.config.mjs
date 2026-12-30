@@ -1,3 +1,7 @@
+// DEV-21: paste the article's sambal.work address once it is published there, and remove
+// /resources/ewa-attrition from app/sitemap.ts and its card on the homepage. Empty = no redirect.
+const EWA_ARTICLE_URL = '';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -12,6 +16,17 @@ const nextConfig = {
         destination: 'https://www.iddion.com/:path*',
         permanent: true,
       },
+
+      // ── DEV-22: Salary++ is sold on sambal.work only ───────────────────────
+      {
+        source: '/ewa',
+        destination: 'https://www.sambal.work/salary-plus-plus',
+        permanent: true,
+      },
+
+      ...(EWA_ARTICLE_URL
+        ? [{ source: '/resources/ewa-attrition', destination: EWA_ARTICLE_URL, permanent: true }]
+        : []),
 
       // ── Task 6: Old WordPress URLs ─────────────────────────────────────────
       {

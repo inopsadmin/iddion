@@ -70,7 +70,7 @@ export default function EwaAttritionPage() {
 
         <h2 style={{ fontWeight: '600', fontSize: '24px', margin: '0 0 16px' }}>What is earned wage access?</h2>
         <p style={{ margin: '0 0 24px' }}>
-          Earned Wage Access (EWA) lets a worker withdraw the wages they have already earned — based on actual attendance and shifts logged — before the official pay date. It is not a loan. No interest accrues. The advance is simply deducted from the next payslip.
+          Earned Wage Access (EWA) lets a worker withdraw the wages they have already earned — based on actual attendance and shifts logged — before the official pay date. It is not a loan. No interest accrues. Salary++ charges a transparent flat withdrawal fee—or Rs 0 when employer-subsidized. The advance is deducted from the next payslip.
         </p>
         <p style={{ margin: '0 0 32px' }}>
           For a worker who has completed 18 days of a 26-day cycle, EWA means they can access roughly 18/26ths of their net wage immediately, directly to their UPI-linked bank account or Jan Dhan account.
@@ -81,7 +81,7 @@ export default function EwaAttritionPage() {
           {[
             { stat: '23–31%', label: 'Reduction in unplanned absenteeism reported by plants using EWA' },
             { stat: '18%', label: 'Lower monthly attrition among contract workers with EWA access' },
-            { stat: '₹0', label: 'Cost to workers — EWA is fee-free when provided by the employer' },
+            { stat: '50%', label: 'Maximum share of earned wages a worker can withdraw before payday with Salary++' },
             { stat: '< 4 min', label: 'Median time for a worker to receive funds after requesting a withdrawal' },
           ].map((s) => (
             <div key={s.stat} style={{ background: '#F0F2FA', borderRadius: '12px', padding: '20px', textAlign: 'center' }}>
@@ -94,16 +94,16 @@ export default function EwaAttritionPage() {
         <h2 style={{ fontWeight: '600', fontSize: '24px', margin: '0 0 16px' }}>How to implement EWA for contract workers</h2>
         <ol style={{ paddingLeft: '20px', margin: '0 0 32px' }}>
           <li style={{ marginBottom: '12px' }}><strong>Connect attendance data in real time.</strong> EWA accuracy depends on biometric or gate attendance flowing directly into the wage engine — not a weekly batch upload.</li>
-          <li style={{ marginBottom: '12px' }}><strong>Set a daily accrual rate.</strong> Net daily wage = (monthly CTC − deductions) ÷ working days. Cap withdrawals at 50–70% of accrued to protect the worker's take-home.</li>
+          <li style={{ marginBottom: '12px' }}><strong>Set a daily accrual rate.</strong> Net daily wage = (monthly CTC − deductions) ÷ working days. Cap withdrawals at 50% of accrued to protect the worker's take-home.</li>
           <li style={{ marginBottom: '12px' }}><strong>Settle through the contractor or directly.</strong> If the principal employer operates a single payroll, EWA is straightforward. Multi-contractor setups require the EWA engine to reconcile across contractors before disbursing.</li>
           <li style={{ marginBottom: '12px' }}><strong>Train workers on UPI and bank account linking.</strong> Financial literacy drives adoption; a plant with 80%+ smartphone penetration can hit 60% EWA uptake within 90 days.</li>
           <li><strong>Monitor usage as a leading indicator.</strong> A sudden spike in EWA requests from a section or shift often signals a morale issue worth investigating before workers resign.</li>
         </ol>
 
         <div style={{ background: '#F0F2FA', borderRadius: '14px', padding: '28px 32px', margin: '40px 0' }}>
-          <p style={{ fontWeight: '600', fontSize: '18px', margin: '0 0 12px', color: '#141A3A' }}>IDDION EWA — built for Indian contract payroll</p>
-          <p style={{ margin: '0 0 20px', color: '#4B5368' }}>IDDION pulls real-time attendance from the gate, calculates daily accruals per worker and contractor, and lets workers withdraw earned wages to UPI in minutes — all within the same platform that runs your CLRA compliance and payroll.</p>
-          <a href="/ewa" style={{ background: '#141A3A', color: '#FFFFFF', textDecoration: 'none', padding: '12px 24px', borderRadius: '999px', fontWeight: '500', display: 'inline-block' }}>Learn about IDDION EWA</a>
+          <p style={{ fontWeight: '600', fontSize: '18px', margin: '0 0 12px', color: '#141A3A' }}>Salary++ by Sambal — earned wage access for contract payroll</p>
+          <p style={{ margin: '0 0 20px', color: '#4B5368' }}>Salary++ reads verified attendance from IDDION, calculates what each worker has earned and lets them withdraw part of it before payday. Transparent flat withdrawal fee—or Rs 0 when employer-subsidized.</p>
+          <a href="https://www.sambal.work/salary-plus-plus" rel="noopener" style={{ background: '#141A3A', color: '#FFFFFF', textDecoration: 'none', padding: '12px 24px', borderRadius: '999px', fontWeight: '500', display: 'inline-block' }}>See Salary++ on Sambal</a>
         </div>
 
         <div style={{ borderTop: '1px solid #E5E7EF', paddingTop: '32px', marginTop: '48px' }}>

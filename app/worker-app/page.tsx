@@ -6,7 +6,7 @@ import { pageMeta, breadcrumbSchema, faqSchema, softwareSchema } from '@/lib/seo
 import '../pricing/pricing.css';
 
 const DESCRIPTION =
-  'Mobile attendance with face recognition for contract workers: GPS-validated check-in, earned wage access, leave management, and self-service — no fixed biometric hardware needed.';
+  'Mobile attendance with face recognition for contract workers: GPS-validated check-in, leave management, and self-service — no fixed biometric hardware needed.';
 
 export const metadata: Metadata = pageMeta({
   title: 'Mobile Attendance App with Face Recognition & GPS | Iddion',
@@ -50,7 +50,7 @@ const faqs = [
   { q: "How does it stop fake or proxy punches?", a: "Three checks run together: on-device face match against the enrolled identity, GPS validation against the site geofence, and timestamp verification. A punch outside the geofence, or by a face that doesn't match, is flagged rather than recorded." },
   { q: "Does it work without internet at remote sites?", a: "Punches and their verification data are captured on-device when the network drops and sync automatically once connectivity returns — which matters on project sites where coverage is unreliable." },
   { q: "Is mobile attendance valid for CLRA and statutory records?", a: "Yes. Mobile events carry worker identity, timestamp, and location into the same registers and reports as gate-based attendance, so Form V/XIII records and statutory filings are generated identically regardless of capture method." },
-  { q: "Can workers use it for leave, payslips, and earned wages?", a: "Yes — the same app gives workers self-service access to attendance history, leave applications, payslips, and where enabled, earned wage access to withdraw wages already earned before payday." },
+  { q: "Can workers use it for leave and payslips?", a: "Yes — the same app gives workers self-service access to attendance history, leave applications and payslips. Earned wage access, where an employer enables it, is a separate add-on from Sambal." },
   { q: "What can supervisors do from the app?", a: "Approve exceptions, authorise overtime, view live team attendance across sites, and receive push escalations on threshold breaches — without logging into the desktop system." },
   { q: "Should we use mobile or fixed readers?", a: "Fixed readers suit high-density plant gates where throughput and physical enforcement matter — see face recognition attendance. Mobile suits moving or distributed sites. Most infrastructure clients run both on one platform, so a worker's identity and records stay unified whichever method captured the shift." },
   { q: "Does it require workers to own smartphones?", a: "Worker-owned devices are the common case for supervisory and skilled roles. For workforces where phone ownership is inconsistent, supervisor-operated capture on a shared device works the same way — the face match identifies the worker, not the phone." },
@@ -76,7 +76,7 @@ export default function WorkerAppPage() {
         <section className="cp-hero">
           <span className="cp-eyebrow">Mobile Attendance App</span>
           <h1>Mobile Attendance App with Face Recognition</h1>
-          <p className="cp-lede">GPS-validated face attendance for sites without fixed hardware — verified at punch-in, fed into CLMS payroll, with worker self-service for leave, payslips, and earned wages. For high-throughput plant gates where fixed biometric terminals are the right fit, see <a href="https://inops.tech/face-recognition-attendance">face recognition attendance</a>.</p>
+          <p className="cp-lede">GPS-validated face attendance for sites without fixed hardware — verified at punch-in, fed into CLMS payroll, with worker self-service for leave and payslips. For high-throughput plant gates where fixed biometric terminals are the right fit, see <a href="https://inops.tech/face-recognition-attendance">face recognition attendance</a>.</p>
           <div className="cp-hero-actions">
             <Link className="cp-btn cp-btn-primary" href="/contact" data-ga-event="book_demo_click">Book a Demo</Link>
             <Link className="cp-btn cp-btn-ghost" href="/clms/iddion-regx-modules/attendance-leave">Attendance module</Link>

@@ -27,6 +27,18 @@ export default function Footer() {
             <a href="https://www.sambal.work/" target="_blank" rel="noopener" style={{ ...link, opacity: 0.7, fontSize: 14 }}>Group integration: Sambal ↗</a>
           </div>
           <div style={col}>
+            <div style={head}>Industries</div>
+            <Link href="/industries/manufacturing-automotive" style={link}>Manufacturing &amp; automotive</Link>
+            <Link href="/industries/electronics" style={link}>Electronics</Link>
+            <Link href="/industries/pharma" style={link}>Pharma</Link>
+            <Link href="/industries/steel-cement-mining" style={link}>Steel, cement &amp; mining</Link>
+            <Link href="/industries/ports-logistics-warehousing" style={link}>Ports &amp; warehousing</Link>
+            <Link href="/industries/infrastructure-energy-epc" style={link}>Infrastructure &amp; EPC</Link>
+            <Link href="/industries/retail-facility-management" style={link}>Retail &amp; facility</Link>
+            <Link href="/industries/defence-psu" style={link}>Defence &amp; PSU</Link>
+            <Link href="/industries/healthcare" style={link}>Healthcare</Link>
+          </div>
+          <div style={col}>
             <div style={head}>Resources</div>
             <a href="#case-studies" style={link}>Case studies</a>
             <a href="#blog" style={link}>Compliance guides</a>
