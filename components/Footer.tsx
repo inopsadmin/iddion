@@ -40,8 +40,8 @@ export default function Footer() {
           </div>
           <div style={col}>
             <div style={head}>Resources</div>
-            <a href="#case-studies" style={link}>Case studies</a>
-            <a href="#blog" style={link}>Compliance guides</a>
+            <a href="https://inops.tech/case-studies" style={link}>Case studies</a>
+            <Link href="/#resources" style={link}>Compliance guides</Link>
             <Link href="/risk-check" style={link}>Risk check</Link>
             <Link href="/resources/glossary" style={link}>Glossary</Link>
             <Link href="/resources/research-insights" style={link}>Research &amp; insights</Link>
@@ -50,18 +50,14 @@ export default function Footer() {
           </div>
           <div style={col}>
             <div style={head}>Company</div>
-            <a href="#about" style={link}>About</a>
-            <a href="#partners" style={link}>Partners</a>
-            <a href="#careers" style={link}>Careers</a>
+            <a href="https://inops.tech/about" style={link}>About</a>
             <a href="/contact" style={link}>Contact</a>
           </div>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 16, paddingTop: 28, borderTop: '1px solid #2C3460', fontSize: 14 }}>
           <div>© {new Date().getFullYear()} IDDION, a product of Iddion Solutions Pvt. Ltd., Bengaluru.</div>
           <div style={{ display: 'flex', gap: 24 }}>
-            <a href="#privacy" style={{ color: '#C7CBDA' }}>Privacy</a>
-            <a href="#terms" style={{ color: '#C7CBDA' }}>Terms</a>
-            <a href="#linkedin" style={{ color: '#C7CBDA' }}>LinkedIn</a>
+            <a href="https://in.linkedin.com/company/inops-it-solutions-pvt-ltd" target="_blank" rel="noopener" style={{ color: '#C7CBDA' }}>InOps on LinkedIn</a>
           </div>
         </div>
       </div>
