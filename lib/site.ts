@@ -6,10 +6,10 @@ export const THEME = 'vivid';
 /** Production domain, no trailing slash. Used for canonical URLs, sitemap, Open Graph and schema. */
 export const SITE_URL = 'https://www.iddion.com';
 
-export const SITE_NAME = 'IDDION';
+export const SITE_NAME = 'Iddion';
 
 export const ORG = {
-  name: 'IDDION',
+  name: 'Iddion',
   legalName: 'Iddion Solutions Pvt. Ltd.',
   parentUrl: 'https://inops.tech',
   foundingDate: '2014',
@@ -50,7 +50,7 @@ export const TWITTER_HANDLE = '@iddion';
 export const KEYWORDS_BRAND = [
   'InOps',
   'InOps Solutions',
-  'IDDION',
+  'Iddion',
   'iddion.com',
 ] as const;
 

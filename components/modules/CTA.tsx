@@ -34,7 +34,7 @@ export default function CTASection({ data }: { data: ModuleData }) {
             style={{ background: "var(--yellow-soft)", borderRadius: "22px", padding: "40px", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}
           >
             <div style={{ fontWeight: 500, fontSize: "26px", color: "#141A3A" }}>Book a personalised walkthrough</div>
-            <div style={{ fontSize: "16px", color: "#2B3150" }}>Join leading enterprises that have digitised contract labour management with IDDION RegX.</div>
+            <div style={{ fontSize: "16px", color: "#2B3150" }}>Join leading enterprises that have digitised contract labour management with Iddion RegX.</div>
             <a href="/contact" style={{ marginTop: "12px", background: "#141A3A", color: "#fff", textDecoration: "none", padding: "14px 26px", borderRadius: "999px", fontWeight: 500, display: "inline-flex", alignItems: "center", gap: "10px", minHeight: "48px", boxSizing: "border-box" }}>
               Request a demo
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>

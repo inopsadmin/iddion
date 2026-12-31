@@ -3,7 +3,7 @@ import IndustryPage, { type IndustryContent } from '@/components/industry/Indust
 import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Contract Staff Management for Healthcare | IDDION',
+  title: 'Contract Staff Management for Healthcare | Iddion',
   description: 'Contract workforce software for hospitals and healthcare facilities: housekeeping, security and support staff attendance, entry checks and contractor billing.',
   path: '/industries/healthcare',
   keywords: ['hospital contract staff management', 'housekeeping attendance software', 'healthcare contractor compliance'],

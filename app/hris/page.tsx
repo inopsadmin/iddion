@@ -6,8 +6,8 @@ import { hrisFaqs } from '@/lib/faqs';
 import { pageMeta, softwareSchema, faqSchema, breadcrumbSchema } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
-  "title": "HRIS & Payroll Software for Factories | IDDION",
-  "description": "IDDION HRIS manages onboarding, attendance, leave, payroll, TDS and statutory compliance (PF, ESI, PT, LWF) for your permanent workforce, on one engine with IDDION RegX CLMS.",
+  "title": "HRIS & Payroll Software for Factories | Iddion",
+  "description": "Iddion HRIS manages onboarding, attendance, leave, payroll, TDS and statutory compliance (PF, ESI, PT, LWF) for your permanent workforce, on one engine with Iddion RegX CLMS.",
   "path": "/hris",
   "keywords": [
     "HRIS software India",
@@ -22,7 +22,7 @@ export default function HrisPage() {
   return (
     <>
       <JsonLd data={[
-        softwareSchema({"name":"IDDION HRIS","features":["Employee database","Time and attendance","Leave management","Payroll with PF, ESI, PT, LWF and TDS","Claims and reimbursement","Exit and full-and-final settlement","Employee self service (web, mobile, kiosk)","Training","Multi-site reporting"],"description":"IDDION HRIS manages onboarding, attendance, leave, payroll, TDS and statutory compliance (PF, ESI, PT, LWF) for your permanent workforce, on one engine with IDDION RegX CLMS.","path":"/hris"}),
+        softwareSchema({"name":"Iddion HRIS","features":["Employee database","Time and attendance","Leave management","Payroll with PF, ESI, PT, LWF and TDS","Claims and reimbursement","Exit and full-and-final settlement","Employee self service (web, mobile, kiosk)","Training","Multi-site reporting"],"description":"Iddion HRIS manages onboarding, attendance, leave, payroll, TDS and statutory compliance (PF, ESI, PT, LWF) for your permanent workforce, on one engine with Iddion RegX CLMS.","path":"/hris"}),
         faqSchema(hrisFaqs),
         breadcrumbSchema([{ name: 'Home', path: '/' }, { name: "HRIS & Payroll", path: '/hris' }]),
       ]} />
@@ -33,7 +33,7 @@ export default function HrisPage() {
             <div style={{ fontSize: "14px", color: "#4B5368", marginBottom: "20px" }}><Link href="/#platform" style={{ color: "#4B5368", textDecoration: "none" }}>Platform</Link> / <span style={{ color: "#141A3A", fontWeight: "600" }}>HRIS & Payroll</span></div>
             <span style={{ display: "inline-block", border: "1px solid #141A3A", borderRadius: "999px", padding: "8px 18px", fontSize: "14px", marginBottom: "24px" }}>HR Information System (HRIS)</span>
             <h1 style={{ fontWeight: "500", fontSize: "clamp(40px, 5vw, 60px)", lineHeight: "1.08", letterSpacing: "-0.025em", margin: "0 0 28px" }}>HR software built for <span style={{ fontFamily: "var(--font-script)", fontWeight: "400", letterSpacing: "0.01em", fontSize: "1.08em" }}>Indian</span> manufacturing</h1>
-            <p style={{ fontSize: "18px", margin: "0 0 36px", maxWidth: "520px" }}>IDDION HRIS manages onboarding, attendance, payroll and compliance for your permanent workforce. One engine with IDDION RegX CLMS, one dashboard.</p>
+            <p style={{ fontSize: "18px", margin: "0 0 36px", maxWidth: "520px" }}>Iddion HRIS manages onboarding, attendance, payroll and compliance for your permanent workforce. One engine with Iddion RegX CLMS, one dashboard.</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
               <a href="/contact" style={{ background: "#141A3A", color: "#FFFFFF", textDecoration: "none", padding: "14px 26px", borderRadius: "999px", fontWeight: "500", display: "inline-flex", alignItems: "center", gap: "10px", minHeight: "48px", boxSizing: "border-box" }}>Get in touch <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none">
                 <path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"></path>
@@ -354,7 +354,7 @@ export default function HrisPage() {
       <section id="demo" style={{ padding: "0 0 120px" }}>
         <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 24px" }}>
           <h2 style={{ fontWeight: "500", fontSize: "clamp(30px, 3.6vw, 44px)", lineHeight: "1.15", letterSpacing: "-0.02em", margin: "0 auto 16px", textAlign: "center", maxWidth: "820px" }}>Run your HR ops with <span style={{ fontFamily: "var(--font-script)", fontWeight: "400", letterSpacing: "0.01em", fontSize: "1.1em" }}>less</span> friction</h2>
-          <p style={{ textAlign: "center", margin: "0 auto 48px", maxWidth: "640px" }}>Teams across Indian manufacturing plants use IDDION to tighten scheduling, stay compliant and pay people on time.</p>
+          <p style={{ textAlign: "center", margin: "0 auto 48px", maxWidth: "640px" }}>Teams across Indian manufacturing plants use Iddion to tighten scheduling, stay compliant and pay people on time.</p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "24px" }}>
             <div style={{ background: "var(--yellow-soft)", borderRadius: "22px", padding: "40px", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
               <div style={{ fontWeight: "500", fontSize: "26px" }}>Book a tailored demo</div>

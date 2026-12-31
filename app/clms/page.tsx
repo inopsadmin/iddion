@@ -6,8 +6,8 @@ import { clmsFaqs } from '@/lib/faqs';
 import { pageMeta, softwareSchema, faqSchema, breadcrumbSchema } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
-  "title": "Contract Labour Management System (CLMS) | IDDION RegX",
-  "description": "IDDION RegX is a contract labour management system for Indian plants: contractor onboarding, gate compliance, biometric attendance, CLRA registers, PF/ESI and invoice reconciliation on one platform.",
+  "title": "Contract Labour Management System (CLMS) | Iddion RegX",
+  "description": "Iddion RegX is a contract labour management system for Indian plants: contractor onboarding, gate compliance, biometric attendance, CLRA registers, PF/ESI and invoice reconciliation on one platform.",
   "path": "/clms",
   "keywords": [
     "contract labour management system",
@@ -22,7 +22,7 @@ export default function ClmsPage() {
   return (
     <>
       <JsonLd data={[
-        softwareSchema({"name":"IDDION RegX — Contract Labour Management System","features":["Contractor onboarding and BGV","Gate compliance with 19 automated entry rules","Biometric and face attendance","CLRA Form V and Form XIII registers","PF, ESI and LWF deductions","Contractor payroll","Invoice and challan reconciliation","OT governance","Multi-site dashboards"],"description":"IDDION RegX is a contract labour management system for Indian plants: contractor onboarding, gate compliance, biometric attendance, CLRA registers, PF/ESI and invoice reconciliation on one platform.","path":"/clms"}),
+        softwareSchema({"name":"Iddion RegX — Contract Labour Management System","features":["Contractor onboarding and BGV","Gate compliance with 19 automated entry rules","Biometric and face attendance","CLRA Form V and Form XIII registers","PF, ESI and LWF deductions","Contractor payroll","Invoice and challan reconciliation","OT governance","Multi-site dashboards"],"description":"Iddion RegX is a contract labour management system for Indian plants: contractor onboarding, gate compliance, biometric attendance, CLRA registers, PF/ESI and invoice reconciliation on one platform.","path":"/clms"}),
         faqSchema(clmsFaqs),
         breadcrumbSchema([{ name: 'Home', path: '/' }, { name: "Contract Labour Management", path: '/clms' }]),
       ]} />
@@ -31,9 +31,9 @@ export default function ClmsPage() {
         <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "0 24px", display: "flex", flexWrap: "wrap", gap: "56px", alignItems: "center" }}>
           <div style={{ flex: "1 1 460px", minWidth: "0" }}>
             <div style={{ fontSize: "14px", color: "#4B5368", marginBottom: "20px" }}><Link href="/#platform" style={{ color: "#4B5368", textDecoration: "none" }}>Platform</Link> / <span style={{ color: "#141A3A", fontWeight: "600" }}>Contract Labour</span></div>
-            <span style={{ display: "inline-block", border: "1px solid #141A3A", borderRadius: "999px", padding: "8px 18px", fontSize: "14px", marginBottom: "24px" }}>IDDION RegX · Payroll · Compliance · Contractor ops</span>
+            <span style={{ display: "inline-block", border: "1px solid #141A3A", borderRadius: "999px", padding: "8px 18px", fontSize: "14px", marginBottom: "24px" }}>Iddion RegX · Payroll · Compliance · Contractor ops</span>
             <h1 style={{ fontWeight: "500", fontSize: "clamp(40px, 5vw, 60px)", lineHeight: "1.08", letterSpacing: "-0.025em", margin: "0 0 28px" }}>Labour management software for your <span style={{ fontFamily: "var(--font-script)", fontWeight: "400", letterSpacing: "0.01em", fontSize: "1.08em" }}>contract</span> workforce</h1>
-            <p style={{ fontSize: "18px", margin: "0 0 36px", maxWidth: "520px" }}>IDDION RegX is a contract labour management system built for Indian plants. Gate to payroll, CLRA compliance included, on one platform.</p>
+            <p style={{ fontSize: "18px", margin: "0 0 36px", maxWidth: "520px" }}>Iddion RegX is a contract labour management system built for Indian plants. Gate to payroll, CLRA compliance included, on one platform.</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
               <a href="/contact" style={{ background: "#141A3A", color: "#FFFFFF", textDecoration: "none", padding: "14px 26px", borderRadius: "999px", fontWeight: "500", display: "inline-flex", alignItems: "center", gap: "10px", minHeight: "48px", boxSizing: "border-box" }}>Get in touch <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none">
                 <path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"></path>
@@ -212,7 +212,7 @@ export default function ClmsPage() {
           <div style={{ borderRadius: "22px", overflow: "hidden", display: "flex", flexWrap: "wrap", background: "var(--yellow-soft)" }}>
             <div style={{ flex: "1 1 380px", minWidth: "0", padding: "56px 48px", display: "flex", flexDirection: "column", justifyContent: "center", gap: "16px" }}>
               <h2 style={{ fontWeight: "500", fontSize: "clamp(28px, 3vw, 38px)", lineHeight: "1.15", letterSpacing: "-0.02em", margin: "0" }}>Real-time entry, exit & access governance</h2>
-              <p style={{ fontSize: "16px", margin: "0", color: "#2B3150" }}>IDDION RegX works with face, card and fingerprint readers, and with turnstiles and flap barriers, so only authorised people enter your premises. Track attendance, manage shifts and pull contractor-wise reports from one platform.</p>
+              <p style={{ fontSize: "16px", margin: "0", color: "#2B3150" }}>Iddion RegX works with face, card and fingerprint readers, and with turnstiles and flap barriers, so only authorised people enter your premises. Track attendance, manage shifts and pull contractor-wise reports from one platform.</p>
               <p style={{ fontSize: "16px", margin: "0", color: "#2B3150" }}>Automated alerts flag early exits, overstays and unauthorised access, for both security and compliance.</p>
               <a href="#contact" style={{ alignSelf: "flex-start", marginTop: "8px", background: "#141A3A", color: "#FFFFFF", textDecoration: "none", padding: "14px 26px", borderRadius: "999px", fontWeight: "500", display: "inline-flex", alignItems: "center", minHeight: "48px", boxSizing: "border-box" }}>Contact us</a>
             </div>
@@ -332,7 +332,7 @@ export default function ClmsPage() {
                 </div>
               </div>
               <div style={{ border: "1px solid #47474C", borderRadius: "16px", padding: "22px", display: "flex", flexDirection: "column", gap: "14px" }}>
-                <div style={{ fontWeight: "600" }}>The impact with IDDION RegX</div>
+                <div style={{ fontWeight: "600" }}>The impact with Iddion RegX</div>
                 <div>
                   <div style={{ fontSize: "34px", fontWeight: "600", color: "var(--yellow)", lineHeight: "1" }}>~3 months</div>
                   <div style={{ color: "#B7B9C2", fontSize: "13px" }}>payback period</div>
@@ -457,7 +457,7 @@ export default function ClmsPage() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "24px" }}>
             <div style={{ background: "var(--yellow-soft)", borderRadius: "22px", padding: "40px", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
               <div style={{ fontWeight: "500", fontSize: "26px" }}>Book a personalised walkthrough</div>
-              <div style={{ fontSize: "16px" }}>Join leading enterprises that have digitised contract labour management with IDDION RegX.</div>
+              <div style={{ fontSize: "16px" }}>Join leading enterprises that have digitised contract labour management with Iddion RegX.</div>
               <a href="#demo-form" style={{ marginTop: "12px", background: "#141A3A", color: "#FFFFFF", textDecoration: "none", padding: "14px 26px", borderRadius: "999px", fontWeight: "500", display: "inline-flex", alignItems: "center", gap: "10px", minHeight: "48px", boxSizing: "border-box" }}>Request a demo <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none">
                 <path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"></path>
               </svg></a>

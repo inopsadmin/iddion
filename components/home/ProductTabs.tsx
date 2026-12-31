@@ -14,7 +14,7 @@ export default function ProductTabs() {
 
   return (
     <>
-      <div role="tablist" aria-label="IDDION products" style={{ display: 'flex', flexWrap: 'wrap', gap: 14, justifyContent: 'center', marginBottom: 56 }}>
+      <div role="tablist" aria-label="Iddion products" style={{ display: 'flex', flexWrap: 'wrap', gap: 14, justifyContent: 'center', marginBottom: 56 }}>
         {TABS.map((t) => {
           const on = t.id === tab;
           return (

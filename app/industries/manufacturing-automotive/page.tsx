@@ -3,7 +3,7 @@ import IndustryPage, { type IndustryContent } from '@/components/industry/Indust
 import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
-  title: 'CLMS for Manufacturing & Automotive Plants | IDDION',
+  title: 'CLMS for Manufacturing & Automotive Plants | Iddion',
   description: 'Contract labour software for manufacturing and automotive plants: multi-shift overtime, assembly-line continuity, gate compliance and registers under the Labour Codes.',
   path: '/industries/manufacturing-automotive',
   keywords: ['contract labour management manufacturing', 'CLMS automotive', 'Factories Act compliance software', 'contractor overtime control'],

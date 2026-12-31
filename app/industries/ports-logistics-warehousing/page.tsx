@@ -3,7 +3,7 @@ import IndustryPage, { type IndustryContent } from '@/components/industry/Indust
 import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
-  title: 'CLMS for Ports, 3PL & Warehousing | IDDION',
+  title: 'CLMS for Ports, 3PL & Warehousing | Iddion',
   description: 'Contract labour software for ports, terminals, 3PL and warehouses: separate vehicle and manpower gates, 24x7 shift handovers, contractor compliance and fast onboarding.',
   path: '/industries/ports-logistics-warehousing',
   keywords: ['contract labour management logistics', 'warehouse contractor attendance', 'port workforce management', '3PL contract labour compliance'],

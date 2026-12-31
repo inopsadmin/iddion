@@ -148,7 +148,7 @@ export default function ModuleSwitcher({ activeSlug }: ModuleSwitcherProps) {
               {/* Label row + close */}
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: "8px", paddingBottom: "6px" }}>
                 <span style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", color: "#9BA3B8", textTransform: "uppercase" }}>
-                  IDDION RegX · {MODULE_TABS.length} modules
+                  Iddion RegX · {MODULE_TABS.length} modules
                 </span>
                 <button
                   type="button"

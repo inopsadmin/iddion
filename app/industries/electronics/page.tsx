@@ -3,7 +3,7 @@ import IndustryPage, { type IndustryContent } from '@/components/industry/Indust
 import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Contract Labour Management for Electronics Plants | IDDION',
+  title: 'Contract Labour Management for Electronics Plants | Iddion',
   description: 'Contract labour software for electronics and EMS plants: fast onboarding, multi-shift attendance, controlled-area entry and contractor billing checks in one platform.',
   path: '/industries/electronics',
   keywords: ['contract labour management electronics manufacturing', 'EMS contract workforce', 'CLMS for electronics plants', 'multi-shift attendance'],

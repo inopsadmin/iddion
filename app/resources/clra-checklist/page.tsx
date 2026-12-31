@@ -4,7 +4,7 @@ import { pageMeta, breadcrumbSchema } from '@/lib/seo';
 import JsonLd from '@/components/JsonLd';
 
 export const metadata: Metadata = pageMeta({
-  title: 'A CLRA Compliance Checklist for Principal Employers | IDDION',
+  title: 'A CLRA Compliance Checklist for Principal Employers | Iddion',
   description: 'A practical CLRA compliance checklist for principal employers in India — contractor registration, Form V, Form XIII, PF/ESI deductions and penalty avoidance.',
   path: '/resources/clra-checklist',
   keywords: ['CLRA compliance checklist', 'principal employer obligations', 'contract labour regulation act', 'Form V CLRA', 'contractor compliance India'],
@@ -99,7 +99,7 @@ export default function ClraChecklistPage() {
 
         <div style={{ background: '#F0F2FA', borderRadius: '14px', padding: '28px 32px', margin: '40px 0' }}>
           <p style={{ fontWeight: '600', fontSize: '18px', margin: '0 0 12px', color: '#141A3A' }}>Keep this checklist current automatically</p>
-          <p style={{ margin: '0 0 20px', color: '#4B5368' }}>IDDION RegX tracks contractor licences, statutory due dates and register completeness in real time — so you always know what's compliant and what needs action before the inspector arrives.</p>
+          <p style={{ margin: '0 0 20px', color: '#4B5368' }}>Iddion RegX tracks contractor licences, statutory due dates and register completeness in real time — so you always know what's compliant and what needs action before the inspector arrives.</p>
           <a href="/#demo" style={{ background: '#141A3A', color: '#FFFFFF', textDecoration: 'none', padding: '12px 24px', borderRadius: '999px', fontWeight: '500', display: 'inline-block' }}>Book a demo</a>
         </div>
 

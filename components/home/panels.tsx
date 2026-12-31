@@ -17,7 +17,7 @@ export function ClmsPanel() {
         <div aria-hidden="true" style={{ position: "absolute", bottom: "0", left: "0", width: "70%", height: "52%", background: "var(--yellow)", transform: "rotate(-1.5deg)" }}></div>
         <div style={{ background: "#FFFFFF", borderRadius: "14px", boxShadow: "0 18px 40px rgba(20, 26, 58, 0.16)", overflow: "hidden", display: "flex", fontSize: "12px", position: "relative" }}>
           <div style={{ flex: "0 0 132px", borderRight: "1px solid #EEF0F5", padding: "14px 10px", display: "flex", flexDirection: "column", gap: "2px" }}>
-            <div style={{ fontWeight: "800", fontSize: "14px", letterSpacing: "0.04em", color: "#141A3A", padding: "0 10px 10px" }}>IDDION</div>
+            <div style={{ fontWeight: "800", fontSize: "14px", letterSpacing: "0.04em", color: "#141A3A", padding: "0 10px 10px" }}>Iddion</div>
             <div style={{ padding: "7px 10px", borderRadius: "6px", color: "#5A6178" }}>Home</div>
             <div style={{ padding: "7px 10px", borderRadius: "6px", background: "#EEF1F7", fontWeight: "600", color: "#141A3A" }}>Contractors</div>
             <div style={{ padding: "7px 10px", borderRadius: "6px", color: "#5A6178" }}>Vendors</div>
@@ -122,7 +122,7 @@ export function HrisPanel() {
         <div aria-hidden="true" style={{ position: "absolute", bottom: "0", left: "0", width: "70%", height: "52%", background: "var(--yellow)", transform: "rotate(-1.5deg)" }}></div>
         <div style={{ background: "#FFFFFF", borderRadius: "14px", boxShadow: "0 18px 40px rgba(20, 26, 58, 0.16)", overflow: "hidden", display: "flex", fontSize: "12px", position: "relative" }}>
           <div style={{ flex: "0 0 132px", borderRight: "1px solid #EEF0F5", padding: "14px 10px", display: "flex", flexDirection: "column", gap: "2px" }}>
-            <div style={{ fontWeight: "800", fontSize: "14px", letterSpacing: "0.04em", color: "#141A3A", padding: "0 10px 10px" }}>IDDION</div>
+            <div style={{ fontWeight: "800", fontSize: "14px", letterSpacing: "0.04em", color: "#141A3A", padding: "0 10px 10px" }}>Iddion</div>
             <div style={{ padding: "7px 10px", borderRadius: "6px", color: "#5A6178" }}>Home</div>
             <div style={{ padding: "7px 10px", borderRadius: "6px", color: "#5A6178" }}>Contractors</div>
             <div style={{ padding: "7px 10px", borderRadius: "6px", color: "#5A6178" }}>Vendors</div>

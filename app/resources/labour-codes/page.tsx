@@ -4,7 +4,7 @@ import { pageMeta, breadcrumbSchema } from '@/lib/seo';
 import JsonLd from '@/components/JsonLd';
 
 export const metadata: Metadata = pageMeta({
-  title: 'What the New Labour Codes Change for Contract Workers | IDDION',
+  title: 'What the New Labour Codes Change for Contract Workers | Iddion',
   description: 'India\'s four new labour codes consolidate 29 central laws. Here is what changes for contract workers, principal employers and contractors under the Code on Wages, OSH, IRESA and SSCA.',
   path: '/resources/labour-codes',
   keywords: ['new labour codes India', 'Code on Wages', 'OSH code', 'contract labour new rules', 'labour code contract workers'],
@@ -105,7 +105,7 @@ export default function LabourCodesPage() {
 
         <div style={{ background: '#F0F2FA', borderRadius: '14px', padding: '28px 32px', margin: '40px 0' }}>
           <p style={{ fontWeight: '600', fontSize: '18px', margin: '0 0 12px', color: '#141A3A' }}>Stay ahead of every notification</p>
-          <p style={{ margin: '0 0 20px', color: '#4B5368' }}>IDDION tracks labour code notifications state by state and flags the changes that affect your contractor roster before they become compliance gaps.</p>
+          <p style={{ margin: '0 0 20px', color: '#4B5368' }}>Iddion tracks labour code notifications state by state and flags the changes that affect your contractor roster before they become compliance gaps.</p>
           <a href="/#demo" style={{ background: '#141A3A', color: '#FFFFFF', textDecoration: 'none', padding: '12px 24px', borderRadius: '999px', fontWeight: '500', display: 'inline-block' }}>Book a demo</a>
         </div>
 

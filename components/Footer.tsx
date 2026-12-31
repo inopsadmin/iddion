@@ -13,7 +13,7 @@ export default function Footer() {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 48, paddingBottom: 48 }}>
           <div style={{ flex: '2 1 380px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div style={{ display: 'inline-flex', background: '#FFFFFF', borderRadius: '12px', padding: '6px 14px' }}>
-              <Image src="/logo-iddion.jpg" alt="IDDION" width={140} height={48} style={{ objectFit: 'contain', objectPosition: 'left center' }} />
+              <Image src="/logo-iddion.jpg" alt="Iddion" width={140} height={48} style={{ objectFit: 'contain', objectPosition: 'left center' }} />
             </div>
             <div style={{ fontWeight: 600, color: '#FFFFFF', marginTop: 10 }}>Subscribe to The Shop Floor Brief</div>
             <div>Monthly insights on labour law, contract workforce trends and plant HR technology.</div>
@@ -55,7 +55,7 @@ export default function Footer() {
           </div>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 16, paddingTop: 28, borderTop: '1px solid #2C3460', fontSize: 14 }}>
-          <div>© {new Date().getFullYear()} IDDION, a product of Iddion Solutions Pvt. Ltd., Bengaluru.</div>
+          <div>© {new Date().getFullYear()} Iddion, a product of Iddion Solutions Pvt. Ltd., Bengaluru.</div>
           <div style={{ display: 'flex', gap: 24 }}>
             <a href="https://in.linkedin.com/company/inops-it-solutions-pvt-ltd" target="_blank" rel="noopener" style={{ color: '#C7CBDA' }}>InOps on LinkedIn</a>
           </div>

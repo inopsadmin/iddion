@@ -3,7 +3,7 @@ import IndustryPage, { type IndustryContent } from '@/components/industry/Indust
 import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
-  title: 'CLMS for Steel, Cement & Mining Sites | IDDION',
+  title: 'CLMS for Steel, Cement & Mining Sites | Iddion',
   description: 'Contract labour software for steel, cement and mining: IP65 face terminals, remote and on-premises sites, contractor muster rolls and safety-check entry rules.',
   path: '/industries/steel-cement-mining',
   keywords: ['contract labour management steel plant', 'CLMS cement', 'mining contractor attendance', 'OSH Code contract workers'],
