@@ -8,6 +8,9 @@
  *   phone_click      — any tel: link
  *   email_click      — any mailto: link
  *
+ * ui_click fires for EVERY link, button and FAQ toggle, with the text clicked, the
+ * page and the part of the page it sits in.
+ *
  * generate_lead is fired programmatically from the form submit handler
  * in app/contact/page.tsx and components/FloatingActions.tsx after a
  * successful API response — NOT here.
@@ -22,10 +25,19 @@ import { useEffect } from 'react';
 import { gaEvent } from './GoogleAnalytics';
 import { withCampaign } from '@/lib/attribution';
 
+/** Which part of the page was clicked: header, footer, or the section's id or heading. */
+function clickArea(el: HTMLElement): string {
+  if (el.closest('header')) return 'header';
+  if (el.closest('footer')) return 'footer';
+  const section = el.closest('section');
+  if (!section) return 'page';
+  return (section.id || section.querySelector('h1, h2')?.textContent || 'section').trim().slice(0, 100);
+}
+
 export default function GaEvents() {
   useEffect(() => {
     function handleClick(e: MouseEvent) {
-      const target = (e.target as HTMLElement).closest('a, button') as HTMLElement | null;
+      const target = (e.target as HTMLElement).closest('a, button, summary') as HTMLElement | null;
       if (!target) return;
 
       let href = (target as HTMLAnchorElement).href ?? '';
@@ -36,6 +48,13 @@ export default function GaEvents() {
       const linkText = (target.dataset.gaLinkText ?? target.textContent ?? '').trim().slice(0, 100);
       const linkUrl = target.dataset.gaLinkUrl ?? href;
       const pageLocation = window.location.href;
+
+      gaEvent('ui_click', {
+        click_text: linkText || target.getAttribute('aria-label') || '(no text)',
+        click_area: clickArea(target),
+        click_page: window.location.pathname,
+        link_url: linkUrl.slice(0, 100),
+      });
 
       // Explicit data-ga-event attribute (e.g. Book a demo, any custom button)
       const explicitEvent = target.dataset.gaEvent;

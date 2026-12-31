@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Integrations & Add-on Ecosystem | IDDION',
-  description: 'IDDION RegX and HRIS connect to HRMS, attendance, payroll and add-on services such as earned wage access through Sambal.',
+  title: 'Integrations & Add-on Ecosystem | Iddion',
+  description: 'Iddion RegX and HRIS connect to HRMS, attendance, payroll and add-on services such as earned wage access through Sambal.',
   path: '/integrations',
-  keywords: ['IDDION integrations', 'HRMS payroll integration', 'earned wage access add-on'],
+  keywords: ['Iddion integrations', 'HRMS payroll integration', 'earned wage access add-on'],
 });
 
 export default function IntegrationsPage() {
@@ -16,7 +16,7 @@ export default function IntegrationsPage() {
           Integrations &amp; Add-on Ecosystem
         </h1>
         <p style={{ fontSize: 18, margin: '0 0 20px' }}>
-          IDDION RegX and HRIS connect with your existing HRMS, attendance and payroll systems, so gate records,
+          Iddion RegX and HRIS connect with your existing HRMS, attendance and payroll systems, so gate records,
           contractor registers and wages stay in one source of truth.
         </p>
         <p style={{ fontSize: 18, margin: 0 }}>

@@ -3,7 +3,7 @@ import IndustryPage, { type IndustryContent } from '@/components/industry/Indust
 import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Contract Labour Management for Defence & PSU | IDDION',
+  title: 'Contract Labour Management for Defence & PSU | Iddion',
   description: 'Contract labour software for defence and public sector units: on-premises deployment, verified gate entry, background-verification rules and audit-ready registers.',
   path: '/industries/defence-psu',
   keywords: ['contract labour management PSU', 'defence contractor gate access', 'on-premises CLMS'],

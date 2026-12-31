@@ -117,7 +117,7 @@ export default function ContactPage() {
               <span style={{ fontFamily: 'var(--font-script)', fontWeight: '400', letterSpacing: '0.01em', fontSize: '1.1em', color: '#FFC93C' }}>workforce</span>
             </h1>
             <p style={{ fontSize: '15px', color: '#A8B3D0', margin: '0 0 52px', lineHeight: '1.65' }}>
-              Whether you&rsquo;re evaluating IDDION for your plant or have a compliance question, we respond within one business day.
+              Whether you&rsquo;re evaluating Iddion for your plant or have a compliance question, we respond within one business day.
             </p>
 
             {/* Contact items */}

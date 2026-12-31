@@ -133,7 +133,7 @@ export async function POST(req: NextRequest) {
 
     // Send email (always)
     await transporter.sendMail({
-      from: `"IDDION Website" <${process.env.GMAIL_USER}>`,
+      from: `"Iddion Website" <${process.env.GMAIL_USER}>`,
       to: toAddresses,
       replyTo: email,
       subject: `New enquiry from ${name}${company ? ` — ${company}` : ''}`,

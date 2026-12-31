@@ -14,7 +14,7 @@ export function ogImage({ eyebrow, title, subtitle }: { eyebrow: string; title: 
 
         <div style={{ display: 'flex', alignItems: 'center' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="https://inops.tech/logo-iddion.jpg" alt="IDDION" width={220} height={78} style={{ objectFit: 'contain' }} />
+          <img src="https://www.iddion.com/logo-iddion.jpg" alt="Iddion" width={220} height={78} style={{ objectFit: 'contain' }} />
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', maxWidth: 640 }}>

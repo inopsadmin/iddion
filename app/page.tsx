@@ -8,8 +8,8 @@ import Carousel from '@/components/home/Carousel';
 import { GROUP_STATS } from '@/lib/site';
 
 export const metadata: Metadata = pageMeta({
-  "title": "Contract Workforce & HRIS Software for Plants | IDDION",
-  "description": "One platform for IDDION RegX contract labour compliance (CLMS) and shift HRIS across Indian plants and warehouses: gate attendance, CLRA registers and payroll from the same records.",
+  "title": "Contract Workforce & HRIS Software for Plants | Iddion",
+  "description": "One platform for Iddion RegX contract labour compliance (CLMS) and shift HRIS across Indian plants and warehouses: gate attendance, CLRA registers and payroll from the same records.",
   "path": "/",
   "keywords": [
     "contract labour management software",
@@ -31,7 +31,7 @@ export default function HomePage() {
         <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "0 24px", display: "flex", flexWrap: "wrap", gap: "56px", alignItems: "center" }}>
           <div style={{ flex: "1 1 460px", minWidth: "0" }}>
             <h1 style={{ fontWeight: "500", fontSize: "clamp(36px, 4.6vw, 54px)", lineHeight: "1.1", letterSpacing: "-0.025em", margin: "0 0 28px" }}><span style={{ fontFamily: "var(--font-script)", fontWeight: "400", letterSpacing: "0.01em", fontSize: "1.08em" }}>Contract</span> Workforce &amp; HRIS Software for Plants &amp; Warehouses</h1>
-            <p style={{ fontSize: "18px", margin: "0 0 36px", maxWidth: "500px" }}>One platform for IDDION RegX contract labour compliance (CLMS) and shift HRIS across Indian operations.</p>
+            <p style={{ fontSize: "18px", margin: "0 0 36px", maxWidth: "500px" }}>One platform for Iddion RegX contract labour compliance (CLMS) and shift HRIS across Indian operations.</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
               <a href="#platform" style={{ background: "#141A3A", color: "#FFFFFF", textDecoration: "none", padding: "14px 26px", borderRadius: "999px", fontWeight: "500", display: "inline-flex", alignItems: "center", gap: "10px", minHeight: "48px", boxSizing: "border-box" }}>Learn more <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none">
                 <path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"></path>
@@ -75,7 +75,7 @@ export default function HomePage() {
             <h2 style={{ fontWeight: "500", fontSize: "clamp(30px, 3.6vw, 44px)", lineHeight: "1.15", letterSpacing: "-0.02em", margin: "0", flex: "1 1 380px" }}>You have systems for employees. Not your contract workforce.</h2>
             <div style={{ flex: "1 1 420px", fontSize: "16px", lineHeight: "1.6" }}>
               <p style={{ margin: "0 0 20px" }}>Your contract workforce should be as visible, controlled and compliant as your permanent one. On most plants it isn’t: it is spread across vendors, gate registers, wage sheets and spreadsheets with no single view.</p>
-              <p style={{ margin: "0" }}>IDDION changes that, connecting every step from the gate to the payslip into one governed system.</p>
+              <p style={{ margin: "0" }}>Iddion changes that, connecting every step from the gate to the payslip into one governed system.</p>
             </div>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: "40px" }}>
@@ -112,7 +112,7 @@ export default function HomePage() {
           <div style={{ flex: "1 1 440px", minWidth: "0", position: "relative", padding: "0 30px 30px 0", boxSizing: "border-box" }}>
             <div aria-hidden="true" style={{ position: "absolute", right: "0", bottom: "0", width: "70%", height: "82%", background: "var(--yellow)", borderRadius: "0 0 220px 220px" }}></div>
             <div style={{ position: "relative", height: "440px", borderRadius: "0 0 220px 220px", overflow: "hidden" }}>
-              <img src="/images/plant-team-dashboard-review.png" alt="Plant team reviewing the IDDION analytics dashboard on the shop floor" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }} />
+              <img src="/images/plant-team-dashboard-review.png" alt="Plant team reviewing the Iddion analytics dashboard on the shop floor" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }} />
             </div>
             <div style={{ position: "absolute", left: "-8px", bottom: "70px", width: "220px", background: "#FFFFFF", border: "2px solid var(--violet-soft)", borderRadius: "10px", boxShadow: "0 10px 24px rgba(20, 26, 58, 0.14)", padding: "12px 14px", fontSize: "12px" }}>
               <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "4px" }}>
@@ -134,7 +134,7 @@ export default function HomePage() {
             <div style={{ display: "flex", flexWrap: "wrap", gap: "32px" }}>
               <div style={{ flex: "1 1 200px" }}>
                 <div style={{ fontWeight: "400", fontSize: "56px", lineHeight: "1", letterSpacing: "-0.03em", color: "var(--primary)", marginBottom: "16px" }}>1,00,000+</div>
-                <div style={{ fontSize: "16px" }}><b style={{ fontWeight: "600" }}>workers managed on IDDION.</b> Permanent and contract on one record.</div>
+                <div style={{ fontSize: "16px" }}><b style={{ fontWeight: "600" }}>workers managed on Iddion.</b> Permanent and contract on one record.</div>
               </div>
               <div style={{ flex: "1 1 200px", borderLeft: "1px solid var(--primary)", paddingLeft: "24px", display: "flex", flexDirection: "column", gap: "28px" }}>
                 <div>
@@ -156,7 +156,7 @@ export default function HomePage() {
           <div style={{ textAlign: "center", maxWidth: "760px", margin: "0 auto 32px" }}>
             <div style={{ fontFamily: "var(--font-script)", fontSize: "clamp(34px, 4vw, 46px)", lineHeight: "1.1" }}>One worker view.</div>
             <div style={{ fontWeight: "500", fontSize: "clamp(30px, 3.4vw, 40px)", letterSpacing: "-0.02em", margin: "4px 0 20px" }}>Fewer surprises.</div>
-            <p style={{ fontSize: "16px", margin: "0" }}>IDDION brings gate attendance, contract labour, and payroll into one operating model, <b style={{ fontWeight: "600" }}>purpose-built for plants that run on contract labour.</b> One place to onboard, manage and pay every worker, with real-time visibility into compliance and vendor performance.</p>
+            <p style={{ fontSize: "16px", margin: "0" }}>Iddion brings gate attendance, contract labour, and payroll into one operating model, <b style={{ fontWeight: "600" }}>purpose-built for plants that run on contract labour.</b> One place to onboard, manage and pay every worker, with real-time visibility into compliance and vendor performance.</p>
           </div>
           <ProductTabs />
         </div>
@@ -251,13 +251,13 @@ export default function HomePage() {
         <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 24px" }}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "48px", alignItems: "center", marginBottom: "64px" }}>
             <div style={{ flex: "1 1 420px", minWidth: "0" }}>
-              <h2 style={{ fontWeight: "500", fontSize: "clamp(30px, 3.6vw, 44px)", lineHeight: "1.15", letterSpacing: "-0.02em", margin: "0", marginBottom: "14px" }}>Every team wins with <span style={{ fontFamily: "var(--font-script)", fontWeight: "400", letterSpacing: "0.01em", fontSize: "1.1em" }}>IDDION</span></h2>
+              <h2 style={{ fontWeight: "500", fontSize: "clamp(30px, 3.6vw, 44px)", lineHeight: "1.15", letterSpacing: "-0.02em", margin: "0", marginBottom: "14px" }}>Every team wins with <span style={{ fontFamily: "var(--font-script)", fontWeight: "400", letterSpacing: "0.01em", fontSize: "1.1em" }}>Iddion</span></h2>
               <p style={{ margin: "0", fontSize: "16px" }}>Align HR, plant, finance and compliance around one workforce operating model that keeps every plant visible and inspection-ready.</p>
             </div>
             <div style={{ flex: "1 1 480px", minWidth: "0", display: "flex", alignItems: "center", gap: "0", overflowX: "auto" }}>
               <div style={{ flex: "none", width: "150px", height: "150px", borderRadius: "50%", background: "var(--tint)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <div style={{ width: "140px", height: "140px", borderRadius: "50%", background: "#FFFFFF", boxShadow: "0 4px 24px rgba(20,26,58,0.12)", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", padding: "10px" }}>
-                  <img src="/logo-iddion.jpg" alt="IDDION" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+                  <img src="/logo-iddion.jpg" alt="Iddion" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
                 </div>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
@@ -330,7 +330,7 @@ export default function HomePage() {
             </a>
             <a href="/resources/labour-codes" style={{ textDecoration: "none", color: "#141A3A", display: "flex", flexDirection: "column", gap: "14px" }}>
               <div style={{ height: "220px", borderRadius: "14px", overflow: "hidden" }}>
-                <img src="/images/article-labour-codes.jpg" alt="IDDION connecting HR, Plant and Finance teams" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                <img src="/images/article-labour-codes.jpg" alt="Iddion connecting HR, Plant and Finance teams" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
               </div>
               <span style={{ fontWeight: "500", fontSize: "19px", lineHeight: "1.35" }}>What the new labour codes change for contract workers</span>
               <span style={{ color: "var(--primary)", fontSize: "15px" }}>Read more ›</span>
@@ -345,7 +345,7 @@ export default function HomePage() {
             <div style={{ flex: "1 1 400px", minWidth: "0" }}>
               <div style={{ fontSize: "12px", fontWeight: "600", letterSpacing: "0.14em", color: "var(--violet-soft)", marginBottom: "16px" }}>CONTRACT LABOUR RISK CHECK</div>
               <h2 style={{ fontWeight: "500", fontSize: "clamp(30px, 3.4vw, 40px)", lineHeight: "1.1", letterSpacing: "-0.02em", margin: "0 0 20px" }}>See where your plant’s compliance gaps are hiding.</h2>
-              <p style={{ color: "#C2C4CC", fontSize: "15px", margin: "0 0 28px" }}>Model exposure across wage compliance, vendor licences, statutory filings and billing leakage, then see what IDDION would catch.</p>
+              <p style={{ color: "#C2C4CC", fontSize: "15px", margin: "0 0 28px" }}>Model exposure across wage compliance, vendor licences, statutory filings and billing leakage, then see what Iddion would catch.</p>
               <a href="#calculator" style={{ background: "var(--primary)", color: "#FFFFFF", textDecoration: "none", padding: "13px 22px", borderRadius: "8px", fontWeight: "600", display: "inline-block" }}>Check my exposure →</a>
             </div>
             <div style={{ flex: "1 1 320px", minWidth: "0", border: "1px solid #47474C", borderRadius: "16px", padding: "20px" }}>
@@ -377,7 +377,7 @@ export default function HomePage() {
         <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 24px", display: "flex", flexWrap: "wrap", gap: "56px", alignItems: "center" }}>
           <div style={{ flex: "1 1 380px", minWidth: "0" }}>
             <h2 style={{ fontWeight: "500", fontSize: "clamp(30px, 3.6vw, 44px)", lineHeight: "1.15", letterSpacing: "-0.02em", margin: "0", marginBottom: "18px" }}>Built to pass your <span style={{ fontFamily: "var(--font-script)", fontWeight: "400", letterSpacing: "0.01em", fontSize: "1.1em" }}>InfoSec</span> review</h2>
-            <p style={{ fontSize: "16px", margin: "0 0 24px" }}>Worker identity, biometrics and wage data are sensitive. IDDION runs the way defence and PSU customers require.</p>
+            <p style={{ fontSize: "16px", margin: "0 0 24px" }}>Worker identity, biometrics and wage data are sensitive. Iddion runs the way defence and PSU customers require.</p>
             <a href="#trust-center" style={{ color: "var(--primary)", textDecoration: "none", display: "inline-flex", gap: "8px", alignItems: "center" }}>Visit the Trust Center <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none">
               <path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"></path>
             </svg></a>
@@ -413,7 +413,7 @@ export default function HomePage() {
               <a href="#contact" style={{ marginTop: "12px", background: "#FFFFFF", color: "#141A3A", border: "1px solid #141A3A", textDecoration: "none", padding: "13px 26px", borderRadius: "999px", fontWeight: "500", display: "inline-flex", alignItems: "center", minHeight: "48px", boxSizing: "border-box" }}>Talk to an expert</a>
             </div>
             <div style={{ background: "var(--yellow-soft)", borderRadius: "22px", padding: "40px", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
-              <div style={{ fontWeight: "500", fontSize: "26px" }}>See IDDION in action</div>
+              <div style={{ fontWeight: "500", fontSize: "26px" }}>See Iddion in action</div>
               <div style={{ fontSize: "16px" }}>A 30-minute walkthrough using your own shift pattern and vendor structure.</div>
               <a href="/contact" style={{ marginTop: "12px", background: "#141A3A", color: "#FFFFFF", textDecoration: "none", padding: "14px 26px", borderRadius: "999px", fontWeight: "500", display: "inline-flex", alignItems: "center", gap: "10px", minHeight: "48px", boxSizing: "border-box" }}>Request a demo <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none">
                 <path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"></path>

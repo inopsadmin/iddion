@@ -186,7 +186,7 @@ export default function FloatingActions() {
 
           <div style={{ position: "relative", display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "12px" }}>
             <div>
-              <div style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(255,255,255,0.4)", marginBottom: "4px" }}>IDDION</div>
+              <div style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(255,255,255,0.4)", marginBottom: "4px" }}>Iddion</div>
               <div style={{ fontSize: "16px", fontWeight: 600, color: "#ffffff", letterSpacing: "-0.01em", lineHeight: 1.2 }}>How can we help?</div>
               <div style={{ fontSize: "12px", color: "rgba(255,255,255,0.5)", marginTop: "3px" }}>We respond within one business day.</div>
             </div>

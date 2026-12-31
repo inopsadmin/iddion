@@ -8,12 +8,12 @@ export type Faq = { q: string; a: string };
 // FAQPage JSON-LD is suppressed automatically while any answer still contains [brackets].
 export const homeFaqs: Faq[] = [
   {
-    q: "Does IDDION work with the biometric readers we already have?",
-    a: "Often, yes. IDDION RegX works with ZKTeco face and fingerprint terminals, AI-based CCTV attendance, QR code readers and card swipe systems, and devices from mixed makes at different gates all feed the same attendance engine. Send us the makes and models you run today and we will confirm compatibility before any new hardware is proposed.",
+    q: "Does Iddion work with the biometric readers we already have?",
+    a: "Often, yes. Iddion RegX works with ZKTeco face and fingerprint terminals, AI-based CCTV attendance, QR code readers and card swipe systems, and devices from mixed makes at different gates all feed the same attendance engine. Send us the makes and models you run today and we will confirm compatibility before any new hardware is proposed.",
   },
   {
     q: "Can it integrate with SAP or our existing payroll?",
-    a: "IDDION connects with HRMS, attendance and payroll systems, and RegX connects with finance systems for contractor invoice approval. What is integrated, whether that is SAP or another payroll, is defined when we scope your plant, and the timeline depends on the systems involved. Tell us what you run and we will map the data flow.",
+    a: "Iddion connects with HRMS, attendance and payroll systems, and RegX connects with finance systems for contractor invoice approval. What is integrated, whether that is SAP or another payroll, is defined when we scope your plant, and the timeline depends on the systems involved. Tell us what you run and we will map the data flow.",
   },
   {
     q: "Which CLRA and state registers does it generate?",
@@ -21,7 +21,7 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: "Can we deploy it on-premises?",
-    a: "Yes. IDDION RegX can run in your own data centre where data-residency or IT policy requires it. In that setup your IT team provides the servers, network, operating system, database and backups. A hosted deployment is also available, and you can choose which suits each plant.",
+    a: "Yes. Iddion RegX can run in your own data centre where data-residency or IT policy requires it. In that setup your IT team provides the servers, network, operating system, database and backups. A hosted deployment is also available, and you can choose which suits each plant.",
   },
   {
     q: "How long does a rollout take for one plant?",
@@ -31,8 +31,8 @@ export const homeFaqs: Faq[] = [
 
 export const clmsFaqs: Faq[] = [
   {
-    "q": "What is IDDION RegX?",
-    "a": "IDDION RegX is a Contract Labour Management System (CLMS) built for Indian manufacturing, infrastructure and industrial sites. It automates the full contractor lifecycle on one platform: digital onboarding, gate compliance (19 automated entry rules), biometric attendance, CLRA registers (Form V/XIII), PF/ESI/LWF deductions, contractor payroll, invoice reconciliation and OT governance."
+    "q": "What is Iddion RegX?",
+    "a": "Iddion RegX is a Contract Labour Management System (CLMS) built for Indian manufacturing, infrastructure and industrial sites. It automates the full contractor lifecycle on one platform: digital onboarding, gate compliance (19 automated entry rules), biometric attendance, CLRA registers (Form V/XIII), PF/ESI/LWF deductions, contractor payroll, invoice reconciliation and OT governance."
   },
   {
     "q": "What is a Contract Labour Management System (CLMS)?",
@@ -64,22 +64,22 @@ export const clmsFaqs: Faq[] = [
   },
   {
     "q": "What is CLRA compliance?",
-    "a": "CLRA compliance refers to adherence to the Contract Labour (Regulation and Abolition) Act, 1970. Under CLRA, principal employers in India must ensure that every contractor employing 20 or more workers holds a valid licence, maintains statutory registers (Form XIII, Form XIV), pays PF/ESI contributions, and provides welfare facilities. IDDION RegX automates CLRA compliance — tracking contractor licences, statutory due dates, register generation, and audit trails — so factories avoid penalties and pass inspections without manual follow-up."
+    "a": "CLRA compliance refers to adherence to the Contract Labour (Regulation and Abolition) Act, 1970. Under CLRA, principal employers in India must ensure that every contractor employing 20 or more workers holds a valid licence, maintains statutory registers (Form XIII, Form XIV), pays PF/ESI contributions, and provides welfare facilities. Iddion RegX automates CLRA compliance — tracking contractor licences, statutory due dates, register generation, and audit trails — so factories avoid penalties and pass inspections without manual follow-up."
   },
   {
-    "q": "What statutory registers and forms does IDDION RegX generate?",
-    "a": "IDDION RegX auto-generates Form XIII (Register of Contract Labour), Form XIV (Register of Employment), Form V (Licence application support), and muster roll reports required under the CLRA Act. PF and ESI deduction statements are also produced in formats ready for compliance filing, removing the need for manual spreadsheet maintenance."
+    "q": "What statutory registers and forms does Iddion RegX generate?",
+    "a": "Iddion RegX auto-generates Form XIII (Register of Contract Labour), Form XIV (Register of Employment), Form V (Licence application support), and muster roll reports required under the CLRA Act. PF and ESI deduction statements are also produced in formats ready for compliance filing, removing the need for manual spreadsheet maintenance."
   }
 ];
 
 export const hrisFaqs: Faq[] = [
   {
     "q": "What is an HR Information System (HRIS)?",
-    "a": "The system of record for your workforce: employee data, onboarding, attendance and leave, payroll, claims and compliance documents in one platform. IDDION HRIS is built for Indian industrial employers, with statutory-aware payroll, biometric attendance integration and audit-ready records out of the box."
+    "a": "The system of record for your workforce: employee data, onboarding, attendance and leave, payroll, claims and compliance documents in one platform. Iddion HRIS is built for Indian industrial employers, with statutory-aware payroll, biometric attendance integration and audit-ready records out of the box."
   },
   {
     "q": "What is the difference between HRIS and CLMS?",
-    "a": "An HRIS manages your own employees; a CLMS governs contract workers supplied by contractors: licences, gate compliance, CLRA registers and contractor invoice verification. Most large plants run both. On IDDION, HRIS and RegX CLMS share one attendance and identity engine, so permanent and contract workforces are visible together without duplicate hardware or data stitching."
+    "a": "An HRIS manages your own employees; a CLMS governs contract workers supplied by contractors: licences, gate compliance, CLRA registers and contractor invoice verification. Most large plants run both. On Iddion, HRIS and RegX CLMS share one attendance and identity engine, so permanent and contract workforces are visible together without duplicate hardware or data stitching."
   },
   {
     "q": "Does it handle Indian statutory compliance?",

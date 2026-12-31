@@ -3,7 +3,7 @@ import IndustryPage, { type IndustryContent } from '@/components/industry/Indust
 import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
-  title: 'CLMS for Infrastructure, Energy & EPC Projects | IDDION',
+  title: 'CLMS for Infrastructure, Energy & EPC Projects | Iddion',
   description: 'Contract labour software for infrastructure, power, renewables and EPC: temporary gates, mobile and camera attendance, sub-contractor licences and Form V and XIII.',
   path: '/industries/infrastructure-energy-epc',
   keywords: ['contract labour management construction', 'EPC contractor compliance', 'project site attendance', 'sub-contractor licence tracking'],

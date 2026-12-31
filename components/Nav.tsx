@@ -15,7 +15,7 @@ export default function Nav() {
     <header style={{ background: '#FFFFFF', position: 'relative', zIndex: 40 }}>
       <nav aria-label="Main" style={{ maxWidth: 1240, margin: '0 auto', padding: '18px 24px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '24px 40px' }}>
         <Link href="/" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
-          <Image src="/logo-iddion.jpg" alt="IDDION" width={160} height={56} style={{ objectFit: 'contain', objectPosition: 'left center' }} priority />
+          <Image src="/logo-iddion.jpg" alt="Iddion" width={160} height={56} style={{ objectFit: 'contain', objectPosition: 'left center' }} priority />
         </Link>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 32, flex: '1 1 420px', fontSize: 17 }}>

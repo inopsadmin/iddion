@@ -3,7 +3,7 @@ import IndustryPage, { type IndustryContent } from '@/components/industry/Indust
 import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Contract Labour Management for Pharma Plants | IDDION',
+  title: 'Contract Labour Management for Pharma Plants | Iddion',
   description: 'Contract labour software for pharma plants: controlled-area access, medical and training checks before entry, contractor documents and audit-ready workforce records.',
   path: '/industries/pharma',
   keywords: ['contract labour management pharma', 'CLMS for pharmaceutical plants', 'controlled area access', 'contractor compliance pharma'],
